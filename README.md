@@ -75,6 +75,7 @@ Etapas (el «número de avance» que ven asesor y persona): 1 Recibida, 2 En con
 - La migración `20261116000000_pagos` crea las tablas de cuentas de depósito y cobros. Respáldala y aplícala con `npm run db:migrate` antes de usar los pagos. `npm run build` también aplica migraciones pendientes mediante `DIRECT_URL`; no lo ejecutes contra una base sin respaldo y autorización.
 - La migración `20261117000000_mensajes` crea el hilo cifrado entre la persona y su asesor. Aplícala con `npm run db:migrate` antes de habilitar los mensajes. No se ejecutó durante esta integración.
 - La migración `20261119000000_sesion_version` habilita revocar sesiones al cambiar la contraseña. Las conexiones a Postgres remoto validan TLS; respalda la base y aplica las migraciones pendientes antes de desplegar.
+- La migración `20261128000000_secure_public_tables` activa RLS en reseñas y bloquea su acceso directo desde la API de Supabase. La CSP usa nonce para scripts; esto requiere renderizado dinámico en cada solicitud y desactiva el prerender/ISR de páginas.
 
 ## Subir las leyes (tu parte como desarrollador)
 
@@ -107,6 +108,7 @@ Hay:
 - Código de seguimiento corto `XXXX-XXXX`, generado aleatoriamente; se siguen aceptando los códigos históricos. El detalle del caso requiere confirmar el correo y el informe solo se descarga si el asesor lo entregó.
 - Límite de intentos (login, registro, solicitudes, descargas), campo trampa anti-robots, validación de todos los datos en el servidor, y limpieza automática de RUT, correos y teléfonos que se cuelen en el relato.
 - Cabeceras de seguridad (CSP, HSTS, X-Frame-Options…) en producción, y registro de acciones sensibles (tabla `auditoria`).
+- El registro limita intentos tanto por IP como por correo (usando una huella HMAC). La CSP usa un nonce de un solo uso para scripts; conserva `unsafe-inline` solo para estilos React en línea, necesarios en varios componentes.
 - `npm run limpiar -- 12` borra solicitudes cerradas o rechazadas con más de 12 meses. En Vercel esa retención también se aplica automáticamente cada mes mediante `/api/cron/limpiar`.
 
 ## Alcance y preparación antes de producción

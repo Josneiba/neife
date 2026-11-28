@@ -16,6 +16,7 @@ export async function EncabezadoSitio() {
         <nav className="nav" aria-label="Principal">
           <NavSitio
             enlaces={[
+              { href: "/inversion", texto: "Inversión", opcional: true },
               { href: "/#como", texto: "Cómo funciona", opcional: true },
               { href: "/asesoria", texto: "Asesores", opcional: true },
               { href: "/#contacto", texto: "Contacto", opcional: true },

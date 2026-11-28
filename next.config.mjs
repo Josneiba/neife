@@ -1,20 +1,5 @@
 const produccion = process.env.NODE_ENV === "production";
 
-// Cabeceras de seguridad. La política de contenido (CSP) solo se aplica en producción
-// porque el modo desarrollo de Next necesita scripts que ella bloquearía.
-const csp = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://tile.openstreetmap.org https://*.tile.opentopomap.org https://tile.opentopomap.org",
-  "font-src 'self'",
-  "connect-src 'self' https://nominatim.openstreetmap.org",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-].join("; ");
-
 const cabeceras = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -23,7 +8,6 @@ const cabeceras = [
   ...(produccion
     ? [
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
-        { key: "Content-Security-Policy", value: csp },
       ]
     : []),
 ];

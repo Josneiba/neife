@@ -10,7 +10,9 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/700.css";
 import "./globals.css";
 import "./tema.css";
+import "./inversion.css";
 import { BarraNavegacion } from "@/components/BarraNavegacion";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: { default: "Neife · Casos legales", template: "%s | Neife" },
@@ -22,7 +24,8 @@ export const viewport: Viewport = {
   themeColor: "#3b4848",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection();
   return (
     <html lang="es-CL">
       <body>

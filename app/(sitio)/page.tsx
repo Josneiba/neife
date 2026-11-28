@@ -3,6 +3,7 @@ import { Icono, type NombreIcono } from "@/components/Iconos";
 import { Pasos } from "@/components/Avance";
 import { INICIO, SITIO } from "@/lib/contenido";
 import { EstanteLateral, FilaLibros } from "@/components/LomosLibros";
+import { SeccionInversion } from "@/components/inversion/SeccionInversion";
 
 export default function Inicio() {
   return (
@@ -100,6 +101,8 @@ export default function Inicio() {
           <p><Link href="/privacidad">Leer la política de privacidad</Link></p>
         </div>
       </section>
+
+      <SeccionInversion />
 
       <section className="contenedor inicio-sec" id="contacto" aria-labelledby="t-contacto">
         <h2 id="t-contacto">¿Dudas?</h2>

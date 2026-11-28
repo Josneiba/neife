@@ -8,6 +8,7 @@ import { ipActual, rutaSegura } from "../guards";
 import { permitir, reiniciar } from "../ratelimit";
 import { slugLibre } from "../datos";
 import { enviarVerificacionCorreo } from "../verificacion-correo";
+import { huellaCorreo } from "../huella-correo";
 import {
   datosDeForm,
   erroresPorCampo,
@@ -60,7 +61,10 @@ async function registrarClienteInterna(_prev: EstadoForm, fd: FormData): Promise
   if (!parsed.success) return { errores: erroresPorCampo(parsed.error), valores };
 
   const ip = await ipActual();
-  if (!(await permitir(`registro:${ip}`, 12, 60 * 60 * 1000))) return { error: MENSAJE_LIMITE, valores };
+  if (
+    !(await permitir(`registro:${ip}`, 12, 60 * 60 * 1000)) ||
+    !(await permitir(`registro-correo:${huellaCorreo(parsed.data.email)}`, 5, 60 * 60 * 1000))
+  ) return { error: MENSAJE_LIMITE, valores };
 
   const d = await getDb();
   const existe = await d.execute({ sql: "SELECT id, email_verificado FROM usuarios WHERE email = ?", args: [parsed.data.email] });
@@ -99,7 +103,10 @@ async function registrarAbogadoInterna(_prev: EstadoForm, fd: FormData): Promise
   if (!parsed.success) return { errores: erroresPorCampo(parsed.error), valores };
 
   const ip = await ipActual();
-  if (!(await permitir(`registro:${ip}`, 12, 60 * 60 * 1000))) return { error: MENSAJE_LIMITE, valores };
+  if (
+    !(await permitir(`registro:${ip}`, 12, 60 * 60 * 1000)) ||
+    !(await permitir(`registro-correo:${huellaCorreo(parsed.data.email)}`, 5, 60 * 60 * 1000))
+  ) return { error: MENSAJE_LIMITE, valores };
 
   const d = await getDb();
   const existe = await d.execute({ sql: "SELECT id, email_verificado FROM usuarios WHERE email = ?", args: [parsed.data.email] });

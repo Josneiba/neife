@@ -14,6 +14,7 @@ export function PieSitio() {
           <Link href="/asesoria/solicitar">Contar mi caso</Link>
           <Link href="/seguir">Seguir mi caso</Link>
           <Link href="/calculadoras">Calculadoras</Link>
+          <Link href="/inversion">Inversión</Link>
           <Link href="/privacidad">Privacidad</Link>
           <Link href="/terminos">Términos</Link>
           <Link href="/cookies">Cookies</Link>
