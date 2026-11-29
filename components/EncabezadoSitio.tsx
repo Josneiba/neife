@@ -4,6 +4,7 @@ import { salir } from "@/lib/acciones/auth";
 import { Logo } from "./Logo";
 import { NavSitio } from "./NavEnlaces";
 import { Icono } from "./Iconos";
+import { AccionLanding } from "./AccionLanding";
 
 export async function EncabezadoSitio() {
   const usuario = await usuarioActual();
@@ -16,11 +17,12 @@ export async function EncabezadoSitio() {
         <nav className="nav" aria-label="Principal">
           <NavSitio
             enlaces={[
+              { href: "/casos", texto: "Casos legales", opcional: true },
               { href: "/inversion", texto: "Inversión", opcional: true },
-              { href: "/#como", texto: "Cómo funciona", opcional: true },
-              { href: "/asesoria", texto: "Asesores", opcional: true },
-              { href: "/#contacto", texto: "Contacto", opcional: true },
-              { href: "/seguir", texto: "Seguir mi caso" },
+              { href: "/propiedades", texto: "Propiedades", opcional: true },
+              { href: "/asesoria", texto: "Asesores", opcional: true, compacto: true },
+              { href: "/casos#contacto", texto: "Contacto", opcional: true },
+              { href: "/seguir", texto: "Seguir mi caso", soloCasos: true },
             ]}
           />
           <span className="nav-sep" aria-hidden="true" />
@@ -46,9 +48,7 @@ export async function EncabezadoSitio() {
               <Link href="/registro" className="btn btn-secundario btn-chico nav-opcional">
                 Crear cuenta
               </Link>
-              <Link href="/asesoria/solicitar" className="btn btn-primario btn-chico">
-                Contar mi caso
-              </Link>
+              <AccionLanding ubicacion="encabezado" />
             </>
           )}
         </nav>

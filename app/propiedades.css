@@ -1,0 +1,19 @@
+/* Neife Propiedades: solo lo que el panel de Neife no trae (filas, datos y formularios simples). */
+.prop-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+.prop-fila:last-child { border-bottom: 0; }
+.prop-fila > div { min-width: 0; display: grid; gap: 2px; }
+.prop-fila strong { font-weight: 600; }
+.prop-fila small { color: var(--suave); font-size: 0.875rem; }
+.prop-fila .botones { margin: 0; gap: 8px; }
+.prop-fila a.prop-enlace { text-decoration: none; color: inherit; flex: 1; min-width: 0; display: grid; gap: 2px; }
+.prop-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 20px; margin: 0; }
+.prop-datos dt { font-size: 0.8125rem; color: var(--suave); }
+.prop-datos dd { margin: 0; font-weight: 500; }
+.prop-caja { border: 1px solid var(--borde); border-radius: 10px; background: var(--papel); padding: 16px 18px; box-shadow: var(--crm-sombra); }
+.prop-form { display: grid; gap: 12px; max-width: 560px; }
+.prop-form .campo { display: grid; gap: 4px; }
+.prop-form .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prop-enlace-invitacion { word-break: break-all; font-size: 0.9375rem; background: var(--crema-claro); border: 1px dashed var(--cafe); border-radius: 8px; padding: 10px 12px; user-select: all; }
+.prop-pie-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn-chico { padding: 8px 14px; min-height: 40px; font-size: 0.8125rem; }
+@media (max-width: 520px) { .prop-form .dos { grid-template-columns: 1fr; } }

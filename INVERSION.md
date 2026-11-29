@@ -1,6 +1,6 @@
 # Inversión en Neife (simulador de metas con el motor goal-investor)
 
-Sección separada del resto del sitio: `/inversion` y un bloque en la página de inicio. Es **educativa**: mide qué tan realista es una meta de inversión con datos históricos. No vende nada, no recibe dinero, no guarda lo que escribe la persona.
+La portada `/` presenta dos entradas independientes: casos legales e inversión. La landing legal continúa en `/casos`; la landing educativa de inversión está en `/inversion` y el simulador en `/inversion/simulador`. El simulador mide una meta con datos históricos: no vende nada, no recibe dinero ni guarda lo que escribe la persona.
 
 ## Cómo está armado (y por qué)
 
@@ -15,6 +15,11 @@ python3 export_neife.py  ──►  data/inversion/snapshot.json  ──►  lib
                                                                      components/inversion/SimuladorMeta.tsx
                                                                      (se calcula en el navegador)
 ```
+
+- `/`: portada de dos mitades; en pantallas pequeñas se apilan.
+- `/casos`: landing legal existente, separada de la portada.
+- `/inversion`: landing breve con explicación, aviso y acceso al simulador.
+- `/inversion/simulador`: simulador y resultados.
 
 - **Neife nunca ejecuta Python ni consulta Yahoo/FRED.** Solo lee un archivo. No hay proceso nuevo, clave nueva, tabla nueva, ruta de API nueva ni dominio nuevo en la CSP.
 - **Con JavaScript, las entradas se calculan en el navegador** y no se envían ni guardan. Sin JavaScript, el formulario las envía a Neife como parámetros de URL para poder mostrar el resultado; podrían quedar en el historial del navegador o en registros HTTP del alojamiento. No ingreses datos personales.
@@ -55,14 +60,16 @@ cd goal-investor && python3 -m unittest tests.test_neife_export   # 8 pruebas de
 |---|---|
 | `lib/inversion/{tipos,datos,simulador,formato,contenido}.ts` | contrato de datos, carga validada, cálculo, formato es-CL, textos |
 | `components/inversion/*` | simulador, gráfico, cinta, avisos, bloque de la landing |
-| `app/(sitio)/inversion/page.tsx` | la página |
-| `app/inversion.css` | estilos propios (`.inv-*`) |
+| `app/(sitio)/casos/page.tsx` | landing legal |
+| `app/(sitio)/inversion/page.tsx` | landing de inversión |
+| `app/(sitio)/inversion/simulador/page.tsx` | simulador |
+| `app/portada.css`, `app/inversion.css` | estilos de portada y sección de inversión |
 | `data/inversion/snapshot.json` | datos (demo) |
 | `tests/inversion.test.ts` | pruebas |
 
 | Modificado | Cambio |
 |---|---|
 | `app/layout.tsx` | importa `inversion.css` |
-| `app/(sitio)/page.tsx` | agrega `<SeccionInversion />` |
-| `components/EncabezadoSitio.tsx`, `PieSitio.tsx` | enlace «Inversión» |
-| `app/sitemap.ts` | agrega `/inversion` |
+| `app/(sitio)/page.tsx` | portada de dos opciones |
+| `components/EncabezadoSitio.tsx`, `PieSitio.tsx` | enlaces a casos e inversión |
+| `app/sitemap.ts` | agrega `/casos` y `/inversion/simulador` |

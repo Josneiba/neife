@@ -14,6 +14,7 @@ export type Usuario = {
   nombre: string;
   rol: Rol;
   estado: Estado;
+  emailVerificado: boolean;
 };
 
 const COOKIE = "neife_sesion";
@@ -92,7 +93,7 @@ export const usuarioActual = cache(async (): Promise<Usuario | null> => {
     if (!Number.isInteger(id)) return null;
     const d = await getDb();
     const r = await d.execute({
-      sql: "SELECT id, email, nombre, rol, estado, sesion_version FROM usuarios WHERE id = ?",
+      sql: "SELECT id, email, nombre, rol, estado, email_verificado, sesion_version FROM usuarios WHERE id = ?",
       args: [id],
     });
     const fila = r.rows[0];
@@ -104,6 +105,7 @@ export const usuarioActual = cache(async (): Promise<Usuario | null> => {
       nombre: String(fila.nombre),
       rol: fila.rol as Rol,
       estado: fila.estado as Estado,
+      emailVerificado: Number(fila.email_verificado) === 1,
     };
   } catch {
     return null;

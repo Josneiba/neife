@@ -186,6 +186,11 @@ a {
     color: var(--crema-claro);
   }
 }
+@media (max-width: 1500px) {
+  .encabezado .nav a.nav-compacto {
+    display: none;
+  }
+}
 
 /* ---------- Pie ---------- */
 .pie {

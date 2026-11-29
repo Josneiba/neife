@@ -50,3 +50,43 @@ export const INICIO = {
       "Tu relato, tus datos de contacto y tu informe se guardan cifrados. Solo el asesor de tu caso puede leerlos. Al terminar la asesoría se eliminan, a menos que aceptes que los guardemos para ayudarte de nuevo. Puedes borrarlos tú mismo en cualquier momento.",
   },
 };
+
+export type SeccionPortada = {
+  clave: string;
+  tema: "legal" | "inversion" | "propiedades";
+  icono: "balanza" | "tendencia" | "edificio";
+  pregunta: string;
+  texto: string;
+  cta: string;
+  href: string;
+};
+
+export const SECCIONES: SeccionPortada[] = [
+  {
+    clave: "casos",
+    tema: "legal",
+    icono: "balanza",
+    pregunta: "¿Necesitas ayuda con un caso legal?",
+    texto: "Cuéntanos tu situación y te orientamos.",
+    cta: "Casos legales",
+    href: "/casos",
+  },
+  {
+    clave: "inversion",
+    tema: "inversion",
+    icono: "tendencia",
+    pregunta: "¿Quieres ayuda con tus inversiones?",
+    texto: "Mide si tu meta es realista.",
+    cta: "Inversión",
+    href: "/inversion",
+  },
+  {
+    clave: "propiedades",
+    tema: "propiedades",
+    icono: "edificio",
+    pregunta: "¿Administras o arriendas una propiedad?",
+    texto: "Pagos, contratos y mantenciones en un solo lugar.",
+    cta: "Propiedades",
+    href: "/propiedades",
+  },
+];

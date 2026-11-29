@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -8,26 +9,44 @@ datasource db {
 }
 
 model Usuarios {
-  id                  Int           @id @default(autoincrement())
-  email               String        @unique
-  password_hash       String
-  rol                 String
-  nombre              String
-  estado              String        @default("activo")
-  email_verificado    Int           @default(1)
-  sesion_version      Int           @default(0)
-  creado_en           String        @default(dbgenerated("ahora()"))
-  perfil              Perfiles?
-  solicitudes_asesor  Solicitudes[] @relation("SolicitudAsesor")
-  solicitudes_cliente Solicitudes[] @relation("SolicitudCliente")
-  informes            Informes[]    @relation("InformeAsesor")
-  normas              Normas[]      @relation("NormaSubidaPor")
-  tokens              Tokens[]
-  identidades         Identidades[]
-  documentos          Documentos[]  @relation("DocumentoAsesor")
-  resenas             Resenas[]
-  cuenta_deposito     CuentasDeposito?
-  cobros              Cobros[]
+  id                                                         Int                  @id @default(autoincrement())
+  email                                                      String               @unique
+  password_hash                                              String
+  rol                                                        String
+  nombre                                                     String
+  estado                                                     String               @default("activo")
+  creado_en                                                  String               @default(dbgenerated("ahora()"))
+  email_verificado                                           Int                  @default(1)
+  sesion_version                                             Int                  @default(0)
+  cobros                                                     Cobros[]
+  crm_avisos_ocultos                                         crm_avisos_ocultos[]
+  crm_citas                                                  crm_citas[]
+  crm_derivaciones_crm_derivaciones_abogado_idTousuarios     crm_derivaciones[]   @relation("crm_derivaciones_abogado_idTousuarios")
+  crm_derivaciones_crm_derivaciones_colega_idTousuarios      crm_derivaciones[]   @relation("crm_derivaciones_colega_idTousuarios")
+  crm_eventos                                                crm_eventos[]
+  crm_grupos                                                 crm_grupos[]
+  crm_interacciones                                          crm_interacciones[]
+  crm_metas                                                  crm_metas[]
+  crm_pasos                                                  crm_pasos[]
+  crm_personas                                               crm_personas[]
+  crm_planes                                                 crm_planes[]
+  crm_tareas                                                 crm_tareas[]
+  crm_zona_notas                                             crm_zona_notas[]
+  cuenta_deposito                                            CuentasDeposito?
+  documentos                                                 Documentos[]         @relation("DocumentoAsesor")
+  identidades                                                Identidades[]
+  informes                                                   Informes[]           @relation("InformeAsesor")
+  normas                                                     Normas[]             @relation("NormaSubidaPor")
+  perfil                                                     Perfiles?
+  prop_arriendos                                             PropArriendos[]
+  prop_cuentas                                               PropCuentas[]
+  prop_mantenciones                                          PropMantenciones[]
+  prop_propiedades_prop_propiedades_corredor_idTousuarios    PropPropiedades[]    @relation("prop_propiedades_corredor_idTousuarios")
+  prop_propiedades_prop_propiedades_propietario_idTousuarios PropPropiedades[]    @relation("prop_propiedades_propietario_idTousuarios")
+  resenas                                                    Resenas[]
+  solicitudes_asesor                                         Solicitudes[]        @relation("SolicitudAsesor")
+  solicitudes_cliente                                        Solicitudes[]        @relation("SolicitudCliente")
+  tokens                                                     Tokens[]
 
   @@map("usuarios")
 }
@@ -58,51 +77,54 @@ model Perfiles {
 }
 
 model Solicitudes {
-  id                  Int           @id @default(autoincrement())
-  codigo              String        @unique
-  codigo_seguimiento  String        @unique(map: "idx_solicitudes_codigo_seguimiento") @default(dbgenerated("neife_codigo_corto()"))
+  id                  Int            @id @default(autoincrement())
+  codigo              String         @unique
   asesor_id           Int?
-  tomada_en           String        @default("")
-  ultimo_aviso        String        @default("")
-  contraparte_enc     String        @default("")
-  email_hash          String        @default("")
-  fecha_hecho         String        @default("")
-  mandato_propuesto   String        @default("")
-  mandato_en          String        @default("")
   cliente_id          Int?
   materia             String
-  region              String        @default("")
-  urgencia            String        @default("normal")
-  presupuesto         String        @default("")
+  region              String         @default("")
+  urgencia            String         @default("normal")
+  presupuesto         String         @default("")
   relato_enc          String
   nombre_enc          String
   email_enc           String
-  telefono_enc        String        @default("")
-  estado              String        @default("nueva")
-  motivo_rechazo      String        @default("")
-  derivar_ok          Int           @default(0)
-  abogado_destino_enc String        @default("")
-  abogado_confirmado  Int           @default(0)
-  proximo_contacto    String        @default("")
-  resultado           String        @default("")
-  origen              String        @default("web")
-  conservar_datos     Int           @default(0)
-  terminos_version    String        @default("")
-  anonimizada_en      String        @default("")
-  creado_en           String        @default(dbgenerated("ahora()"))
-  actualizado_en      String        @default(dbgenerated("ahora()"))
-  asesor              Usuarios?     @relation("SolicitudAsesor", fields: [asesor_id], references: [id])
-  cliente             Usuarios?     @relation("SolicitudCliente", fields: [cliente_id], references: [id])
-  informe             Informes?
-  pendientes          Pendientes[]
-  seguimiento         Seguimiento[]
-  documentos          Documentos[]
-  resena              Resenas?
+  telefono_enc        String         @default("")
+  estado              String         @default("nueva")
+  motivo_rechazo      String         @default("")
+  derivar_ok          Int            @default(0)
+  abogado_destino_enc String         @default("")
+  abogado_confirmado  Int            @default(0)
+  proximo_contacto    String         @default("")
+  resultado           String         @default("")
+  origen              String         @default("web")
+  conservar_datos     Int            @default(0)
+  anonimizada_en      String         @default("")
+  creado_en           String         @default(dbgenerated("ahora()"))
+  actualizado_en      String         @default(dbgenerated("ahora()"))
+  terminos_version    String         @default("")
+  codigo_seguimiento  String         @unique(map: "idx_solicitudes_codigo_seguimiento") @default(dbgenerated("neife_codigo_corto()"))
+  tomada_en           String         @default("")
+  ultimo_aviso        String         @default("")
+  contraparte_enc     String         @default("")
+  email_hash          String         @default("")
+  fecha_hecho         String         @default("")
+  mandato_propuesto   String         @default("")
+  mandato_en          String         @default("")
   cobros              Cobros[]
+  crm_personas        crm_personas[]
+  documentos          Documentos[]
+  informe             Informes?
   mensajes            Mensajes[]
+  pendientes          Pendientes[]
+  resena              Resenas?
+  seguimiento         Seguimiento[]
+  asesor              Usuarios?      @relation("SolicitudAsesor", fields: [asesor_id], references: [id], onDelete: Restrict)
+  cliente             Usuarios?      @relation("SolicitudCliente", fields: [cliente_id], references: [id])
 
   @@index([asesor_id, estado], map: "idx_solicitudes_asesor")
   @@index([cliente_id], map: "idx_solicitudes_cliente")
+  @@index([creado_en(sort: Desc)], map: "idx_solicitudes_abiertas", where: raw("((asesor_id IS NULL) AND (estado = 'nueva'::text))"))
+  @@index([email_hash], map: "idx_solicitudes_email_hash", where: raw("((email_hash <> ''::text) AND (email_hash <> 'invalido'::text))"))
   @@map("solicitudes")
 }
 
@@ -115,8 +137,8 @@ model Informes {
   entregado      Int         @default(0)
   creado_en      String      @default(dbgenerated("ahora()"))
   actualizado_en String      @default(dbgenerated("ahora()"))
-  solicitud      Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
   asesor         Usuarios    @relation("InformeAsesor", fields: [asesor_id], references: [id])
+  solicitud      Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
 
   @@map("informes")
 }
@@ -158,8 +180,8 @@ model Normas {
   revisada_en    String      @default("")
   modo           String      @default("articulos")
   error_revision String      @default("")
-  usuario        Usuarios?   @relation("NormaSubidaPor", fields: [subido_por], references: [id])
   articulos      Articulos[]
+  usuario        Usuarios?   @relation("NormaSubidaPor", fields: [subido_por], references: [id])
 
   @@map("normas")
 }
@@ -170,10 +192,11 @@ model Articulos {
   numero       String
   texto        String
   busqueda     String                   @default("")
-  busqueda_tsv Unsupported("tsvector")?
+  busqueda_tsv Unsupported("tsvector")? @default(dbgenerated("to_tsvector('simple'::regconfig, busqueda)"))
   norma        Normas                   @relation(fields: [norma_id], references: [id], onDelete: Cascade)
 
   @@index([norma_id], map: "idx_articulos_norma")
+  @@index([busqueda_tsv], map: "idx_articulos_tsv", type: Gin)
   @@map("articulos")
 }
 
@@ -242,23 +265,23 @@ model Documentos {
   resultado_enc String
   pasado        Int         @default(0)
   creado_en     String      @default(dbgenerated("ahora()"))
-  solicitud     Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
   asesor        Usuarios    @relation("DocumentoAsesor", fields: [asesor_id], references: [id])
+  solicitud     Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
 
   @@index([solicitud_id], map: "idx_documentos_solicitud")
   @@map("documentos")
 }
 
 model Resenas {
-  id           Int         @id @default(autoincrement())
+  id           Int          @id @default(autoincrement())
   asesor_id    Int
-  solicitud_id Int?        @unique
+  solicitud_id Int?         @unique
   estrellas    Int
-  comentario   String      @default("")
-  publicada    Int         @default(1)
-  creado_en    String      @default(dbgenerated("ahora()"))
-  asesor       Usuarios    @relation(fields: [asesor_id], references: [id], onDelete: Cascade)
-  solicitud    Solicitudes? @relation(fields: [solicitud_id], references: [id], onDelete: SetNull)
+  comentario   String       @default("")
+  publicada    Int          @default(1)
+  creado_en    String       @default(dbgenerated("ahora()"))
+  asesor       Usuarios     @relation(fields: [asesor_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  solicitud    Solicitudes? @relation(fields: [solicitud_id], references: [id], onUpdate: NoAction)
 
   @@index([asesor_id], map: "idx_resenas_asesor")
   @@map("resenas")
@@ -273,7 +296,7 @@ model CuentasDeposito {
   titular_enc    String
   correo_enc     String   @default("")
   actualizado_en String   @default(dbgenerated("ahora()"))
-  usuario        Usuarios @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  usuario        Usuarios @relation(fields: [usuario_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@map("cuentas_deposito")
 }
@@ -290,8 +313,8 @@ model Cobros {
   creado_en           String      @default(dbgenerated("ahora()"))
   aviso_en            String      @default("")
   pagado_en           String      @default("")
-  solicitud           Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
-  asesor              Usuarios    @relation(fields: [asesor_id], references: [id], onDelete: Cascade)
+  asesor              Usuarios    @relation(fields: [asesor_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  solicitud           Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([solicitud_id], map: "idx_cobros_solicitud")
   @@index([asesor_id, estado], map: "idx_cobros_asesor")
@@ -305,8 +328,348 @@ model Mensajes {
   texto_enc    String
   creado_en    String      @default(dbgenerated("ahora()"))
   leido_en     String      @default("")
-  solicitud    Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade)
+  solicitud    Solicitudes @relation(fields: [solicitud_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([solicitud_id, id], map: "idx_mensajes_solicitud")
   @@map("mensajes")
+}
+
+model PropCuentas {
+  usuario_id Int
+  rol        String
+  creado_en  String   @default(dbgenerated("ahora()"))
+  usuarios   Usuarios @relation(fields: [usuario_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([usuario_id, rol])
+  @@map("prop_cuentas")
+}
+
+model PropPropiedades {
+  id                                                 Int                @id @default(autoincrement())
+  propietario_id                                     Int
+  propietario_nombre_enc                             String             @default("")
+  corredor_id                                        Int?
+  corredor_estado                                    String             @default("")
+  comision_pct                                       Int                @default(0)
+  nombre_enc                                         String
+  direccion_enc                                      String
+  comuna_enc                                         String             @default("")
+  tipo                                               String             @default("departamento")
+  renta_objetivo                                     Int                @default(0)
+  archivada                                          Int                @default(0)
+  creado_en                                          String             @default(dbgenerated("ahora()"))
+  prop_arriendos                                     PropArriendos?
+  prop_mantenciones                                  PropMantenciones[]
+  usuarios_prop_propiedades_corredor_idTousuarios    Usuarios?          @relation("prop_propiedades_corredor_idTousuarios", fields: [corredor_id], references: [id], onUpdate: NoAction)
+  usuarios_prop_propiedades_propietario_idTousuarios Usuarios           @relation("prop_propiedades_propietario_idTousuarios", fields: [propietario_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([corredor_id], map: "idx_prop_propiedades_corredor")
+  @@index([propietario_id], map: "idx_prop_propiedades_propietario")
+  @@map("prop_propiedades")
+}
+
+model PropArriendos {
+  id                      Int             @id @default(autoincrement())
+  propiedad_id            Int             @unique(map: "uq_prop_arriendo_vigente", where: raw("(estado = 'vigente'::text)"))
+  arrendatario_id         Int?
+  arrendatario_nombre_enc String
+  arrendatario_email_enc  String          @default("")
+  renta                   Int
+  dia_pago                Int             @default(5)
+  inicio                  String
+  termino                 String
+  garantia                Int             @default(0)
+  estado                  String          @default("vigente")
+  token_hash              String          @default("")
+  token_vence             String          @default("")
+  creado_en               String          @default(dbgenerated("ahora()"))
+  usuarios                Usuarios?       @relation(fields: [arrendatario_id], references: [id], onUpdate: NoAction)
+  prop_propiedades        PropPropiedades @relation(fields: [propiedad_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  prop_pagos              PropPagos[]
+
+  @@index([arrendatario_id], map: "idx_prop_arriendos_arrendatario")
+  @@index([propiedad_id, estado], map: "idx_prop_arriendos_propiedad")
+  @@map("prop_arriendos")
+}
+
+model PropPagos {
+  id             Int           @id @default(autoincrement())
+  arriendo_id    Int
+  periodo        String
+  monto          Int
+  vence          String
+  estado         String        @default("pendiente")
+  informado_en   String        @default("")
+  pagado_en      String        @default("")
+  prop_arriendos PropArriendos @relation(fields: [arriendo_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([arriendo_id, periodo])
+  @@index([periodo, estado], map: "idx_prop_pagos_periodo")
+  @@map("prop_pagos")
+}
+
+model PropMantenciones {
+  id               Int             @id @default(autoincrement())
+  propiedad_id     Int
+  reportada_por    Int?
+  titulo_enc       String
+  detalle_enc      String          @default("")
+  urgencia         String          @default("normal")
+  estado           String          @default("abierta")
+  costo            Int?
+  creado_en        String          @default(dbgenerated("ahora()"))
+  resuelta_en      String          @default("")
+  prop_propiedades PropPropiedades @relation(fields: [propiedad_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  usuarios         Usuarios?       @relation(fields: [reportada_por], references: [id], onUpdate: NoAction)
+
+  @@index([propiedad_id, estado], map: "idx_prop_mantenciones_propiedad")
+  @@map("prop_mantenciones")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_avisos_ocultos {
+  abogado_id Int
+  clave      String
+  hasta      String
+  usuarios   Usuarios @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([abogado_id, clave])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_citas {
+  id                Int                @id @default(autoincrement())
+  abogado_id        Int
+  persona_id        Int?
+  tipo              String
+  titulo_enc        String             @default("")
+  nota_enc          String             @default("")
+  canal             String             @default("")
+  fecha             String
+  hora_ini          String             @default("09:00")
+  hora_fin          String             @default("10:00")
+  estado            String             @default("pendiente")
+  interaccion_id    Int?
+  creado_en         String             @default(dbgenerated("ahora()"))
+  usuarios          Usuarios           @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_interacciones crm_interacciones? @relation(fields: [interaccion_id], references: [id], onUpdate: NoAction)
+  crm_personas      crm_personas?      @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, fecha], map: "idx_crm_citas")
+  @@index([persona_id], map: "idx_crm_citas_persona")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_derivaciones {
+  id                                             Int          @id @default(autoincrement())
+  abogado_id                                     Int
+  persona_id                                     Int
+  colega_id                                      Int?
+  colega_enc                                     String
+  contacto_enc                                   String       @default("")
+  fecha                                          String
+  motivo_enc                                     String       @default("")
+  comision_tipo                                  String       @default("ninguna")
+  comision_valor                                 Int          @default(0)
+  comision_estado                                String       @default("sin_acuerdo")
+  comision_cobrada                               Int          @default(0)
+  resultado                                      String       @default("en_curso")
+  trato_enc                                      String       @default("")
+  satisfaccion                                   Int          @default(0)
+  creado_en                                      String       @default(dbgenerated("ahora()"))
+  actualizado_en                                 String       @default(dbgenerated("ahora()"))
+  usuarios_crm_derivaciones_abogado_idTousuarios Usuarios     @relation("crm_derivaciones_abogado_idTousuarios", fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  usuarios_crm_derivaciones_colega_idTousuarios  Usuarios?    @relation("crm_derivaciones_colega_idTousuarios", fields: [colega_id], references: [id], onUpdate: NoAction)
+  crm_personas                                   crm_personas @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, fecha], map: "idx_crm_deriv")
+  @@index([persona_id], map: "idx_crm_deriv_persona")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_eventos {
+  id                Int                @id @default(autoincrement())
+  abogado_id        Int
+  persona_id        Int?
+  interaccion_id    Int?
+  tipo              String
+  fecha             String
+  detalle           String             @default("")
+  creado_en         String             @default(dbgenerated("ahora()"))
+  usuarios          Usuarios           @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_interacciones crm_interacciones? @relation(fields: [interaccion_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas      crm_personas?      @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, tipo, fecha], map: "idx_crm_eventos_medida")
+  @@index([persona_id], map: "idx_crm_eventos_persona")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_grupo_personas {
+  grupo_id     Int
+  persona_id   Int
+  crm_grupos   crm_grupos   @relation(fields: [grupo_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas crm_personas @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([grupo_id, persona_id])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_grupos {
+  id                 Int                  @id @default(autoincrement())
+  abogado_id         Int
+  nombre             String
+  orden              Int                  @default(0)
+  crm_grupo_personas crm_grupo_personas[]
+  usuarios           Usuarios             @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([abogado_id, nombre])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_interacciones {
+  id           Int           @id @default(autoincrement())
+  abogado_id   Int
+  persona_id   Int
+  tipo         String
+  canal        String        @default("")
+  fecha        String
+  con_colega   Int           @default(0)
+  nota_enc     String        @default("")
+  creado_en    String        @default(dbgenerated("ahora()"))
+  crm_citas    crm_citas[]
+  crm_eventos  crm_eventos[]
+  usuarios     Usuarios      @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas crm_personas  @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, fecha], map: "idx_crm_inter_abogado")
+  @@index([persona_id, fecha], map: "idx_crm_inter_persona")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_metas {
+  id         Int      @id @default(autoincrement())
+  abogado_id Int
+  metrica    String
+  periodo    String
+  inicio     String
+  objetivo   Int
+  usuarios   Usuarios @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([abogado_id, metrica, periodo, inicio])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_pasos {
+  id           Int          @id @default(autoincrement())
+  abogado_id   Int
+  persona_id   Int
+  texto_enc    String
+  categoria    String       @default("documento")
+  estado       String       @default("pendiente")
+  vence        String       @default("")
+  creado_en    String       @default(dbgenerated("ahora()"))
+  usuarios     Usuarios     @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas crm_personas @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([persona_id, estado], map: "idx_crm_pasos")
+  @@index([abogado_id, estado], map: "idx_crm_pasos_abogado")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_personas {
+  id                    Int                  @id @default(autoincrement())
+  abogado_id            Int
+  solicitud_id          Int?
+  nombre_enc            String
+  telefono_enc          String               @default("")
+  email_enc             String               @default("")
+  nota_enc              String               @default("")
+  tipo                  String               @default("natural")
+  materia               String               @default("otra")
+  region                String               @default("")
+  comuna                String               @default("")
+  origen                String               @default("otro")
+  etapa                 String               @default("prospecto")
+  prioritario           Int                  @default(0)
+  fecha_hito            String               @default("")
+  tipo_hito             String               @default("")
+  proximo_contacto      String               @default("")
+  ultima_asesoria       String               @default("")
+  abogado_destino_enc   String               @default("")
+  valor_estimado        Int                  @default(0)
+  creado_en             String               @default(dbgenerated("ahora()"))
+  actualizado_en        String               @default(dbgenerated("ahora()"))
+  direccion_enc         String               @default("")
+  ubicacion_enc         String               @default("")
+  disponibilidad_enc    String               @default("")
+  referido_por_enc      String               @default("")
+  informe_visible       Int                  @default(1)
+  satisfaccion          Int                  @default(0)
+  satisfaccion_nota_enc String               @default("")
+  codigo_seguimiento    String               @unique(map: "idx_crm_personas_codigo_seguimiento") @default(dbgenerated("((((('CRM-'::text || upper(substr(encode(gen_random_bytes(6), 'hex'::text), 1, 4))) || '-'::text) || upper(substr(encode(gen_random_bytes(6), 'hex'::text), 1, 4))) || '-'::text) || upper(substr(encode(gen_random_bytes(6), 'hex'::text), 1, 4)))"))
+  crm_citas             crm_citas[]
+  crm_derivaciones      crm_derivaciones[]
+  crm_eventos           crm_eventos[]
+  crm_grupo_personas    crm_grupo_personas[]
+  crm_interacciones     crm_interacciones[]
+  crm_pasos             crm_pasos[]
+  usuarios              Usuarios             @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  solicitudes           Solicitudes?         @relation(fields: [solicitud_id], references: [id], onUpdate: NoAction)
+  crm_planes            crm_planes[]
+  crm_tareas            crm_tareas[]
+
+  @@index([abogado_id, etapa], map: "idx_crm_personas_abogado")
+  @@index([abogado_id, fecha_hito], map: "idx_crm_personas_hito")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_planes {
+  id           Int           @id @default(autoincrement())
+  abogado_id   Int
+  persona_id   Int?
+  fuente       String
+  fecha        String
+  texto_enc    String        @default("")
+  hecho        Int           @default(0)
+  creado_en    String        @default(dbgenerated("ahora()"))
+  usuarios     Usuarios      @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas crm_personas? @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, fecha], map: "idx_crm_planes")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_tareas {
+  id           Int           @id @default(autoincrement())
+  abogado_id   Int
+  persona_id   Int?
+  texto_enc    String
+  vence        String        @default("")
+  hecha        Int           @default(0)
+  creado_en    String        @default(dbgenerated("ahora()"))
+  usuarios     Usuarios      @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crm_personas crm_personas? @relation(fields: [persona_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, hecha, vence], map: "idx_crm_tareas")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model crm_zona_notas {
+  id         Int      @id @default(autoincrement())
+  abogado_id Int
+  region     String   @default("")
+  comuna     String   @default("")
+  texto_enc  String
+  creado_en  String   @default(dbgenerated("ahora()"))
+  usuarios   Usuarios @relation(fields: [abogado_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([abogado_id, comuna], map: "idx_crm_zona_notas")
 }

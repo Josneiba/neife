@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 
 // Igual que nucleo.test.ts: Postgres local y un esquema propio que se borra al terminar.
-const BASE = process.env.TEST_DATABASE_URL ?? "postgres://postgres@localhost:5433/neife";
+const BASE = process.env.TEST_DATABASE_URL ?? "postgres://postgres@127.0.0.1:5432/neife";
 const ESQUEMA = `tcrm_${process.pid}`;
 process.env.DATABASE_URL = `${BASE}${BASE.includes("?") ? "&" : "?"}options=-c%20search_path%3D${ESQUEMA}`;
 process.env.DATA_ENCRYPTION_KEY = randomBytes(32).toString("hex");

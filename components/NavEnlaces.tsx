@@ -4,7 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icono, type NombreIcono } from "./Iconos";
 
-export type Enlace = { href: string; texto: string; opcional?: boolean; contador?: number; icono?: NombreIcono };
+export type Enlace = {
+  href: string;
+  texto: string;
+  opcional?: boolean;
+  compacto?: boolean;
+  soloCasos?: boolean;
+  contador?: number;
+  icono?: NombreIcono;
+};
 
 function esActual(pathname: string, href: string, exacto?: boolean): boolean {
   if (href.includes("#")) return false;
@@ -16,16 +24,19 @@ export function NavSitio({ enlaces }: { enlaces: Enlace[] }) {
   const pathname = usePathname();
   return (
     <>
-      {enlaces.map((e) => (
-        <Link
-          key={e.href}
-          href={e.href}
-          className={e.opcional ? "nav-opcional" : undefined}
-          aria-current={esActual(pathname, e.href) ? "page" : undefined}
-        >
-          {e.texto}
-        </Link>
-      ))}
+      {enlaces.map((e) => {
+        if (e.soloCasos && pathname !== "/casos") return null;
+        return (
+          <Link
+            key={e.href}
+            href={e.href}
+            className={e.compacto ? "nav-opcional nav-compacto" : e.opcional ? "nav-opcional" : undefined}
+            aria-current={esActual(pathname, e.href) ? "page" : undefined}
+          >
+            {e.texto}
+          </Link>
+        );
+      })}
     </>
   );
 }

@@ -1,0 +1,90 @@
+/*
+  Neife · Portada: entradas independientes a Casos legales, Inversión y Propiedades.
+*/
+
+.mitades {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  min-height: max(560px, calc(100vh - 220px));
+  margin-bottom: calc(-1 * clamp(40px, 6vw, 64px));
+}
+.mitad {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 56px clamp(24px, 6vw, 84px);
+}
+.mitad h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mitad h2::after { display: none; }
+.mitad p { margin: 0; max-width: 30ch; font-size: 1.25rem; line-height: 1.35; }
+.mitad .btn { text-decoration: none; margin-top: 4px; }
+
+.mitad-legal {
+  background: var(--pergamino) repeating-linear-gradient(180deg, transparent 0 33px, rgba(136, 88, 78, 0.08) 33px 34px);
+  border-right: 8px solid var(--cafe-estante);
+}
+.mitad-legal > .icono { color: var(--cafe); }
+
+.mitad-inversion {
+  --inv-tinta: #13233a;
+  --inv-tinta-2: #1b3252;
+  --inv-bronce: #a8843a;
+  --inv-bronce-claro: #dcbc6c;
+  background:
+    repeating-linear-gradient(135deg, rgba(220, 188, 108, 0.06) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, var(--inv-tinta), var(--inv-tinta-2));
+  color: #fff;
+}
+.mitad-inversion > .icono { color: var(--inv-bronce-claro); }
+.mitad-inversion h2 { color: #fff; font-family: var(--f-titulo, "Cinzel", Georgia, serif); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: 0.02em; line-height: 1.2; }
+.mitad-inversion p { color: #d4deec; }
+
+.btn-inversion { background: #dcbc6c; color: #13233a; border-color: #dcbc6c; }
+.btn-inversion:hover:not(:disabled) { background: #ecd392; border-color: #ecd392; color: #13233a; }
+
+@media (max-width: 800px) {
+  .mitades { grid-template-columns: 1fr; min-height: 0; }
+  .mitad { padding: 34px 22px; }
+  .mitad-legal { border-right: 0; border-bottom: 8px solid var(--cafe-estante); }
+}
+
+.mitad-propiedades {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 222, 89, 0.05) 0 1px, transparent 1px 10px),
+    linear-gradient(180deg, var(--pizarra-hondo), var(--pizarra));
+  color: #fff;
+  border-left: 8px solid var(--cafe-estante);
+}
+.mitad-propiedades > .icono { color: var(--amarillo); }
+.mitad-propiedades h2 { color: #fff; font-family: var(--f-titulo, "Cinzel", Georgia, serif); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: 0.02em; line-height: 1.2; }
+.mitad-propiedades p { color: #e4eaea; }
+.btn-propiedades { background: var(--amarillo); color: var(--pizarra-hondo); border-color: var(--amarillo); }
+.btn-propiedades:hover:not(:disabled) { background: #ffe97d; border-color: #ffe97d; color: var(--pizarra-hondo); }
+.mitades[style*="--n:3"] .mitad h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); max-width: 16ch; }
+@media (max-width: 800px) {
+  .mitad-propiedades { border-left: 0; border-top: 8px solid var(--cafe-estante); }
+}
+
+.prop-hero { background: linear-gradient(180deg, var(--pizarra-hondo), var(--pizarra)); color: #fff; padding: 64px 0 56px; border-bottom: 6px solid var(--cafe-estante); }
+.prop-hero .icono { color: var(--amarillo); margin-bottom: 14px; }
+.prop-hero h1 { color: #fff; max-width: 18ch; }
+.prop-bajada { max-width: 46ch; font-size: 1.25rem; margin: 12px 0 26px; color: #e4eaea; }
+.prop-hero .btn { text-decoration: none; }
+.prop-cuerpo { padding-top: 52px; display: grid; gap: 22px; }
+.prop-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.prop-rol { background: var(--hoja); border: 1px solid var(--pergamino-borde); border-top: 3px solid var(--cafe); padding: 24px 22px; display: grid; gap: 10px; align-content: start; box-shadow: 0 0 0 5px var(--crema-claro), 0 0 0 6px var(--pergamino-borde); }
+.prop-rol h3 { margin: 0; font-size: 1.35rem; }
+.prop-rol p { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+.prop-cierre { text-align: center; color: var(--suave); margin-top: 8px; }
+@media (max-width: 900px) { .prop-roles { grid-template-columns: 1fr; } .prop-hero { padding: 40px 0; } }

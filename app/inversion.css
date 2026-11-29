@@ -335,3 +335,25 @@
 @media (prefers-reduced-motion: reduce) {
   .inv-pagina *, .inv-banda * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Landing de /inversion ---------- */
+.inv-hero-land { padding: 64px 0 60px; }
+.inv-hero-land .icono { color: var(--inv-bronce-claro); margin-bottom: 14px; }
+.inv-hero-land h1 { max-width: 20ch; }
+.inv-hero-land .inv-bajada { margin-bottom: 26px; }
+.inv-btn.inv-btn-auto { width: auto; min-width: min(100%, 260px); text-decoration: none; }
+.inv-land-cuerpo { display: grid; gap: 36px; padding-top: 52px; }
+.inv-land-pasos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.inv-land-pasos li { background: var(--inv-bono); border: 1px solid var(--inv-papel-2); border-top: 3px solid var(--inv-bronce); padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
+.inv-land-pasos p { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--inv-suave); }
+.inv-land-num { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: var(--inv-tinta); color: var(--inv-bronce-claro); font-family: var(--inv-nums); font-weight: 600; font-size: 0.95rem; }
+.inv-land-puntos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 1.1rem; }
+.inv-land-puntos li { display: flex; align-items: center; gap: 8px; }
+.inv-land-puntos svg { color: var(--inv-sube); flex: none; }
+.inv-land-cuerpo .inv-aviso-corto { color: var(--inv-suave); }
+@media (max-width: 900px) { .inv-land-pasos { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .inv-hero-land { padding: 40px 0; }
+  .inv-land-cuerpo { padding-top: 36px; }
+  .inv-btn.inv-btn-auto { width: 100%; }
+}

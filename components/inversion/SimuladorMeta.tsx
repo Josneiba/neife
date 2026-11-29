@@ -95,7 +95,7 @@ export function SimuladorMeta({ snapshot, inicial }: { snapshot: Snapshot; inici
 
   return (
     <div className="inv-mesa">
-      <form className="inv-boleta" method="get" action="/inversion" onSubmit={(e) => e.preventDefault()} aria-label="Tu meta de inversión">
+      <form className="inv-boleta" method="get" action="/inversion/simulador" onSubmit={(e) => e.preventDefault()} aria-label="Tu meta de inversión">
         <h2>Tu meta</h2>
         <div className="inv-campos">
           {CAMPOS.map((c) => {

@@ -58,9 +58,15 @@ export const INVERSION = {
   titulo: "Mide tu meta de inversión antes de arriesgar un peso",
   bajada:
     "Pones cuánto tienes, cuánto quieres ganar y en cuánto tiempo. Te mostramos, con datos históricos, qué tan realista es y qué riesgo trae. No vendemos nada ni tocamos tu dinero.",
-  banda: {
-    titulo: "Invertir con números a la vista",
-    texto:
-      "Aparte de tu caso legal: un simulador que mide qué tan realista es una meta de inversión, con varios estilos de inversión probados en la historia y un escenario prudente. Educativo, sin comisiones y sin guardar lo que escribes.",
-  },
+};
+
+export const LANDING_INVERSION = {
+  titulo: "Mide si tu meta de inversión es realista",
+  bajada: "Pones cuánto tienes, cuánto quieres ganar y en cuánto tiempo. Ves qué tan posible fue en la historia y qué riesgo trae.",
+  pasos: [
+    { titulo: "Cuentas tu meta", texto: "Capital, ganancia que buscas, plazo y cuánta pérdida aceptas." },
+    { titulo: "La comparamos con la historia", texto: "Probamos varios estilos de inversión en datos del pasado y en un escenario prudente." },
+    { titulo: "Ves qué tan realista es", texto: "Un resultado claro, con el riesgo a la vista y sin promesas." },
+  ],
+  puntos: ["Herramienta educativa", "Sin comisiones", "No guarda lo que escribes", "No toca tu dinero"],
 };

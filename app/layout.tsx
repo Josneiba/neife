@@ -11,13 +11,14 @@ import "@fontsource/cormorant-garamond/700.css";
 import "./globals.css";
 import "./tema.css";
 import "./inversion.css";
+import "./portada.css";
 import { BarraNavegacion } from "@/components/BarraNavegacion";
 import { connection } from "next/server";
 
 export const metadata: Metadata = {
-  title: { default: "Neife · Casos legales", template: "%s | Neife" },
+  title: { default: "Neife", template: "%s | Neife" },
   icons: { icon: "/icon.png", apple: "/icon.png" },
-  description: "Cuenta tu caso, conoce qué leyes de Chile pueden favorecerte y conecta con un abogado de la materia. Orientación legal general.",
+  description: "Neife reúne herramientas para ordenar tus casos legales, inversiones y propiedades.",
 };
 
 export const viewport: Viewport = {
