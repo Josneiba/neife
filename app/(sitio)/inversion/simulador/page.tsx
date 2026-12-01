@@ -7,6 +7,9 @@ import { COMO_SE_CALCULA, INVERSION } from "@/lib/inversion/contenido";
 import { DIAS_AVISO, DIAS_OCULTAR_MERCADO, cargarSnapshot } from "@/lib/inversion/datos";
 import { conSigno, fechaDMA } from "@/lib/inversion/formato";
 import { diasDeAntiguedad, normalizarEntrada, type Entrada } from "@/lib/inversion/simulador";
+import { SubnavInversion } from "@/components/inversion/SubnavInversion";
+import { cargarTratados } from "@/lib/tratados/datos";
+import { contextoTratados } from "@/lib/tratados/consulta";
 
 export const metadata: Metadata = {
   title: "Simulador de metas de inversión",
@@ -33,6 +36,8 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
   }
 
   const { snapshot } = carga;
+  const tratadosCarga = cargarTratados();
+  const tratados = tratadosCarga.ok ? contextoTratados(tratadosCarga.datos, primero(sp.pais)) : null;
   const dias = diasDeAntiguedad(snapshot.datos_hasta, new Date());
   const inicial: Entrada = normalizarEntrada({
     capital: primero(sp.capital),
@@ -59,6 +64,7 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
       ) : null}
       {!snapshot.demo && mostrarCinta ? <CintaMercado snapshot={snapshot} /> : null}
 
+      <SubnavInversion actual="meta" />
       <header className="inv-hero">
         <div className="contenedor">
           <h1>{INVERSION.titulo}</h1>
@@ -68,10 +74,10 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
       </header>
 
       <div className="contenedor inv-cuerpo">
-        <SimuladorMeta snapshot={snapshot} inicial={inicial} />
+        <SimuladorMeta snapshot={snapshot} inicial={inicial} tratados={tratados} />
 
-        <section className="inv-como" aria-labelledby="inv-como-t">
-          <h2 id="inv-como-t">Cómo se calcula</h2>
+        <details className="inv-plegable inv-como">
+          <summary>Cómo se calcula</summary>
           <ul>
             {COMO_SE_CALCULA.map((c) => (
               <li key={c.titulo}>
@@ -83,7 +89,7 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
           <p className="inv-nota">
             Datos hasta el {fechaDMA(snapshot.datos_hasta)} · fuente: {snapshot.fuente} · costo de operar supuesto: {snapshot.costo_bps} pb por operación · todo en dólares.
           </p>
-        </section>
+        </details>
 
         {papel.length ? (
           <section className="inv-papel" aria-labelledby="inv-papel-t">
@@ -109,7 +115,7 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
           </section>
         ) : null}
 
-        <AvisoLargo />
+        <AvisoLargo plegable />
         <p className="inv-volver">
           ¿Buscabas orientación legal? <Link href="/casos">Ir a casos legales</Link>. <Link href="/inversion">Volver a inversión</Link>.
         </p>

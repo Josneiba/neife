@@ -2,9 +2,11 @@
 
 import { useId, useMemo, useState } from "react";
 import { Icono } from "@/components/Iconos";
+import { MesaPanel } from "@/components/mesa/MesaPanel";
 import { VEREDICTOS } from "@/lib/inversion/contenido";
 import { conSigno, dolares, porcentaje, probTexto } from "@/lib/inversion/formato";
-import { LIMITES, evaluar, leerNumero, type Entrada, type Resultado } from "@/lib/inversion/simulador";
+import { LIMITES, diasDeAntiguedad, evaluar, leerNumero, type Entrada, type Resultado } from "@/lib/inversion/simulador";
+import { mesaInversion, type ContextoTratados } from "@/lib/mesa/mesas/inversion";
 import type { Snapshot } from "@/lib/inversion/tipos";
 import { GraficoProbabilidad } from "./GraficoProbabilidad";
 
@@ -81,12 +83,16 @@ function FilaEstilo({ r, activo, alElegir }: { r: Resultado; activo: boolean; al
   );
 }
 
-export function SimuladorMeta({ snapshot, inicial }: { snapshot: Snapshot; inicial: Entrada }) {
+export function SimuladorMeta({ snapshot, inicial, tratados = null }: { snapshot: Snapshot; inicial: Entrada; tratados?: ContextoTratados }) {
   const base = useId();
   const [campos, setCampos] = useState<Campos>(() => aTexto(inicial));
   const [elegido, setElegido] = useState<string | null>(null);
 
   const ev = useMemo(() => evaluar(snapshot, campos), [snapshot, campos]);
+  const mesa = useMemo(
+    () => mesaInversion(ev, snapshot, { diasDatos: diasDeAntiguedad(snapshot.datos_hasta, new Date()), tratados }),
+    [ev, snapshot, tratados],
+  );
   const seleccion: Resultado | null = ev.resultados.find((r) => r.estilo.id === elegido) ?? ev.mejor ?? ev.masCercano ?? null;
   const { entrada } = ev;
   const meta = entrada.metaPct / 100;
@@ -212,6 +218,8 @@ export function SimuladorMeta({ snapshot, inicial }: { snapshot: Snapshot; inici
         ) : null}
         {ev.sinDatos.length ? <p className="inv-nota">Sin historia suficiente para {entrada.meses} meses: {ev.sinDatos.map((e) => e.nombre).join(", ")}.</p> : null}
       </section>
+
+      <MesaPanel mesa={mesa} titulo="La mesa de inversión" />
     </div>
   );
 }

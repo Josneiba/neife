@@ -1,0 +1,1537 @@
+{
+ "version": 1,
+ "verificado_en": "2026-11-29",
+ "fuente": "SUBREI, Acuerdos Comerciales Vigentes",
+ "fuente_url": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes",
+ "acuerdos": [
+  {
+   "id": "alianza-del-pacifico",
+   "nombre": "Chile–Alianza del Pacífico",
+   "tipo": "otro",
+   "tipo_texto": "Mecanismo de integración regional (Acuerdo Marco y Protocolo Adicional)",
+   "firma": "2014-02-10",
+   "en_vigor": "2016-05-01",
+   "partes": [
+    "Colombia",
+    "México",
+    "Perú"
+   ],
+   "bloque": "Alianza del Pacífico",
+   "resumen": "Mecanismo de integración entre Chile, Colombia, México y Perú. Su Protocolo Adicional fija normas comunes de comercio y acumulación de origen.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": null,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": "Al entrar en vigor el 92% de las líneas arancelarias quedó libre de arancel entre los cuatro países, salvo el azúcar y algunos productos relacionados; el resto llega a cero en 2030.",
+    "libre_arancel_pct": 92,
+    "plazo_completo": "2030"
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "Acuerdo Marco firmado el 2012-06-06 y en vigor el 2015-07-20",
+    "Protocolo Adicional firmado el 2014-02-10 y en vigor el 2016-05-01",
+    "Primer y segundo protocolos modificatorios en vigor el 2020-04-01"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/alianza-del-pacifico",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/alianza/capitulos/protocolo_adicional-al_acuerdo_marco_de_ap_completo.pdf?sfvrsn=da9db3e0_2",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/alianza/capitulos/01-1-lista-de-desgravacion-chile.pdf?sfvrsn=3deece3e_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "argentina",
+   "nombre": "Chile–Argentina",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2019-05-01",
+   "partes": [
+    "Argentina"
+   ],
+   "bloque": null,
+   "resumen": "ALC bilateral orientado a estimular inversiones, fortalecer cadenas de valor y aprovechar los mercados. Incluye inversiones, servicios, contratación pública, comercio electrónico, pymes, laboral, ambiente y género.",
+   "capitulos": {
+    "bienes": false,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": null,
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": null,
+   "hitos": [
+    "2016: los gobiernos acuerdan negociar un ALC bilateral (VIII Reunión Binacional de Ministros, 15-16 de diciembre)",
+    "2017: inicio de negociaciones y firma por los cancilleres (sin mes ni día)",
+    "2019 (mayo): entrada en vigor"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/argentina",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/argentina/texto-acuerdo-de-libre-comercio-chile-argentina.pdf?sfvrsn=da8b6d7_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/argentina/capitulos-argentina/8-capitulo-8-inversiones-(incluye-anexo-medidas-disconformes-futuras-con-directrices).pdf?sfvrsn=c2c67b14_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "australia",
+   "nombre": "Chile–Australia",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": "2008-07-30",
+   "en_vigor": "2009-03-06",
+   "partes": [
+    "Australia"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral que cubre bienes, servicios, inversiones, compras públicas y propiedad intelectual, con comités de consulta y solución de controversias y un marco de cooperación.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Al entrar en vigencia se liberalizó cerca de 90% de los productos, con un plazo máximo de seis años; desde el 1 de enero de 2015 todos los bienes quedaron sin arancel.",
+    "libre_arancel_pct": 100,
+    "plazo_completo": "Hasta el 1 de enero de 2015"
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "2008-07-30: firma del tratado",
+    "2009-03-06: entrada en vigencia",
+    "2015-01-01: liberalización del 100% de los aranceles de bienes"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/australia",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/australia/capitulos/capítulo-10-inversión.pdf?sfvrsn=2a79caac_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/australia/anexos-australia/27-anexo-3-b-eliminación-de-derechos-de-aduana.pdf?sfvrsn=669b0001_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "bolivia",
+   "nombre": "Chile–Bolivia",
+   "tipo": "ace",
+   "tipo_texto": "Acuerdo de Complementación Económica (ACE N° 22)",
+   "firma": "1993-04-06",
+   "en_vigor": "1993-04-06",
+   "partes": [
+    "Bolivia"
+   ],
+   "bloque": null,
+   "resumen": "ACE N° 22, firmado en Santa Cruz de la Sierra, con programa de liberalización comercial profundizado en 2006.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "En marzo de 2006 Chile otorgó preferencia del 100% a productos bolivianos, salvo trigo, harina de trigo y azúcar (cuota anual de 6 mil toneladas libre de arancel para el azúcar).",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "Firma y entrada en vigor el 1993-04-06",
+    "Profundización del programa de liberalización en marzo de 2006"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/bolivia",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/bolivia/acuerdo-de-complementación-económica-ace-n-22.pdf?sfvrsn=2854900d_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/bolivia/capitulos-bolivia/9-capítulo-viii-inversiones.pdf?sfvrsn=5020f361_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/bolivia/anexos-bolivia/anexo-iii-preferencias-otorgadas-por-chile-a-bolivia.pdf?sfvrsn=b9ef4c22_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "brasil",
+   "nombre": "Chile–Brasil",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio Chile-Brasil (64° Protocolo Adicional al ACE N° 35)",
+   "firma": null,
+   "en_vigor": "2022-01-25",
+   "partes": [
+    "Brasil"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo de libre comercio bilateral que complementa la liberalización ya alcanzada en el ACE N° 35 e incorpora disciplinas modernas para bienes y servicios.",
+   "capitulos": {
+    "bienes": false,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "La página no indica porcentajes ni plazos de desgravación ni listas arancelarias; las listas que enlaza son de compromisos de servicios. Remite al buscador de aranceles.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2018-04-27: declaración conjunta de los presidentes en Brasilia para negociar el acuerdo",
+    "2022-01-25: entrada en vigor mediante el Sexagésimo Cuarto Protocolo Adicional al ACE N° 35",
+    "2025-04-24: visita de Estado del Presidente Boric a Brasil"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/brasil",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/brasil/ace_035_064.pdf?sfvrsn=7be5ce63_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/brasil/8---cooperacion-y-facilitacion-de-inversiones.pdf?sfvrsn=b05737a6_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "cptpp",
+   "nombre": "Chile–CPTPP",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado Integral y Progresista de Asociación Transpacífico (acuerdo de integración económica plurilateral)",
+   "firma": "2018-03-08",
+   "en_vigor": "2023-02-21",
+   "partes": [
+    "Australia",
+    "Brunei",
+    "Canadá",
+    "Japón",
+    "Malasia",
+    "México",
+    "Nueva Zelanda",
+    "Perú",
+    "Reino Unido",
+    "Singapur",
+    "Vietnam"
+   ],
+   "bloque": "CPTPP",
+   "resumen": "Acuerdo plurilateral de la región Asia-Pacífico que cubre bienes, servicios, inversión, compras públicas, comercio electrónico, propiedad intelectual, trabajo y medio ambiente. Incorpora por referencia el TPP original con disposiciones suspendidas.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "La página no indica porcentajes ni plazos de desgravación; solo remite al buscador de aranceles.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": null,
+   "hitos": [
+    "2018-03-08: firma del CPTPP en Santiago",
+    "2022-10-11: aprobación del Senado chileno",
+    "2023-02-21: entrada en vigor para Chile"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/cptpp/",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/cptpp/cptpp-en-espanol.pdf?sfvrsn=da297887_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/tratado-tpp11/9--inversion.pdf?sfvrsn=686bc783_0",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "canada",
+   "nombre": "Chile–Canadá",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": "1996-12-05",
+   "en_vigor": "1997-07-05",
+   "partes": [
+    "Canadá"
+   ],
+   "bloque": null,
+   "resumen": "Primer TLC de Chile con un país desarrollado; cubre bienes, servicios, inversión, medio ambiente y laboral. Fue ampliado después con compras públicas, servicios financieros y una modernización vigente desde 2019.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "El programa de desgravación terminó el 1 de enero de 2003; la página indica que 98,6% de los productos canadienses y 98,5% de los chilenos quedaron libres de impuestos. No entrega detalle por línea arancelaria.",
+    "libre_arancel_pct": null,
+    "plazo_completo": "Programa finalizado el 1 de enero de 2003"
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "1997-07-05: entrada en vigor del TLC",
+    "2008-09-05: entrada en vigor del capítulo de compras públicas",
+    "2019-02-05: entran en vigor los acuerdos de modernización firmados en 2017"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/canada/",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/canadá/texto-completo-acuerdo-(1).pdf?sfvrsn=ee19e73a_0",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/canadá/textos-del-acuerdo/7-tercera-parte-inversion-servicios-y-asuntos-relacionados-capitulo-g-inversion.pdf?sfvrsn=a3728b96_4",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "centroamerica",
+   "nombre": "Chile–Centroamérica",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2002-02-14",
+   "partes": [
+    "Costa Rica",
+    "El Salvador",
+    "Guatemala",
+    "Honduras",
+    "Nicaragua"
+   ],
+   "bloque": null,
+   "resumen": "TLC con normas comunes y protocolos bilaterales con cada país centroamericano. Entró en vigor de forma progresiva entre 2002 y 2012.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Los protocolos bilaterales contienen los programas de desgravación de cada país; la página no indica porcentajes ni plazos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "Costa Rica en vigor el 2002-02-14 y El Salvador el 2002-06-01",
+    "Honduras en vigor el 2008-07-19 y Guatemala el 2010-03-23",
+    "Nicaragua en vigor el 2012-10-19"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/centroamerica",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/centroamerica/texto-completo-acuerdo-parte-organica.pdf?sfvrsn=3b0da455_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/centroamerica/capitulos-centroamerica/11-cuarta-parte-inversión-servicios-y-asuntos-relacionados-capitulo-10-inversion.pdf?sfvrsn=5a5c4ca4_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/default-document-library/anexo-3-04-programa-de-desgravación-arancelaria-de-chile.pdf?sfvrsn=9c1522b9_0",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "china",
+   "nombre": "Chile–China",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2006-10-01",
+   "partes": [
+    "China"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral negociado por etapas: bienes (vigente 2006), servicios (2010) e inversiones (2014), más un protocolo de profundización firmado el 11 de noviembre de 2017 y vigente en 2019.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Desde el 1 de enero de 2015, 97,2% de las mercancías chilenas (7.336 categorías) ingresa libre de arancel a China; los productos chinos entran libres a Chile salvo cerca de 2% en la Lista de Exclusión. Los plazos por categoría están en los anexos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2006-10-01: entrada en vigor del TLC en Bienes (firmado en noviembre de 2005)",
+    "2014-02-08: entrada en vigor del Acuerdo Suplementario de Inversiones",
+    "2017-11-11: firma del Protocolo de profundización; vigente en 2019"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/china/",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/default-document-library/29-acuerdo-suplementario-sobre-inversiones.pdf?sfvrsn=57b3f3d_3",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/default-document-library/17-lista-de-chile---eliminación-arancelaria.pdf?sfvrsn=be3ecd27_3",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "colombia",
+   "nombre": "Chile–Colombia",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": "2006-11-27",
+   "en_vigor": "2009-05-08",
+   "partes": [
+    "Colombia"
+   ],
+   "bloque": null,
+   "resumen": "TLC que profundiza el acuerdo de alcance parcial de 1994 (ACE N° 24) e incorpora servicios, inversiones y compras públicas.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Desde el 1 de enero de 2012 el 100% del universo arancelario entre ambos países está desgravado.",
+    "libre_arancel_pct": 100,
+    "plazo_completo": "2012-01-01"
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "Acuerdo de alcance parcial en vigor en 1994",
+    "Firma del ALC el 2006-11-27",
+    "Entrada en vigor el 2009-05-08"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/colombia",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/colombia/ace-24.pdf?sfvrsn=bba04737_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/colombia/protocolo-colombia/10-capitulo-9-inversión.pdf?sfvrsn=df8abdc_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "corea-del-sur",
+   "nombre": "Chile–Corea del Sur",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2004-04-01",
+   "partes": [
+    "Corea del Sur"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral de cobertura amplia: acceso a mercados, inversiones, servicios, telecomunicaciones, personas de negocios y propiedad intelectual. Firmado en febrero de 2003; en profundización con varias rondas desde 2018.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Hay categorías de desgravación con plazos desde la eliminación inmediata hasta un máximo de 16 años, cumplido en 2020; la página no da porcentajes ni listas de productos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": "Hasta 16 años, cumplido en 2020"
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "2003-02: firma del tratado (la página no indica el día)",
+    "2004-04-01: entrada en vigor",
+    "2016: declaración conjunta en APEC para iniciar la profundización del TLC"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/corea-del-sur",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/corea-del-sur/capitulos-corea-del-sur/11-capítulo-10-inversiones.pdf?sfvrsn=c8717e89_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/corea-del-sur/anexos-corea-del-sur/54-lista-de-chile.pdf?sfvrsn=a4726690_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "cuba",
+   "nombre": "Chile–Cuba",
+   "tipo": "ace",
+   "tipo_texto": "Acuerdo de Complementación Económica N° 42 (ACE N° 42)",
+   "firma": null,
+   "en_vigor": "2008-06-27",
+   "partes": [
+    "Cuba"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo bilateral de preferencias arancelarias recíprocas, ampliado por tres protocolos adicionales sobre acceso a mercado, obstáculos técnicos, origen y solución de controversias.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Cuba otorgó rebaja arancelaria del 100% a 878 productos chilenos y Chile a 281 productos cubanos. Las listas están en los Anexos I y II; la página no da plazos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "1999: firma del ACE N° 42 (según la página; sin día ni mes)",
+    "2008-08-28: entrada en vigencia",
+    "2018 (enero): vigencia del Tercer Protocolo Adicional"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/cuba",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/cuba/acuerdo-de-complementaci%C3%B3n-econ%C3%B3mica-ace-n-42-chile-cuba.pdf?sfvrsn=42e9782f_0",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/cuba/anexos/anexo-ii-preferencias-otorgadas-por-chile.pdf?sfvrsn=79e8a3fe_0",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "depa",
+   "nombre": "Chile–DEPA (Nueva Zelanda, Singapur, Corea, Costa Rica)",
+   "tipo": "economia_digital",
+   "tipo_texto": "Acuerdo de Asociación de Economía Digital (DEPA)",
+   "firma": "2020-06-11",
+   "en_vigor": "2021-11-23",
+   "partes": [
+    "Corea del Sur",
+    "Costa Rica",
+    "Nueva Zelanda",
+    "Singapur"
+   ],
+   "bloque": "DEPA",
+   "resumen": "Acuerdo para aprovechar la economía digital con reglas sobre comercio digital, flujo de datos, productos digitales e inclusión, con énfasis en MIPYMES. Incluye libre flujo de datos, no discriminación de productos digitales y no localización forzada.",
+   "capitulos": {
+    "bienes": false,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": null,
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": null,
+   "hitos": [
+    "2020-06-11: firma del acuerdo",
+    "2024-03-19: entrada en vigor del Protocolo que hace vinculantes cuatro disposiciones",
+    "2024-05-03: adhesión de la República de Corea"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/depa",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/depa/depa-es.pdf?sfvrsn=4122158b_2",
+    "capitulo_inversion": null,
+    "desgravacion": null,
+    "buscador_aranceles": null
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "efta",
+   "nombre": "Chile–EFTA",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": "2003-06-26",
+   "en_vigor": "2004-12-01",
+   "partes": [
+    "Islandia",
+    "Liechtenstein",
+    "Noruega",
+    "Suiza"
+   ],
+   "bloque": "Asociación Europea de Libre Comercio (EFTA)",
+   "resumen": "Tratado de libre comercio con los cuatro países de la EFTA que busca consolidar la relación con Europa. Está en proceso de modernización, con negociaciones concluidas según noticias de enero y junio de 2024.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "La página no da plazos ni porcentajes por producto; solo informa que en 2019 cerca de 97,5% del valor exportado por Chile al bloque entró libre de arancel y cerca de 83,3% de las importaciones desde EFTA quedó libre de arancel.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2004-12-01: entrada en vigencia del acuerdo",
+    "2019-09: inicio formal de la modernización con primera ronda en Santiago",
+    "2024-01-22: titular de prensa indica el cierre exitoso de las negociaciones de modernización"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/efta",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/efta/texto-completo-acuerdo.pdf?sfvrsn=7010afaf_0",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/efta/anexos/anexo-vi-eliminaci%C3%B3n-de-aranceles-aduaneros.pdf?sfvrsn=76d1aa6b_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "ecuador",
+   "nombre": "Chile–Ecuador",
+   "tipo": "ace",
+   "tipo_texto": "Acuerdo de Integración Comercial (ACE N° 75)",
+   "firma": "2020-08-13",
+   "en_vigor": "2022-05-16",
+   "partes": [
+    "Ecuador"
+   ],
+   "bloque": null,
+   "resumen": "Actualiza el ACE N° 65 con disciplinas modernas: servicios, comercio electrónico, compras públicas, Mipymes, cadenas de valor y temas laborales, ambientales y de género.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Desde la entrada en vigor, el 99,3% de los ítems arancelarios chilenos tiene preferencias para ingresar a Ecuador, con cuotas para ciertos productos agrícolas; no se indican plazos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "ACE N° 32 firmado el 1994-12-20",
+    "ACE N° 65 en vigor el 2010-01-25",
+    "Firma virtual del ACE N° 75 el 2020-08-13"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/ecuador",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/ecuador/acuerdo-de-complementación-económica-chile-ecuador-ace-n-65.pdf?sfvrsn=c07afa7e_2",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos-comerciales/ecuador/anexo-2-1-lista-de-chile.pdf?sfvrsn=96fb8fa9_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "emiratos-arabes-unidos",
+   "nombre": "Chile–Emiratos Árabes Unidos",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación Económica Integral (CEPA)",
+   "firma": "2024-07-29",
+   "en_vigor": "2025-11-24",
+   "partes": [
+    "Emiratos Árabes Unidos"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo bilateral de asociación económica integral, presentado como el primer acuerdo comercial de Chile con un país de Medio Oriente. Destaca oportunidades en seguridad alimentaria, servicios e inversión.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Para las exportaciones chilenas mejora el acceso de cerca del 98% de los productos (97% desde la entrada en vigor y 1% más al tercer año). Para las importaciones desde EAU, cerca del 99,5% (99% al inicio y 0,5% adicional en tres etapas, sin detallar sus plazos).",
+    "libre_arancel_pct": 98,
+    "plazo_completo": "Exportaciones chilenas: 97% al inicio y 1% adicional al tercer año"
+   },
+   "origen": null,
+   "hitos": [
+    "2019-05-17: anuncio del lanzamiento de las negociaciones en Viña del Mar (APEC Chile)",
+    "2024-07: suscripción del acuerdo en Abu Dhabi",
+    "2025-11-24: entrada en vigor internacional"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/emiratos-arabes-unidos",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/cepa/12-chapter-12-investment-promotion_ls-24-07-2024_final.pdf?sfvrsn=d92a0fa3_1",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "ee-uu",
+   "nombre": "Chile–Estados Unidos",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": "2003-06-06",
+   "en_vigor": "2004-01-01",
+   "partes": [
+    "Estados Unidos"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo amplio: bienes, servicios, inversión, defensa comercial, comercio electrónico, y temas laborales y ambientales. Incluye protección de inversiones con arbitraje.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "El calendario de desgravación de mercancías se completó el 1 de enero de 2015: según SUBREI, el 100 % del comercio bilateral en bienes goza de arancel cero.",
+    "libre_arancel_pct": 100,
+    "plazo_completo": "completado en 2015"
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "2003-06-06: firma",
+    "2004-01-01: entrada en vigor",
+    "2015-01-01: fin del calendario de desgravación"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/ee-uu",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/eeuu/texto-completo-acuerdo-chile---ee-uu.pdf",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/eeuu/textos-del-acuerdo-eeuu/11-capitulo-10-inversion.pdf",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/eeuu/anexos/anexo-3-3-eliminación-arancelaria.pdf",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "hong-kong",
+   "nombre": "Chile–Hong Kong",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": "2012-09-07",
+   "en_vigor": "2014-11-29",
+   "partes": [
+    "Hong Kong"
+   ],
+   "bloque": null,
+   "resumen": "TLC integral con Hong Kong SAR que consolida su condición de economía sin aranceles y regula bienes, servicios, compras públicas y medio ambiente, entre otros.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": true,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": "Hong Kong no aplica aranceles y el acuerdo lo consolida y prohíbe fijarlos a exportadores chilenos. El 88% del universo arancelario quedó en cero y el 2,3% excluido.",
+    "libre_arancel_pct": 88,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "Firma el 2012-09-07 en Vladivostok, en la cumbre de APEC",
+    "Acuerdo suplementario sobre inversiones suscrito en 2016",
+    "Nuevas listas de servicios modernizadas en vigor desde el 2023-04-06"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/hong-kong",
+    "texto_completo": null,
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/hong-kong/capitulos/lista-aranceles-chile.pdf?sfvrsn=a7a9754e_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "india",
+   "nombre": "Chile–India",
+   "tipo": "aap",
+   "tipo_texto": "Acuerdo de Alcance Parcial (AAP)",
+   "firma": "2006-03-08",
+   "en_vigor": "2007-08-17",
+   "partes": [
+    "India"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo de alcance parcial bilateral, primero que un país latinoamericano firmó individualmente con India. Fue ampliado en 2017 y desde 2023 se negocia un acuerdo de asociación económica (CEPA).",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "La página no da porcentajes ni plazos generales. Con la ampliación de 2017, Chile dio preferencias a 2.099 productos indios e India a 1.110 chilenos, con márgenes de preferencia de 80% a 100%.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2006-03-08: firma del AAP en Nueva Delhi",
+    "2007-08-17: entrada en vigencia del AAP",
+    "2017-05-16: entrada en vigencia de la ampliación"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/india",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/india/acuerdo-chile-india-ingles.pdf?sfvrsn=6901a80e_2",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/india/anexos/25-anexo-a-lista-de-mercancías-de-india-para-chile.pdf?sfvrsn=931c714e_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "indonesia",
+   "nombre": "Chile–Indonesia",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación Económica Integral (CEPA)",
+   "firma": "2017-12-14",
+   "en_vigor": "2019-08-10",
+   "partes": [
+    "Indonesia"
+   ],
+   "bloque": null,
+   "resumen": "CEPA bilateral que en su versión original cubre el comercio preferencial de bienes; un protocolo posterior incorpora comercio de servicios, pendiente de aprobación por Indonesia.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "La página no indica porcentajes ni plazos de desgravación; solo remite a anexos (3-A, 3.10-A, 3.10-B) y listas arancelarias.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2017-12-14: firma en Santiago",
+    "2019-08-10: entrada en vigor",
+    "2022-11-21: firma en Yakarta del Protocolo de Enmienda sobre Comercio de Servicios; aprobado por el Congreso chileno el 2024-06-04"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/indonesia",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/indonesia/indonesia.zip?sfvrsn=e5d5d013_0",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos-comerciales/16-anexo-3-a-eliminaci%C3%B3n-de-aranceles-aduaneros.pdf?sfvrsn=28d15a9a_0",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "japon",
+   "nombre": "Chile–Japón",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación Económica",
+   "firma": "2007-03-27",
+   "en_vigor": "2007-09-03",
+   "partes": [
+    "Japón"
+   ],
+   "bloque": null,
+   "resumen": "Primer acuerdo bilateral de Japón con un país sudamericano. Cubre bienes, inversión, servicios, personas de negocios, compras públicas y propiedad intelectual.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": null,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Chile tiene seis listas de desgravación con plazos inmediato, 5, 7, 10, 12 y 15 años. Cerca del 60 % de las exportaciones chilenas a Japón quedó libre de arancel el primer día.",
+    "libre_arancel_pct": null,
+    "plazo_completo": "hasta 15 años"
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2007-03-27: firma",
+    "2007-09-03: entrada en vigor",
+    "2013: Japón pasa a ser el principal inversionista asiático en Chile"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/japon",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/japon/capitulos/9-capítulo-8-inversión.pdf?sfvrsn=aed4f47_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/japon/anexos/40-lista-de-chile---desgravación-arancelaria.pdf?sfvrsn=7f688694_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "mercosur",
+   "nombre": "Chile–MERCOSUR (ACE N° 35)",
+   "tipo": "ace",
+   "tipo_texto": "Acuerdo de Complementación Económica N° 35",
+   "firma": "1996-07-25",
+   "en_vigor": "1996-10-01",
+   "partes": [
+    "Argentina",
+    "Brasil",
+    "Paraguay",
+    "Uruguay"
+   ],
+   "bloque": "MERCOSUR",
+   "resumen": "Marco para un espacio económico entre Chile y MERCOSUR: liberalización de mercaderías, apertura gradual de servicios, promoción de inversiones e infraestructura física bioceánica. Chile es miembro asociado.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": null,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": "La página no da porcentajes ni plazos; indica que la mayor parte del comercio está liberada, que las listas del período de transición ya no rigen y que desde 2012 las exportaciones chilenas gozan de arancel cero en los cuatro países, sin exclusiones.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "1996-07-25: firma en San Luis, Argentina",
+    "1996-10-01: entrada en vigor",
+    "2024-11-26: Chile y MERCOSUR aprueban la modernización del Régimen de Origen"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/mercosur",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/mercosur/el-acuerdo/ace_035_acuerdo.pdf?sfvrsn=ce00a0f1_4",
+    "capitulo_inversion": null,
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "malasia",
+   "nombre": "Chile–Malasia",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio",
+   "firma": "2010-11-13",
+   "en_vigor": "2012-04-18",
+   "partes": [
+    "Malasia"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral surgido de un estudio de factibilidad de APEC de 2005, negociado en diez rondas entre 2007 y 2010.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": null,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": null,
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "Primera ronda de negociación en Kuala Lumpur en junio de 2007",
+    "Cierre de negociaciones el 2010-05-13",
+    "Firma el 2010-11-13 durante la cumbre de APEC en Japón"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/malasia",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/malasia/acuerdo/malasia-espa%C3%B1ol2-1.pdf?sfvrsn=9c76734d_2",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/malasia/productos/chiles-tariff-schedule-for-malasya.pdf?sfvrsn=60373960_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "mexico",
+   "nombre": "Chile–México",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": null,
+   "en_vigor": "1999-07-31",
+   "partes": [
+    "México"
+   ],
+   "bloque": null,
+   "resumen": "Segundo acuerdo comercial bilateral de Chile y primero de México, sucesor del ACE N° 17 de 1991. Cubre bienes, inversión, servicios, telecomunicaciones, personas de negocios, propiedad intelectual y compras públicas.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "En el contexto del ACE N° 17, la página indica que el 98,3% del universo arancelario está libre de aranceles. No da plazos ni listas para el TLC.",
+    "libre_arancel_pct": 98.3,
+    "plazo_completo": null
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "1991: firma del ACE N° 17, antecedente del TLC",
+    "1999-07-31: entrada en vigencia del TLC",
+    "2008-11-02: entra en vigor el capítulo de compras públicas"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/mexico",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/mexico/texto-completo-acuerdo.pdf?sfvrsn=d4f0536b_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/mexico/capitulos-mexico/10-cuarta-parte-inversión-servicios-y-asuntos-relacionados-capitulo-9-inversion.pdf?sfvrsn=3f553a7b_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "p4",
+   "nombre": "Chile–P4",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación Económica",
+   "firma": "2005-07-18",
+   "en_vigor": "2006-11-08",
+   "partes": [
+    "Brunei",
+    "Nueva Zelanda",
+    "Singapur"
+   ],
+   "bloque": "P4",
+   "resumen": "Asociación estratégica con Singapur, Nueva Zelandia y Brunéi que va más allá del comercio e incluye cooperación laboral y ambiental. Sirvió de base al TPP.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "Singapur liberalizó el 100% de las exportaciones chilenas y Nueva Zelandia el 80% al inicio; en promedio 90% del comercio quedó en cero desde la entrada en vigor y en 2016 el 100% de los productos negociados.",
+    "libre_arancel_pct": 100,
+    "plazo_completo": "máximo 10 años (12 para las importaciones de Chile); 100% en cero en 2016"
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "Negociaciones lanzadas en octubre de 2002 en Los Cabos",
+    "Firma el 2005-07-18",
+    "Entrada en vigor el 2006-11-08 (la línea de tiempo de la página dice marzo de 2006)"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/p4",
+    "texto_completo": null,
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/p4/anexos-p4/36-anexo-i-chile-lista-de-eliminación-arancelaria.pdf?sfvrsn=7ce34739_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "panama",
+   "nombre": "Chile–Panamá",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio (TLC)",
+   "firma": "2006-06-27",
+   "en_vigor": "2008-03-07",
+   "partes": [
+    "Panamá"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral, el primero que Panamá firmó con un país sudamericano. Cubre bienes, origen, aduanas, sanidad, obstáculos técnicos, defensa comercial, comercio e inversiones y servicios transfronterizos.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Panamá dio desgravación inmediata al 64,5% de las exportaciones chilenas y al 2017 el 93% de las líneas estaba libre. Chile rebajó aranceles al 92,5% de las exportaciones panameñas: 5,8% en 5 años y 1,3% en 10 años. Hoy cerca del 100% de la canasta negociada entra a Chile con arancel cero.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "autocertificación",
+   "hitos": [
+    "2006-06-27: firma",
+    "2008-03-07: entrada en vigor",
+    "2016: V reunión de la Comisión de Libre Comercio revisa el programa de liberalización"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/panamá",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/panama/texto-completo-acuerdo-(1).pdf?sfvrsn=d5bf5d11_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/panama/capítulos-panamá/10-capítulo-9-comercio-e-inversiones.pdf?sfvrsn=89c005eb_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/panama/anexos-panama/anexo-i-lista-de-chile.pdf?sfvrsn=5d41c86e_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "paraguay",
+   "nombre": "Chile–Paraguay",
+   "tipo": "comercial",
+   "tipo_texto": "Acuerdo Comercial Chile-Paraguay",
+   "firma": null,
+   "en_vigor": "2024-02-14",
+   "partes": [
+    "Paraguay"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo bilateral de nueva generación que amplía y profundiza la relación regida por el ACE N°35 Chile–MERCOSUR, con mayor inserción en cadenas regionales y globales de valor.",
+   "capitulos": {
+    "bienes": false,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "La página no indica porcentajes, plazos ni listas de desgravación del nuevo acuerdo; el comercio de bienes sigue regido por el ACE N°35, que según la página alcanzó el 100% de los ítems negociados en 2014.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2019-10-22: II Consejo Conjunto en Asunción acuerda negociar el acuerdo",
+    "2023-10-18: el Senado concluye la tramitación legislativa",
+    "2024-02-14: entrada en vigor internacional"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/paraguay",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/acuerdo-comercial-chile-paraguay-firmado.pdf?sfvrsn=91e7d402_1",
+    "capitulo_inversion": null,
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "peru",
+   "nombre": "Chile–Perú",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio (ampliación del ACE N° 38)",
+   "firma": "2006-08-22",
+   "en_vigor": "2009-03-01",
+   "partes": [
+    "Perú"
+   ],
+   "bloque": null,
+   "resumen": "ALC que amplió el ACE N° 38 vigente desde 1998, incorporando inversiones, servicios transfronterizos y solución de controversias.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "En 2015 el 99,6% del universo arancelario estaba libre de arancel; en 2016 se desgravaron los 24 ítems restantes, quedando el 100% en cero.",
+    "libre_arancel_pct": 100,
+    "plazo_completo": "2016"
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "ACE N° 38 en vigor en 1998",
+    "Firma del ALC en Lima el 2006-08-22",
+    "Entrada en vigor del ALC el 2009-03-01"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/peru",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/peru/acuerdo-de-libre-comercio-entre-chile-y-perú.pdf?sfvrsn=26a0ae17_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/peru/capitulos-peru/12-capitulo-11-inversión.pdf?sfvrsn=c6fcdec_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "reino-unido",
+   "nombre": "Chile–Reino Unido",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación Chile–Reino Unido",
+   "firma": "2019-01-30",
+   "en_vigor": "2021-01-01",
+   "partes": [
+    "Reino Unido"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo bilateral que replica el Acuerdo de Asociación Chile–UE para mantener la continuidad comercial tras la salida del Reino Unido de la UE, con un anexo de adaptaciones técnicas.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": null,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": "Los productos liberalizados pueden exportarse a Reino Unido libres de arancel desde 2021. Hay cuotas arancelarias equivalentes al 16,67% de las vigentes con la UE (55,6% para carne de ave chilena). No hay porcentajes ni plazos por producto.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2019-01-30: firma del acuerdo",
+    "2021-01-01: entrada en vigor",
+    "2024-12-16: noticia del ingreso formal del Reino Unido al CPTPP"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/reino-unido/",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/reino-unido/acuerdo-de-asociación-entre-chile-y-uk-(español).pdf?sfvrsn=cc080f99_2",
+    "capitulo_inversion": null,
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "pasfta",
+   "nombre": "Chile–Singapur (Alianza del Pacífico–Singapur, PASFTA)",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio Alianza del Pacífico-Singapur",
+   "firma": null,
+   "en_vigor": "2025-05-03",
+   "partes": [
+    "Perú",
+    "Singapur"
+   ],
+   "bloque": "Alianza del Pacífico",
+   "resumen": "TLC entre la Alianza del Pacífico y Singapur con reglas para bienes, servicios e inversiones. Destaca la acumulación de materiales originarios, útil para abastecer insumos a las Partes, incluidas las MIPYMEs.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": true,
+    "compras_publicas": true,
+    "comercio_digital": true,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "La página no da porcentajes ni plazos; solo enlaza los anexos de acceso a mercados y cronogramas de eliminación arancelaria de cada país.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": null,
+   "hitos": [
+    "2021-07-22: conclusión de las negociaciones",
+    "2025-01-30: aprobación del Senado",
+    "2025-05-03: entrada en vigor para Singapur, Chile y Perú"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/pasfta",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/pasfta/08-pasfta-inversion.pdf?sfvrsn=6e67e7c7_1",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/pasfta/7-annex-3-b-cl.pdf?sfvrsn=4e624f5d_1",
+    "buscador_aranceles": null
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "tailandia",
+   "nombre": "Chile–Tailandia",
+   "tipo": "tlc",
+   "tipo_texto": "Tratado de Libre Comercio (TLC)",
+   "firma": null,
+   "en_vigor": "2015-11-05",
+   "partes": [
+    "Tailandia"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral, quinto de Chile con un miembro de ASEAN. Cubre bienes, servicios, origen, aduanas, sanidad, defensa comercial y cooperación; incluye indicaciones geográficas chilenas y cláusula evolutiva para negociar inversiones.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Acceso preferencial inmediato para cerca del 90% de los productos chilenos sin excepciones; desgravación a 3 años para manzanas, cerezas, kiwi y arándanos; arancel cero para cátodos de cobre, carnes y otros. Los productos tailandeses como petróleo, gas, vehículos y conservas entran con arancel cero desde la vigencia. La página no da plazos generales para Tailandia.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2015: entrada en vigencia del acuerdo (5 de noviembre)",
+    "2016: 93% de las líneas arancelarias desgravadas para productos chilenos",
+    "2017: la primera Comisión de Libre Comercio evalúa positivamente la implementación"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/tailandia",
+    "texto_completo": null,
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/tailandia/anexos-tailandia/18-anexo-3-4-eliminaci%C3%B3n-de-aranceles-aduaneros.pdf?sfvrsn=56ce6afb_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "turkiye",
+   "nombre": "Chile–Türkiye",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2011-03-01",
+   "partes": [
+    "Türkiye"
+   ],
+   "bloque": null,
+   "resumen": "TLC bilateral que busca profundizar los vínculos económicos, con foco en los sectores minero, frutícola, agroalimentario, pesquero y forestal. Vigente desde 2011 y con modernización activada desde 2016.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": "La página no da plazos por fase; informa que en 2016 Chile tenía liberalizado 96,3% de su universo arancelario para productos de Türkiye y Türkiye 83% para productos de Chile.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2009-07-14: reunión de ministros en Santiago para suscribir el TLC (la página no confirma explícitamente la firma)",
+    "2011-03-01: entrada en vigencia",
+    "2016-02: los presidentes acuerdan activar la modernización del TLC"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/turkiye",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/turquia/texto-completo-acuerdo.pdf?sfvrsn=46da38fc_2",
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/turquia/anexos/anexo-ii-concesiones-arancelarias-de-chile-para-productos-industriales-originarios-de-turquía.pdf?sfvrsn=382d269d_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "union-europea",
+   "nombre": "Chile–Unión Europea",
+   "tipo": "asociacion",
+   "tipo_texto": "Acuerdo de Asociación (AA); modernización mediante Acuerdo Marco Avanzado (AMA) y Acuerdo Interino Comercial (AIC)",
+   "firma": "2002-11-18",
+   "en_vigor": "2003-02-01",
+   "partes": [
+    "Alemania",
+    "Austria",
+    "Bulgaria",
+    "Bélgica",
+    "Chipre",
+    "Croacia",
+    "Dinamarca",
+    "Eslovaquia",
+    "Eslovenia",
+    "España",
+    "Estonia",
+    "Finlandia",
+    "Francia",
+    "Grecia",
+    "Hungría",
+    "Irlanda",
+    "Italia",
+    "Letonia",
+    "Lituania",
+    "Luxemburgo",
+    "Malta",
+    "Países Bajos",
+    "Polonia",
+    "Portugal",
+    "República Checa",
+    "Rumania",
+    "Suecia"
+   ],
+   "bloque": "Unión Europea",
+   "resumen": "El Acuerdo de Asociación con la UE rige desde 2003 y combina diálogo político, cooperación y un pilar comercial. Se modernizó con el AMA y el AIC, firmados el 13 de diciembre de 2023; el AIC rige desde el 1 de febrero de 2025.",
+   "capitulos": {
+    "bienes": null,
+    "inversion": null,
+    "servicios": null,
+    "personas_negocios": null,
+    "compras_publicas": null,
+    "comercio_digital": null,
+    "propiedad_intelectual": null
+   },
+   "arancel": {
+    "resumen": "La página solo señala que el programa de desgravación del Acuerdo de Asociación se completó en 2013; no entrega porcentajes ni plazos para el AIC o el AMA.",
+    "libre_arancel_pct": null,
+    "plazo_completo": "Completado en 2013"
+   },
+   "origen": null,
+   "hitos": [
+    "2002-11-18: firma del Acuerdo de Asociación en Bruselas; en vigor el 2003-02-01",
+    "2023-12-13: firma del Acuerdo Marco Avanzado y del Acuerdo Interino Comercial",
+    "2025-02-01: entrada en vigor del Acuerdo Interino Comercial"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/unión-europea",
+    "texto_completo": null,
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/ama/aic/capitulo-10-liberalizacion-de-las-inversiones.pdf?sfvrsn=d2261633_2",
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "uruguay",
+   "nombre": "Chile–Uruguay",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio (ALC)",
+   "firma": "2016-10-04",
+   "en_vigor": "2018-12-13",
+   "partes": [
+    "Uruguay"
+   ],
+   "bloque": null,
+   "resumen": "ALC bilateral que regula bienes, servicios, comercio electrónico y género, y actualiza origen, sanidad, obstáculos técnicos, laboral, ambiente y propiedad intelectual. Coexiste con el ACE 35 y un acuerdo de inversiones separado.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": true,
+    "propiedad_intelectual": true
+   },
+   "arancel": {
+    "resumen": null,
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2016 (febrero): inicio de negociaciones",
+    "2016-10-04: firma en Montevideo",
+    "2018 (diciembre): entrada en vigencia, sin día exacto"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/uruguay",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/uruguay/texto-alc-chile-uruguay.pdf?sfvrsn=85b8e4a5_0",
+    "capitulo_inversion": null,
+    "desgravacion": null,
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "venezuela",
+   "nombre": "Chile–Venezuela",
+   "tipo": "ace",
+   "tipo_texto": "Acuerdo de Complementación Económica N° 23 (ACE 23)",
+   "firma": null,
+   "en_vigor": "1993-07-01",
+   "partes": [
+    "Venezuela"
+   ],
+   "bloque": null,
+   "resumen": "ACE N° 23, tercer acuerdo de complementación económica de Chile, firmado durante el gobierno de Patricio Aylwin. Incluye programa de liberación, origen, sector automotor, inversiones y compras gubernamentales.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": true,
+    "servicios": true,
+    "personas_negocios": false,
+    "compras_publicas": true,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "En 1998 el III Protocolo Adicional creó un programa especial de rebaja para productos de las listas de excepciones. La página dice que desde el 1 de enero de 2012 todas las listas quedan libres de arancel, pero su línea de tiempo habla de 96,4% de las listas libres desde esa fecha; no concilia ambas cifras.",
+    "libre_arancel_pct": null,
+    "plazo_completo": "2012-01-01"
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "1992: avanzan las negociaciones del ACE 23",
+    "1993-07-01: entrada en vigencia",
+    "1998: III Protocolo Adicional con programa especial de rebaja arancelaria"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/venezuela",
+    "texto_completo": "https://www.subrei.gob.cl/docs/default-source/acuerdos/venezuela/texto_completo-ace-n-23-chile---venezuela.pdf?sfvrsn=4f608104_2",
+    "capitulo_inversion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/venezuela/capítulos/11-capítulo-x-inversiones.pdf?sfvrsn=79b4ea0_2",
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/venezuela/anexos-venezuela/anexos-ace-23-chile-venezuela.pdf?sfvrsn=ce00667d_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  },
+  {
+   "id": "vietnam",
+   "nombre": "Chile–Vietnam",
+   "tipo": "tlc",
+   "tipo_texto": "Acuerdo de Libre Comercio",
+   "firma": null,
+   "en_vigor": "2014-01-01",
+   "partes": [
+    "Vietnam"
+   ],
+   "bloque": null,
+   "resumen": "Acuerdo de libre comercio bilateral que cubre más de 9.000 productos y, para las exportaciones chilenas, más del 90% del universo de productos con distintas categorías de desgravación.",
+   "capitulos": {
+    "bienes": true,
+    "inversion": false,
+    "servicios": false,
+    "personas_negocios": false,
+    "compras_publicas": false,
+    "comercio_digital": false,
+    "propiedad_intelectual": false
+   },
+   "arancel": {
+    "resumen": "Vietnam aplica aranceles altos a carnes de vacuno y cerdo, salmón, lácteos y frutas, que en general llegarían a cero al término de cada período de desgravación. Al entrar en vigor, el 73% de las exportaciones chilenas ingresa libre de arancel. La página no da plazos específicos.",
+    "libre_arancel_pct": null,
+    "plazo_completo": null
+   },
+   "origen": "certificación por entidad",
+   "hitos": [
+    "2008 (octubre): inicio de las negociaciones",
+    "2011: término de negociaciones (junio) y firma (noviembre, en la cumbre APEC de Hawaii)",
+    "2012-03-15: aprobación en el Congreso Nacional de Chile"
+   ],
+   "enlaces": {
+    "pagina": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/vietnam",
+    "texto_completo": null,
+    "capitulo_inversion": null,
+    "desgravacion": "https://www.subrei.gob.cl/docs/default-source/acuerdos/vietnam/anexos-vietnam/18-lista-de-chile.pdf?sfvrsn=4eeb01e_2",
+    "buscador_aranceles": "https://aranceles.subrei.cl/C_inicio"
+   },
+   "verificado_en": "2026-11-29"
+  }
+ ]
+}

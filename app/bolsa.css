@@ -1,0 +1,28 @@
+/* Mercado: formulario, gráfico SVG y bloques. Hereda variables de .inv-pagina. */
+.bolsa-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; margin: 12px 0; }
+.bolsa-form label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--inv-texto, #14202f); }
+.bolsa-form select, .bolsa-form input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--inv-linea, #34507a); border-radius: 6px; background: var(--inv-bono, #fbfaf4); font: inherit; }
+.bolsa-bloque { margin-top: 28px; }
+.bolsa-grafico { margin: 12px 0; }
+.bolsa-grafico svg { width: 100%; height: auto; background: var(--inv-bono, #fbfaf4); border: 1px solid var(--inv-papel-2, #dfe3d8); border-radius: 8px; }
+.bolsa-grafico figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.bg-rejilla { stroke: var(--inv-papel-2, #dfe3d8); stroke-width: 1; }
+.bg-eje { font-size: 11px; fill: #55606f; }
+.bg-sube line { stroke: var(--inv-sube, #1b7a4f); } .bg-sube rect { fill: var(--inv-sube, #1b7a4f); }
+.bg-baja line { stroke: var(--inv-baja, #b0392f); } .bg-baja rect { fill: var(--inv-baja, #b0392f); }
+.bg-nivel line { stroke-width: 1.2; stroke-dasharray: 5 4; } .bg-nivel text { font-size: 11px; font-weight: 600; }
+.bg-invalidacion line { stroke: var(--inv-baja, #b0392f); } .bg-invalidacion text { fill: var(--inv-baja, #b0392f); }
+.bg-interes line { stroke: var(--inv-bronce, #a8843a); } .bg-interes text { fill: #7a5d1f; }
+.bg-referencia line { stroke: var(--inv-sube, #1b7a4f); } .bg-referencia text { fill: var(--inv-sube, #1b7a4f); }
+.bg-media line { stroke: #55606f; stroke-dasharray: 2 3; } .bg-media text { fill: #55606f; }
+.bolsa-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.bolsa-tarjeta { background: var(--inv-bono, #fbfaf4); border: 1px solid var(--inv-papel-2, #dfe3d8); border-radius: 10px; padding: 16px; }
+.bolsa-tarjeta h3 { margin-top: 0; }
+.bolsa-lista, .bolsa-condiciones { padding-left: 18px; display: grid; gap: 6px; }
+.bolsa-condiciones { list-style: none; padding: 0; font-size: 0.92rem; }
+.bolsa-condiciones li[data-ok="true"] span { color: var(--inv-sube, #1b7a4f); }
+.bolsa-condiciones li[data-ok="false"] span { color: var(--inv-baja, #b0392f); }
+.bolsa-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.bolsa-datos > div { background: var(--inv-bono, #fbfaf4); border: 1px solid var(--inv-papel-2, #dfe3d8); border-radius: 8px; padding: 10px 12px; }
+.bolsa-datos dt { font-size: 0.82rem; color: #55606f; }
+.bolsa-datos dd { margin: 2px 0 0; font-weight: 600; }

@@ -62,6 +62,9 @@ export default function Inicio() {
         </ul>
         <p className="ayuda">¿Otra cosa? <Link href="/asesoria/solicitar?materia=otra">Cuéntala igual</Link>.</p>
         <p className="ayuda">
+          ¿Vas a exportar, importar o invertir con otro país? <Link href="/casos/comercio-exterior">Comercio exterior e inversión internacional</Link>.
+        </p>
+        <p className="ayuda">
           Guías gratuitas con pasos, plazos y cartas modelo: <Link href="/guia/laboral">laboral</Link> · <Link href="/guia/familia">familia</Link> · <Link href="/guia/arriendo">arriendos</Link> · <Link href="/guia/consumidor">consumidor</Link>.
         </p>
       </section>

@@ -2,16 +2,25 @@ import type { MetadataRoute } from "next";
 import { urlSitio } from "@/lib/sitio";
 import { MATERIAS } from "@/lib/materias";
 import { listarAsesoresPublicos } from "@/lib/datos";
+import { cargarTratados } from "@/lib/tratados/datos";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = urlSitio();
-  const estaticas = ["", "/casos", "/asesoria", "/calculadoras", "/inversion", "/inversion/simulador", "/propiedades", "/terminos", "/privacidad", "/cookies"].map((ruta) => ({
+  const estaticas = ["", "/casos", "/asesoria", "/calculadoras", "/inversion", "/inversion/analizar", "/inversion/fundamentos", "/inversion/simulador", "/inversion/tratados", "/casos/comercio-exterior", "/propiedades", "/terminos", "/privacidad", "/cookies"].map((ruta) => ({
     url: `${base}${ruta}`,
     changeFrequency: "monthly" as const,
     priority: ruta === "" ? 1 : 0.6,
   }));
+  const cargaTratados = cargarTratados();
+  const fichasTratados: MetadataRoute.Sitemap = cargaTratados.ok
+    ? cargaTratados.datos.acuerdos.map((acuerdo) => ({
+        url: `${base}/inversion/tratados/${acuerdo.id}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      }))
+    : [];
   const guias = MATERIAS.map((materia) => ({
     url: `${base}/guia/${materia.clave}`,
     changeFrequency: "monthly" as const,
@@ -27,5 +36,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     console.error("No se pudieron incluir los perfiles públicos en el sitemap.", error);
   }
-  return [...estaticas, ...guias, ...asesores];
+  return [...estaticas, ...guias, ...fichasTratados, ...asesores];
 }

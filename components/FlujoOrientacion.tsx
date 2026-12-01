@@ -5,6 +5,9 @@ import Link from "next/link";
 import { consultarNormas, type Contexto, type NormaSugerida } from "@/lib/acciones/orientacion";
 import { GUIA_RELATO, MATERIAS, REGIONES, type MateriaClave } from "@/lib/materias";
 import { BarraIndeterminada, FormSolicitud } from "./formularios";
+import { MesaPanel } from "./mesa/MesaPanel";
+import { detectarAntecedentes, mesaLegal } from "@/lib/mesa/mesas/legal";
+import { materiaConPlazo, plazoDe } from "@/lib/plazos";
 import { Icono } from "./Iconos";
 
 type Props = {
@@ -29,6 +32,7 @@ export function FlujoOrientacion(props: Props) {
   const [sinBase, setSinBase] = useState(false);
   const [ctx, setCtx] = useState<Contexto | null>(null);
   const [materiaDetectada, setMateriaDetectada] = useState<string | null>(null);
+  const [consultaBase, setConsultaBase] = useState<{ materia: string; relato: string } | null>(null);
   const [consultando, iniciar] = useTransition();
   const [verTodas, setVerTodas] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
@@ -64,10 +68,13 @@ export function FlujoOrientacion(props: Props) {
         setSinBase(Boolean(r.sinBase));
         setCtx(r.contexto);
         setMateriaDetectada(r.materiaDetectada);
+        setConsultaBase({ materia: r.materiaDetectada ?? materia, relato: relato.trim() });
         requestAnimationFrame(() => document.getElementById("resultado")?.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else setErrores({ relato: r.error });
     });
   }
+
+  const materiaResultado = consultaBase?.materia ?? materiaDetectada ?? materia;
 
   return (
     <>
@@ -129,7 +136,7 @@ export function FlujoOrientacion(props: Props) {
       {normas ? (
         <section id="resultado" style={{ marginTop: 48 }} aria-labelledby="t-normas">
           <h2 id="t-normas" style={{ fontSize: "1.375rem" }}>
-            Orientación general: {MATERIAS.find((m) => m.clave === (materiaDetectada ?? materia))?.nombre}
+            Orientación general: {MATERIAS.find((m) => m.clave === materiaResultado)?.nombre}
           </h2>
           <p className="ayuda" style={{ marginTop: 6 }}>
             Según lo que describes, estas son las normas que podrían respaldarte y las vías habituales. Un abogado debe confirmarlo.
@@ -212,6 +219,29 @@ export function FlujoOrientacion(props: Props) {
                 <h3 className="res-t">Plazos a tener presente</h3>
                 <p>{ctx.plazos}</p>
               </div>
+            </div>
+          ) : null}
+          {ctx ? (
+            <div style={{ margin: "28px 0" }}>
+              <MesaPanel
+                icono="balanza"
+                titulo="La mesa legal"
+                mesa={mesaLegal({
+                  materia: materiaResultado,
+                  nombreMateria: MATERIAS.find((m) => m.clave === materiaResultado)?.nombre ?? "",
+                  normas: normas.map((n) => ({ norma: n.norma, numero: n.numero })),
+                  sinBase,
+                  pendientes,
+                  ...detectarAntecedentes(consultaBase?.relato ?? relato),
+                  materiaConPlazo: materiaConPlazo(materiaResultado),
+                  plazosTexto: ctx.plazos,
+                  plazo: (() => {
+                    const p = props.fechaInicial ? plazoDe(materiaResultado, props.fechaInicial, new Date().toISOString().slice(0, 10)) : null;
+                    return p ? { titulo: p.titulo, restantes: p.restantes, tono: p.tono, base: p.base } : null;
+                  })(),
+                  nDerechos: ctx.derechos.length,
+                })}
+              />
             </div>
           ) : null}
           <p className="ayuda" style={{ marginTop: 16 }}>

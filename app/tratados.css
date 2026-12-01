@@ -1,0 +1,94 @@
+/*
+  Neife · Tratados internacionales.
+  Vive dentro de Inversión (/inversion/tratados) y también se ve en Casos legales (/casos/comercio-exterior).
+  Hereda la paleta de .inv-pagina cuando existe y usa valores neutros cuando no (la página de casos usa el tema legal).
+  Todo cuelga de .tr-pagina para no tocar otros estilos.
+*/
+.tr-pagina {
+  --tr-fondo: var(--inv-bono, #fbfaf4);
+  --tr-borde: var(--inv-papel-2, #d9d2c3);
+  --tr-acento: var(--inv-bronce, #a8843a);
+  --tr-tinta: var(--inv-tinta, #2f2420);
+  --tr-suave: var(--inv-suave, #5b4d44);
+  --tr-si: var(--inv-sube, #1b7a4f);
+  --tr-no: var(--inv-baja, #b0392f);
+}
+
+.tr-pagina h2 { margin-top: 0; }
+.tr-casos { display: grid; gap: 34px; padding-bottom: 72px; }
+.tr-casos > h1 { margin: 0; }
+
+.tr-form { display: grid; gap: 18px; margin-top: 16px; }
+.tr-form fieldset { border: 0; margin: 0; padding: 0; }
+.tr-form legend { font-weight: 600; margin-bottom: 10px; }
+.tr-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tr-opcion {
+  display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  background: var(--tr-fondo); border: 1px solid var(--tr-borde); border-left: 3px solid var(--tr-acento);
+  padding: 14px 16px; line-height: 1.3;
+}
+.tr-opcion:has(input:checked) { border-color: var(--tr-tinta); box-shadow: inset 0 0 0 1px var(--tr-tinta); }
+.tr-opcion input { margin-top: 5px; accent-color: var(--tr-tinta); flex: none; width: 18px; height: 18px; }
+.tr-opcion b { display: block; font-weight: 600; }
+.tr-opcion small { display: block; margin-top: 3px; font-size: 0.95rem; color: var(--tr-suave); }
+.tr-opcion:focus-within { outline: 2px solid var(--tr-acento); outline-offset: 2px; }
+.tr-campo { display: grid; gap: 6px; max-width: 420px; }
+.tr-campo span { font-weight: 600; }
+.tr-campo select { font: inherit; padding: 11px 12px; border: 1px solid var(--tr-borde); background: #fff; color: inherit; min-height: 44px; }
+
+.tr-ficha, .tr-bloques { display: grid; gap: 18px; }
+.tr-bloque { background: var(--tr-fondo); border: 1px solid var(--tr-borde); border-top: 3px solid var(--tr-acento); padding: 20px 22px 22px; }
+.tr-bloque h2, .tr-bloque h3 { margin: 0 0 8px; }
+.tr-nota { margin: 6px 0 0; color: var(--tr-suave); font-size: 1rem; line-height: 1.4; }
+.tr-aviso { margin-top: 14px; }
+
+.tr-puntos { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.tr-puntos li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; line-height: 1.4; }
+.tr-marca { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; border: 1.5px solid currentColor; border-radius: 50%; }
+.tr-puntos li[data-estado="si"] .tr-marca { color: var(--tr-si); }
+.tr-puntos li[data-estado="no"] .tr-marca { color: var(--tr-no); }
+.tr-puntos li[data-estado="sin_dato"] .tr-marca { color: var(--tr-suave); border-style: dashed; }
+.tr-marca-punto { border: 0; color: var(--tr-acento); font-size: 1.2rem; }
+
+.tr-fuente { color: var(--tr-tinta); text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; white-space: nowrap; }
+.tr-fuente:hover { text-decoration-thickness: 2px; }
+.tr-fuente::before { content: "↗ "; color: var(--tr-acento); }
+.tr-fuentes { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; }
+.tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.tr-grilla { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tr-tarjeta { background: var(--tr-fondo); border: 1px solid var(--tr-borde); border-top: 3px solid var(--tr-acento); padding: 18px 18px 20px; display: grid; gap: 6px; align-content: start; }
+.tr-tarjeta h3 { margin: 0; }
+.tr-tarjeta h3 a { color: inherit; text-decoration: none; }
+.tr-tarjeta h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tr-tarjeta p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.tr-tipo { color: var(--tr-suave); font-size: 0.92rem !important; }
+.tr-insignias { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px !important; }
+.tr-insignia { font-size: 0.82rem; padding: 3px 9px; border: 1px solid var(--tr-borde); background: #fff; color: var(--tr-tinta); }
+
+.tr-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; }
+.tr-datos > div { background: var(--tr-fondo); border: 1px solid var(--tr-borde); padding: 12px 14px; }
+.tr-datos dt { font-size: 0.85rem; color: var(--tr-suave); text-transform: uppercase; letter-spacing: 0.06em; }
+.tr-datos dd { margin: 4px 0 0; font-weight: 600; line-height: 1.3; }
+.tr-chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-chips a { display: inline-block; padding: 6px 12px; border: 1px solid var(--tr-borde); background: var(--tr-fondo); color: var(--tr-tinta); text-decoration: none; font-size: 0.98rem; }
+.tr-chips a:hover { border-color: var(--tr-tinta); }
+
+.tr-puente, .tr-cta { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--tr-fondo); border: 1px solid var(--tr-borde); border-left: 4px solid var(--tr-acento); padding: 18px 20px; }
+.tr-puente h3, .tr-cta h2 { margin: 0 0 4px; }
+.tr-puente p, .tr-cta p { margin: 0 0 8px; color: var(--tr-suave); }
+.tr-enlace-fuerte { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tr-tinta); text-underline-offset: 3px; }
+.tr-normas { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.tr-normas li { border-left: 3px solid var(--tr-acento); padding-left: 12px; }
+.tr-normas p { margin: 4px 0; }
+
+/* Bloque suelto para otras páginas (simulador, landing): una línea con enlace */
+.tr-banda { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; background: var(--tr-fondo); border: 1px solid var(--tr-borde); border-left: 4px solid var(--tr-acento); padding: 16px 20px; }
+.tr-banda p { margin: 0; flex: 1 1 320px; }
+
+@media (max-width: 900px) { .tr-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .tr-grilla, .tr-opciones { grid-template-columns: 1fr; }
+  .tr-bloque { padding: 16px 16px 18px; }
+  .tr-fuente { white-space: normal; }
+}

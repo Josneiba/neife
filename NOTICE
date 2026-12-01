@@ -1,0 +1,9 @@
+Neife — mesa de agentes.
+Inspirada en TradingAgents y trading-agent de Tauric Research (Apache License 2.0).
+Se reimplementó la idea (roles, debate, evidencia, riesgo) sin copiar su código ni usar sus modelos.
+
+Mercado: el motor de velas de lib/bolsa/motor proviene del paquete «Price Action Pro» entregado por el dueño del proyecto (ver su NOTICE.md); revisa su licencia antes de publicar.
+
+The interactive chart uses TradingView Lightweight Charts™ under the Apache License 2.0.
+TradingView Lightweight Charts™
+Copyright (с) 2025 TradingView, Inc. https://www.tradingview.com/

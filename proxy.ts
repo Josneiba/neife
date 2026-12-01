@@ -8,6 +8,7 @@ function politicaContenido(nonce: string): string {
     "img-src 'self' data: https://tile.openstreetmap.org https://*.tile.opentopomap.org https://tile.opentopomap.org",
     "font-src 'self'",
     "connect-src 'self' https://nominatim.openstreetmap.org",
+    "frame-src 'self' https://tradingview.com https://*.tradingview.com https://yahoo.com https://*.yahoo.com https://google.com https://*.google.com https://binance.com https://*.binance.com https://coinbase.com https://*.coinbase.com https://stooq.com https://*.stooq.com",
     "frame-ancestors 'none'",
     "form-action 'self'",
     "base-uri 'self'",

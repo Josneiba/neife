@@ -14,6 +14,7 @@ const cabeceras = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   serverExternalPackages: ["pdfkit", "pg", "snowball-stemmers"],
   outputFileTracingIncludes: { "/**/*": ["db/**/*", "biblioteca/**/*", "public/logo-neife-chico.png"] },

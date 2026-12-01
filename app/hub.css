@@ -1,0 +1,57 @@
+/* Hub de Inversión: subnavegación, tarjetas por tarea, bloques plegables y hero compacto. */
+.inv-subnav { background: var(--inv-tinta-0, #0c1829); border-bottom: 1px solid var(--inv-linea, #34507a); }
+.inv-subnav ul { list-style: none; margin: 0 auto; padding-block: 0; display: flex; gap: 4px; overflow-x: auto; }
+.inv-subnav a { display: block; padding: 12px 16px; min-height: 44px; color: #cfd8e6; text-decoration: none; font-size: 0.95rem; border-bottom: 3px solid transparent; white-space: nowrap; }
+.inv-subnav a:hover { color: #fff; }
+.inv-subnav a[aria-current="page"] { color: #fff; border-bottom-color: var(--inv-bronce-claro, #dcbc6c); font-weight: 600; }
+
+.inv-hero-compacto { padding: 32px 0 44px; }
+.inv-hero-compacto h1 { max-width: none; font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 8px; }
+.inv-hero-compacto .inv-bajada { margin: 0 0 14px; max-width: 60ch; }
+
+.hub-tareas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+.hub-tarea { background: var(--inv-bono, #fbfaf4); border: 1px solid var(--inv-papel-2, #dfe3d8); border-top: 3px solid var(--inv-bronce, #a8843a); padding: 22px; display: grid; gap: 8px; align-content: start; grid-template-rows: auto auto 1fr auto; }
+.hub-tarea .icono { color: var(--inv-bronce, #a8843a); }
+.hub-tarea h2, .hub-tarea h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.hub-tarea p { margin: 0; color: var(--inv-suave, #4a5565); }
+.hub-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.hub-acciones .btn { width: auto; min-width: 0; flex: 1 1 auto; text-align: center; }
+.hub-acciones .hub-sec { background: transparent; color: var(--inv-tinta, #13233a); border: 1px solid var(--inv-tinta, #13233a); }
+.hub-confianza { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 24px 0 8px; color: var(--inv-suave, #4a5565); }
+.hub-confianza li { display: flex; align-items: center; gap: 6px; }
+
+.inv-hero-land { padding: 34px 0 38px; }
+.inv-hero-land .inv-bajada { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.55rem); }
+.inv-land-cuerpo { display: grid; gap: 24px; padding-top: 30px; }
+.hub-tareas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hub-tarea { padding: 18px; }
+.hub-tarea-principal { background: var(--inv-tinta-0, #0c1829); border-color: var(--inv-linea, #34507a); border-top-color: var(--inv-bronce-claro, #dcbc6c); color: #eef2f8; }
+.hub-tarea-principal .icono { color: var(--inv-bronce-claro, #dcbc6c); }
+.hub-tarea-principal h2 { color: #fff; }
+.hub-tarea-principal p { color: #cfd8e6; }
+.hub-tarea-principal .inv-btn { background: var(--inv-bronce-claro, #dcbc6c); color: var(--inv-tinta, #13233a); }
+.hub-tarea-principal .inv-btn:hover { background: #ecd392; }
+
+.inv-plegable { margin-top: 24px; border: 1px solid var(--inv-papel-2, #dfe3d8); background: var(--inv-bono, #fbfaf4); }
+.inv-plegable > summary { cursor: pointer; padding: 14px 18px; min-height: 44px; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.inv-plegable > summary::-webkit-details-marker { display: none; }
+.inv-plegable > summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--inv-bronce, #a8843a); }
+.inv-plegable[open] > summary::after { content: "–"; }
+.inv-plegable > :not(summary) { margin-left: 18px; margin-right: 18px; }
+.inv-plegable > :last-child { margin-bottom: 18px; }
+.inv-plegable.inv-aviso-largo { padding: 0; }
+
+.bolsa-prueba { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 14px; }
+.bolsa-prueba a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; border: 1px solid var(--inv-linea, #34507a); border-radius: 999px; text-decoration: none; background: var(--inv-bono, #fbfaf4); font-size: 0.92rem; }
+.bolsa-form small { color: #55606f; font-size: 0.8rem; }
+
+.bolsa-form select, .bolsa-form input { width: 100%; min-width: 0; box-sizing: border-box; }
+.bolsa-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+@media (max-width: 980px) {
+  .hub-tareas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .hub-tareas { grid-template-columns: 1fr; }
+  .inv-land-cuerpo { padding-top: 20px; }
+}

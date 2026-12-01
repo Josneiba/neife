@@ -8,6 +8,8 @@ import { responderCorredorAccion } from "@/lib/acciones/propiedades";
 import { BarraApp, IconoBarra } from "@/components/panel/BarraApp";
 import { Baldosa, Seccion, Vacio } from "@/components/crm/Piezas";
 import { AvisoAccion, TarjetaKpi, uno } from "@/components/propiedades/Piezas";
+import { MesaPanel } from "@/components/mesa/MesaPanel";
+import { mesaPropiedades } from "@/lib/mesa/mesas/propiedades";
 
 export const metadata: Metadata = { title: "Inicio" };
 export const dynamic = "force-dynamic";
@@ -26,6 +28,10 @@ export default async function InicioPropiedades({ searchParams }: { searchParams
       <BarraApp titulo={rol === "arrendatario" ? "Mi arriendo" : "Inicio"} acciones={rol === "arrendatario" ? undefined : <IconoBarra href="/propiedades/panel/propiedades/nueva" icono="mas" etiqueta="Agregar propiedad" />} />
       <div className="crm-pagina">
         <AvisoAccion error={uno(sp.error)} ok={uno(sp.ok)} />
+
+        {(rol === "arrendatario" ? arriendos.length > 0 : r.propiedades > 0) ? (
+          <MesaPanel mesa={mesaPropiedades(r, rol)} titulo={rol === "arrendatario" ? "La mesa de tu arriendo" : "La mesa de tu cartera"} icono="edificio" />
+        ) : null}
 
         {solicitudes.length > 0 ? (
           <Seccion titulo="Solicitudes para administrar">

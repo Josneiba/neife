@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "verificado_en": "2026-11-29",
+ "fuente": "SII, Convenios tributarios internacionales",
+ "fuente_url": "https://www.sii.cl/normativa_legislacion/convenios_internacionales.html",
+ "nota": "Las tasas máximas de retención no se muestran porque no se encontró una tabla oficial consolidada: están en el texto de cada convenio (enlace al PDF del SII).",
+ "convenios": [
+  {
+   "pais": "Argentina",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/chile_argentina.pdf"
+  },
+  {
+   "pais": "Australia",
+   "aplicacion": "2014-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_15_23_JUL_2013_Convenio_Chile_Australia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Austria",
+   "aplicacion": "2016-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_129_09_DIC_2015_Convenio_Chile_Austria_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Brasil",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_224_24_OCT_2003_Convenio_Chile_Brasil_Doble_imposicion.pdf",
+   "pdf_protocolo": "https://www.sii.cl/pagina/jurisprudencia/convenios/protocolo_modificatorio_brasil.pdf"
+  },
+  {
+   "pais": "Bélgica",
+   "aplicacion": "2011-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_150_17_JUL_2010_Convenio_Chile_Belgica_Doble_Imposicion.pdf"
+  },
+  {
+   "pais": "Canadá",
+   "aplicacion": "2000-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO-2188_08_FEB_2000_Convenio_Chile_Canada_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "China",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/chile_china_esp.pdf",
+   "pdf_protocolo": "https://www.sii.cl/pagina/jurisprudencia/convenios/protocolo_modificatorio_china.pdf"
+  },
+  {
+   "pais": "Colombia",
+   "aplicacion": "2010-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_232_11_FEB_2010_Chile_Colombia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Corea del Sur",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_188_20_OCT_2003_Convenio_Chile_Corea_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Croacia",
+   "aplicacion": "2005-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_356_16_FEB_2005_Convenio_Chile_Croacia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Dinamarca",
+   "aplicacion": "2005-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_350_10_FEB_2005_Convenio_Chile_Dinamarca_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Ecuador",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_310_05_ENE_2004_Convenio_Chile_Ecuador_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Emiratos Árabes Unidos",
+   "aplicacion": "2023-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/emiratos_arabes_version_esp.pdf"
+  },
+  {
+   "pais": "España",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_382_24_ENE_2004_Convenio_Chile_Espana_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Estados Unidos",
+   "aplicacion": "2024-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/cdt_chile_eeuu.pdf"
+  },
+  {
+   "pais": "Francia",
+   "aplicacion": "2007-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_279_14_SEP_2006_Convenio_Chile_Francia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "India",
+   "aplicacion": "2023-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/doble_imposicion_chile_india_esp.pdf"
+  },
+  {
+   "pais": "Irlanda",
+   "aplicacion": "2009-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_214_28_OCT_2008_Convenio_Chile_Irlanda_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Italia",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/doble_tributacion_italia_espanol.pdf"
+  },
+  {
+   "pais": "Japón",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/chile_japon.pdf"
+  },
+  {
+   "pais": "Malasia",
+   "aplicacion": "2009-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_210_02_OCT_2008_Convenio_Chile_Malasia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "México",
+   "aplicacion": "2000-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_1943_08_FEB_2000_Convenio_Chile_Mexico_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Noruega",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_199_20_OCT_2003_Convenio_Chile_Noruega_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Nueva Zelanda",
+   "aplicacion": "2007-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_267_04_SEP_2006_Convenio_Chile_Nueva_Zelandia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Paraguay",
+   "aplicacion": "2009-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/DTO_207_02_OCT_2008_Convenio_Chile_Paraguay_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Países Bajos",
+   "aplicacion": "2023-01-01",
+   "pdf": "https://www.sii.cl/normativa_legislacion/archivos_pdf/Netherlands_Esp.pdf"
+  },
+  {
+   "pais": "Perú",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_297_05_ENE_2004_Convenio_Chile_Peru_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Polonia",
+   "aplicacion": "2004-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_388_27_MAR_2004_Convenio_Chile_Polonia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Portugal",
+   "aplicacion": "2009-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_213_28_OCT_2008_Convenio_Chile_Portugal_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Reino Unido",
+   "aplicacion": "2005-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_348_16_FEB_2005_Convenio_Chile_Reino_Unido_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "República Checa",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_206_29_ABR_2017_Convenio_Chile_Republica_Checa_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Rusia",
+   "aplicacion": "2013-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_56_02_AGO_2012_Convenio_Chile_Rusia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Sudáfrica",
+   "aplicacion": "2017-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_133_27_DIC_2016_Convenio_Chile_Sudafrica_Doble_Imposicion.pdf"
+  },
+  {
+   "pais": "Suecia",
+   "aplicacion": "2006-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_618_ABR_2006_Convenio_Chile_Suecia_doble_imposicion.pdf"
+  },
+  {
+   "pais": "Suiza",
+   "aplicacion": "2011-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_151_06_AGO_2010_Convenio_Chile_Suiza_Doble_Imposicion.pdf"
+  },
+  {
+   "pais": "Tailandia",
+   "aplicacion": "2011-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/DTO_149_09_AGO_2010_Convenio_Chile_Tailandia_Doble_imposicion.pdf"
+  },
+  {
+   "pais": "Uruguay",
+   "aplicacion": "2019-01-01",
+   "pdf": "https://www.sii.cl/pagina/jurisprudencia/convenios/conveniochile_uruguay.pdf"
+  }
+ ],
+ "protocolos_pendientes": [
+  {
+   "pais": "Países Bajos",
+   "pdf": "https://www.sii.cl/normativa_legislacion/archivos_pdf/protocolo_paises_bajos_esp.pdf",
+   "nota": "Protocolo suscrito que, según el SII, aún no está vigente."
+  },
+  {
+   "pais": "Paraguay",
+   "pdf": "https://www.sii.cl/normativa_legislacion/archivos_pdf/protocolo_paraguay_esp.pdf",
+   "nota": "Protocolo suscrito que, según el SII, aún no está vigente."
+  }
+ ]
+}

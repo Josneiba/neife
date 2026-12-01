@@ -2,41 +2,50 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icono } from "@/components/Iconos";
 import { AvisoCorto } from "@/components/inversion/AvisoInversion";
-import { LANDING_INVERSION as L } from "@/lib/inversion/contenido";
+import type { NombreIcono } from "@/components/Iconos";
 
 export const metadata: Metadata = {
   title: "Inversión",
-  description: "Mide si tu meta de inversión es realista con datos históricos y un escenario prudente. Herramienta educativa, sin comisiones y sin guardar lo que escribes.",
+  description: "Mide si tu meta de inversión es realista, lee una acción, ETF o cripto con datos reales y revisa los tratados de Chile. Herramientas educativas, sin comisiones y sin guardar lo que escribes.",
 };
+
+type Tarea = { id: string; icono: NombreIcono; titulo: string; texto: string; acciones: { texto: string; href: string; secundaria?: boolean }[] };
+
+const TAREAS: Tarea[] = [
+  { id: "mercado", icono: "tendencia", titulo: "Analizar el mercado", texto: "Acciones, ETF, criptomonedas y divisas con el gráfico, las velas y las herramientas de análisis en un mismo espacio.", acciones: [{ texto: "Abrir mercado", href: "/inversion/analizar" }] },
+  { id: "meta", icono: "tendencia", titulo: "¿Es realista mi objetivo de inversión?", texto: "Compara tu capital, aporte, objetivo y plazo con distintos escenarios históricos.", acciones: [{ texto: "Evaluar mi objetivo", href: "/inversion/simulador" }] },
+  { id: "invertir", icono: "balanza", titulo: "Invertir entre Chile y otro país", texto: "Acuerdos, doble tributación y fuentes oficiales.", acciones: [{ texto: "Invierto afuera", href: "/inversion/tratados?op=invertir_afuera" }, { texto: "Invierto en Chile", href: "/inversion/tratados?op=invertir_en_chile", secundaria: true }] },
+  { id: "comercio", icono: "edificio", titulo: "Exportar o importar", texto: "Aranceles y acuerdos por país, y su lado legal.", acciones: [{ texto: "Exporto", href: "/inversion/tratados?op=exportar" }, { texto: "Importo", href: "/inversion/tratados?op=importar", secundaria: true }] },
+];
 
 export default function LandingInversion() {
   return (
     <div className="inv-pagina">
-      <header className="inv-hero inv-hero-land">
+      <header className="inv-hero inv-hero-land inv-hero-compacto">
         <div className="contenedor">
-          <Icono nombre="tendencia" tam={34} />
-          <h1>{L.titulo}</h1>
-          <p className="inv-bajada">{L.bajada}</p>
-          <Link href="/inversion/simulador" className="btn inv-btn inv-btn-auto">Abrir el simulador</Link>
+          <h1>Inversión</h1>
+          <p className="inv-bajada">¿Qué inversión quieres analizar o planificar?</p>
         </div>
       </header>
 
       <div className="contenedor inv-land-cuerpo">
-        <section aria-labelledby="inv-land-como">
-          <h2 id="inv-land-como">Cómo funciona</h2>
-          <ol className="inv-land-pasos">
-            {L.pasos.map((p, i) => (
-              <li key={p.titulo}>
-                <span className="inv-land-num">{i + 1}</span>
-                <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ul className="hub-tareas" aria-label="Qué quieres hacer">
+          {TAREAS.map((t) => (
+            <li key={t.id} className={`hub-tarea${t.id === "mercado" ? " hub-tarea-principal" : ""}`}>
+              <Icono nombre={t.icono} tam={26} />
+              <h2>{t.titulo}</h2>
+              <p>{t.texto}</p>
+              <div className="hub-acciones">
+                {t.acciones.map((a) => (
+                  <Link key={a.href} href={a.href} className={`btn inv-btn inv-btn-auto${a.secundaria ? " hub-sec" : ""}`}>{a.texto}</Link>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
 
-        <ul className="inv-land-puntos" aria-label="Qué incluye">
-          {L.puntos.map((t) => (
+        <ul className="hub-confianza" aria-label="Lo que incluye">
+          {["Herramienta educativa", "Sin comisiones", "No guarda lo que escribes", "No toca tu dinero"].map((t) => (
             <li key={t}><Icono nombre="check" tam={16} />{t}</li>
           ))}
         </ul>

@@ -1,0 +1,68 @@
+/*
+  Neife · La Mesa de agentes. Hereda la paleta de la sección donde se muestra (.inv-pagina, la de casos o la de
+  propiedades) y usa valores neutros si no existe. Todo cuelga de .mesa.
+*/
+.mesa {
+  --m-fondo: var(--inv-bono, #fbfaf4);
+  --m-borde: var(--inv-papel-2, #d9d2c3);
+  --m-acento: var(--inv-bronce, #a8843a);
+  --m-tinta: var(--inv-tinta, #2f2420);
+  --m-suave: var(--inv-suave, #5b4d44);
+  --m-si: var(--inv-sube, #1b7a4f);
+  --m-no: var(--inv-baja, #b0392f);
+  --m-medio: #8a6a12;
+  background: var(--m-fondo); color: var(--m-tinta);
+  border: 1px solid var(--m-borde); border-top: 3px solid var(--m-acento);
+  padding: 22px 24px 20px; display: grid; gap: 18px; font-size: 1rem; line-height: 1.45;
+}
+.mesa h2, .mesa h3, .mesa h4, .mesa h5 { margin: 0; }
+.mesa-cab { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+.mesa-contexto { margin: 4px 0 0; color: var(--m-suave); }
+.mesa-sintesis { border-left: 4px solid var(--m-acento); padding: 4px 0 4px 16px; display: grid; gap: 8px; }
+.mesa-sintesis p { margin: 0; }
+.mesa-badge { display: inline-block; font-size: 0.82rem; font-weight: 600; padding: 2px 9px; border: 1px solid currentColor; margin-right: 6px; }
+.mesa-badge[data-nivel="alta"] { color: var(--m-si); }
+.mesa-badge[data-nivel="media"] { color: var(--m-medio); }
+.mesa-badge[data-nivel="baja"] { color: var(--m-no); }
+.mesa-miradas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mesa-miradas li { border: 1px solid var(--m-borde); background: #fff; padding: 12px 14px; display: grid; gap: 3px; align-content: start; }
+.mesa-miradas small { color: var(--m-suave); }
+.mesa-miradas em { color: var(--m-suave); font-size: 0.95rem; }
+.mesa-veredicto { font-weight: 700; font-size: 0.9rem; }
+.mesa-miradas li[data-veredicto="pasa"] .mesa-veredicto { color: var(--m-si); }
+.mesa-miradas li[data-veredicto="con_ajustes"] .mesa-veredicto { color: var(--m-medio); }
+.mesa-miradas li[data-veredicto="no_pasa"] .mesa-veredicto { color: var(--m-no); }
+.mesa-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mesa-dos:empty { display: none; }
+.mesa h4 { font-size: 1rem; margin-top: 4px; }
+.mesa ul, .mesa ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.mesa-enlaces { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
+.mesa-enlaces a { display: inline-flex; align-items: center; gap: 6px; color: var(--m-tinta); font-weight: 600; text-underline-offset: 3px; }
+.mesa-detalle { border-top: 1px solid var(--m-borde); padding-top: 12px; }
+.mesa-detalle > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.mesa-detalle[open] > summary { margin-bottom: 8px; }
+.mesa-analista { margin-top: 10px; }
+.mesa-detalle h4 { margin-top: 18px; }
+.mesa-analista h5 { font-size: 1rem; }
+.mesa-analista h5 small { color: var(--m-suave); font-weight: 400; margin-left: 6px; }
+.mesa-lado { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; }
+.mesa-analista li[data-lado="favor"] .mesa-lado { color: var(--m-si); }
+.mesa-analista li[data-lado="contra"] .mesa-lado { color: var(--m-no); }
+.mesa-analista li[data-lado="neutral"] .mesa-lado { color: var(--m-suave); }
+.mesa-evidencia { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; vertical-align: baseline; }
+.mesa-evidencia code { font-size: 0.8rem; background: #f1ede2; border: 1px solid var(--m-borde); padding: 0 6px; color: var(--m-suave); }
+.mesa-limites, .mesa-vacio, .mesa-nota { color: var(--m-suave); font-size: 0.95rem; margin: 6px 0 0; }
+.mesa-debate li[data-agente="Defensor"] b { color: var(--m-si); }
+.mesa-debate li[data-agente="Contrapunto"] b { color: var(--m-no); }
+.mesa-balance { display: flex; height: 12px; border: 1px solid var(--m-borde); background: #fff; margin-top: 6px; }
+.mesa-b-favor { background: var(--m-si); }
+.mesa-b-contra { background: var(--m-no); }
+.mesa-aviso { margin: 0; color: var(--m-suave); font-size: 0.92rem; display: flex; gap: 6px; align-items: flex-start; }
+.mesa-aviso svg { flex: none; margin-top: 3px; }
+@media (max-width: 800px) {
+  .mesa { padding: 18px 16px; }
+  .mesa-miradas, .mesa-dos { grid-template-columns: 1fr; }
+}
+
+/* Dentro de una grilla (el simulador) la mesa ocupa todo el ancho. */
+.inv-mesa > .mesa { grid-column: 1 / -1; margin-top: 12px; }

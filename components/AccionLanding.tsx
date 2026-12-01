@@ -5,13 +5,12 @@ import { usePathname } from "next/navigation";
 
 const acciones = {
   "/casos": { href: "/asesoria/solicitar", texto: "Contar mi caso" },
-  "/inversion": { href: "/inversion/simulador", texto: "Abrir el simulador" },
   "/propiedades": { href: "/propiedades/panel", texto: "Entrar a Propiedades" },
 } as const;
 
 export function AccionLanding({ ubicacion }: { ubicacion: "encabezado" | "pie" }) {
   const pathname = usePathname();
-  const accion = pathname === "/casos" || pathname === "/inversion" || pathname === "/propiedades" ? acciones[pathname] : null;
+  const accion = pathname === "/casos" ? acciones["/casos"] : pathname === "/propiedades" ? acciones["/propiedades"] : null;
   if (!accion) return null;
 
   return (
