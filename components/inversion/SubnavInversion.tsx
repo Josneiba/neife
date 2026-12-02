@@ -10,17 +10,12 @@ const ITEMS = [
 
 export type SeccionInversion = (typeof ITEMS)[number]["id"];
 
-/** Barra común a todas las herramientas de Inversión: siempre se sabe dónde se está y a dónde ir. */
-export function SubnavInversion({ actual }: { actual: SeccionInversion }) {
-  return (
-    <nav className="inv-subnav" aria-label="Herramientas de inversión">
-      <ul className="contenedor">
-        {ITEMS.map((i) => (
-          <li key={i.id}>
-            <Link href={i.href} aria-current={i.id === actual ? "page" : undefined}>{i.texto}</Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+/**
+ * La barra de pestañas de Inversión (Inicio · Analizar · Fundamentos · Mi meta · Tratados) ya no forma parte del diseño:
+ * cada herramienta se llega desde la portada de Inversión. El componente se deja como no-op para no tocar las páginas
+ * que aún lo importan; para volver a mostrarla basta restaurar el contenido anterior.
+ */
+export function SubnavInversion(_props: { actual: SeccionInversion }) {
+  void ITEMS;
+  return null;
 }

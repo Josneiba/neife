@@ -131,7 +131,7 @@ async function pedir(url: string, tipo: "json" | "texto", signal: AbortSignal): 
   }
 }
 
-async function binance(simbolo: string, tf: "15m" | "1d", limite: number, signal: AbortSignal): Promise<Candle[]> {
+async function binance(simbolo: string, tf: "5m" | "15m" | "1d", limite: number, signal: AbortSignal): Promise<Candle[]> {
   const out: Candle[] = [];
   let fin: number | undefined;
   while (out.length < limite) {
@@ -145,8 +145,8 @@ async function binance(simbolo: string, tf: "15m" | "1d", limite: number, signal
   return out;
 }
 
-async function coinbase(simbolo: string, tf: "15m" | "1d", limite: number, signal: AbortSignal): Promise<Candle[]> {
-  const gran = tf === "15m" ? 900 : 86400;
+async function coinbase(simbolo: string, tf: "5m" | "15m" | "1d", limite: number, signal: AbortSignal): Promise<Candle[]> {
+  const gran = tf === "5m" ? 300 : tf === "15m" ? 900 : 86400;
   const out: Candle[] = [];
   let fin = Date.now();
   for (let i = 0; i < 12 && out.length < limite; i++) {
@@ -164,9 +164,9 @@ async function stooq(simbolo: string, signal: AbortSignal): Promise<Candle[]> {
   return parseStooq(await pedir(`https://stooq.com/q/d/l/?s=${encodeURIComponent(s.includes(".") ? s : `${s}.us`)}&i=d`, "texto", signal));
 }
 
-async function yahoo(simbolo: string, horizonte: Horizonte, signal: AbortSignal): Promise<{ velas: Candle[]; meta: MetaActivo | null }> {
-  const interval = horizonte === "intradia" ? "15m" : "1d";
-  const range = horizonte === "intradia" ? "60d" : horizonte === "largo" ? "10y" : "5y";
+async function yahoo(simbolo: string, horizonte: Horizonte | "dia", signal: AbortSignal): Promise<{ velas: Candle[]; meta: MetaActivo | null }> {
+  const interval = horizonte === "dia" ? "5m" : horizonte === "intradia" ? "15m" : "1d";
+  const range = horizonte === "dia" ? "5d" : horizonte === "intradia" ? "60d" : horizonte === "largo" ? "10y" : "5y";
   const url = new URL(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(simbolo.toUpperCase())}`);
   url.searchParams.set("interval", interval);
   url.searchParams.set("range", range);
@@ -225,4 +225,31 @@ export async function traerVelasConRespaldo(fuente: FuenteId, simbolo: string, h
     ...respaldo,
     solicitud: { fuente: FUENTES[fuente], simbolo, simboloUsado: alternativa.simbolo, alternativa: true },
   };
+}
+
+/** Velas de 5 minutos de los últimos días para el motor de day trading (solo velas cerradas; la cotización viva va en `meta`). */
+export async function traerVelasDia(fuente: FuenteId, simbolo: string, mercado: Mercado, ahora = Date.now()): Promise<ResultadoVelas> {
+  if (!esFuente(fuente)) return { ok: false, error: "La fuente seleccionada no es válida." };
+  const info = FUENTES[fuente];
+  if (!SIMBOLO_VALIDO.test(simbolo)) return { ok: false, error: "El símbolo no es válido." };
+  if (!info.mercados.includes(mercado) || !info.intradia) return { ok: false, error: `${info.nombre} no entrega velas de 5 minutos para este activo.` };
+  const tfMs = 300_000;
+  const control = new AbortController();
+  const tiempo = setTimeout(() => control.abort(), 10_000);
+  try {
+    let meta: MetaActivo | null = null;
+    let crudas: Candle[];
+    if (fuente === "binance") crudas = await binance(simbolo, "5m", 600, control.signal);
+    else if (fuente === "coinbase") crudas = await coinbase(simbolo, "5m", 600, control.signal);
+    else if (fuente === "yahoo") ({ velas: crudas, meta } = await yahoo(simbolo, "dia", control.signal));
+    else return { ok: false, error: "Esta fuente no entrega velas intradía." };
+    const q = cleanCandles(crudas, tfMs, mercado === "cripto" ? "continuo" : "bursatil");
+    const velas = closedOnly(q.candles, tfMs, ahora).slice(-600);
+    if (velas.length < 40) return { ok: false, error: `Solo llegaron ${velas.length} velas de 5 minutos; no alcanzan para evaluar el día.` };
+    return { ok: true, velas, tfMs, calidad: { invalidas: q.invalid, duplicadas: q.duplicates, huecos: q.gaps, velasFaltantes: q.missingBars }, fuente: info, obtenidoEn: ahora, meta };
+  } catch (e) {
+    return { ok: false, error: control.signal.aborted ? "El proveedor tardó demasiado en responder" : e instanceof Error ? e.message : "Falló la consulta de datos" };
+  } finally {
+    clearTimeout(tiempo);
+  }
 }

@@ -57,7 +57,7 @@ export function BarraEnlace({ valor = "", horizonte, grande = false, enfocar = f
       <div className="ana-combo">
         <input
           id={`${id}-q`} name="q" type="text" value={texto} required maxLength={500} autoFocus={enfocar}
-          placeholder="Busca por nombre o símbolo: oro, dólar, Apple, BTC-USD… o pega un enlace"
+          placeholder="Busca por nombre o símbolo"
           autoComplete="off" spellCheck={false}
           role="combobox" aria-expanded={visible} aria-controls={`${id}-lista`} aria-autocomplete="list" aria-activedescendant={visible && activa >= 0 ? `${id}-o${activa}` : undefined}
           onChange={(e) => { setTexto(e.target.value); setAbierta(true); }}

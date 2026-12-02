@@ -33,14 +33,15 @@ const COLOR_NIVEL: Record<Nivel["tipo"], string> = { invalidacion: COLORES.inval
 
 export type ZonaGrafico = { tipo: "FVG" | "bloque"; direccion: "alcista" | "bajista"; arriba: number; abajo: number; desde: number };
 
-const INTERVALO_TEXTO: Record<string, string> = { "15": "15 minutos", D: "diario", W: "diario · largo plazo" };
+const INTERVALO_TEXTO: Record<string, string> = { "5": "5 minutos (day trading)", "15": "15 minutos", D: "diario", W: "diario · largo plazo" };
 type Rango = { id: string; texto: string; dias: number | null };
 const RANGOS: Record<string, Rango[]> = {
+  "5": [{ id: "1d", texto: "1D", dias: 1 }, { id: "2d", texto: "2D", dias: 2 }, { id: "5d", texto: "5D", dias: 5 }, { id: "t", texto: "Todo", dias: null }],
   "15": [{ id: "1d", texto: "1D", dias: 1 }, { id: "3d", texto: "3D", dias: 3 }, { id: "1s", texto: "1S", dias: 7 }, { id: "2s", texto: "2S", dias: 14 }, { id: "t", texto: "Todo", dias: null }],
   D: [{ id: "1m", texto: "1M", dias: 31 }, { id: "3m", texto: "3M", dias: 92 }, { id: "6m", texto: "6M", dias: 183 }, { id: "1a", texto: "1A", dias: 366 }, { id: "3a", texto: "3A", dias: 1096 }, { id: "t", texto: "Todo", dias: null }],
   W: [{ id: "6m", texto: "6M", dias: 183 }, { id: "1a", texto: "1A", dias: 366 }, { id: "3a", texto: "3A", dias: 1096 }, { id: "5a", texto: "5A", dias: 1826 }, { id: "t", texto: "Todo", dias: null }],
 };
-const RANGO_INICIAL: Record<string, string> = { "15": "3d", D: "6m", W: "3a" };
+const RANGO_INICIAL: Record<string, string> = { "5": "1d", "15": "3d", D: "6m", W: "3a" };
 
 /** Dibuja las zonas (huecos de precio y bloques) como rectángulos translúcidos desde que nacen hasta el borde derecho. */
 type Escena = { context: CanvasRenderingContext2D; horizontalPixelRatio: number; verticalPixelRatio: number; bitmapSize: { width: number; height: number } };
@@ -121,7 +122,7 @@ export function GraficoInteractivo({ velas, niveles, zonas = [], simbolo, interv
       grid: { vertLines: { color: COLORES.grilla }, horzLines: { color: COLORES.grilla } },
       crosshair: { mode: CrosshairMode.Normal, vertLine: { color: COLORES.cruz, labelBackgroundColor: "#496d7d" }, horzLine: { color: COLORES.cruz, labelBackgroundColor: "#496d7d" } },
       rightPriceScale: { borderColor: COLORES.borde, scaleMargins: { top: 0.06, bottom: 0.2 } },
-      timeScale: { borderColor: COLORES.borde, timeVisible: intervalo === "15", secondsVisible: false, rightOffset: 6, minBarSpacing: 1.5 },
+      timeScale: { borderColor: COLORES.borde, timeVisible: intervalo === "15" || intervalo === "5", secondsVisible: false, rightOffset: 6, minBarSpacing: 1.5 },
       localization: { locale: "es-CL" },
     });
     grafico.current = chart;
@@ -218,7 +219,7 @@ export function GraficoInteractivo({ velas, niveles, zonas = [], simbolo, interv
   const previa = i > 0 ? velas[i - 1] : undefined;
   const cambio = v && previa ? (v.c / previa.c - 1) * 100 : null;
   const sube = v ? v.c >= v.o : true;
-  const fechaCursor = v ? new Date(v.t).toISOString().slice(0, intervalo === "15" ? 16 : 10).replace("T", " ") : "";
+  const fechaCursor = v ? new Date(v.t).toISOString().slice(0, intervalo === "15" || intervalo === "5" ? 16 : 10).replace("T", " ") : "";
   const capa = (k: keyof typeof capas, texto: string, color?: string, desactivado = false) => (
     <button type="button" className="ana-capa" aria-pressed={capas[k] && !desactivado} disabled={desactivado} onClick={() => setCapas((c) => ({ ...c, [k]: !c[k] }))}>
       {color ? <i style={{ background: color }} aria-hidden="true" /> : null}{texto}

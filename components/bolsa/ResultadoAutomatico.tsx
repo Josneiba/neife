@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { PanelMotores } from "@/components/bolsa/PanelMotores";
 import { PanelIndicadores } from "@/components/bolsa/PanelIndicadores";
 import { PanelEmpresa } from "@/components/bolsa/PanelEmpresa";
+import { PanelDayTrading } from "@/components/bolsa/PanelDayTrading";
+import { useDayTrading } from "@/components/bolsa/useDayTrading";
+import { leerDayTrading } from "@/lib/bolsa/daytrading";
 import { Visor } from "@/components/bolsa/Visor";
 import { ImportarDatosLocal } from "@/components/bolsa/ImportarDatosLocal";
 import { PanelFundamentosMercado } from "@/components/fundamentos/PanelFundamentosMercado";
@@ -29,7 +32,7 @@ type Datos = {
 type Carga = Datos & { clave: string };
 type EstadoAvisos = { clave: string; mensajes: string[] };
 type EstadoCarga = { clave: string; cargando: boolean };
-type Pestana = "motores" | "indicadores" | "empresa" | "fundamentos" | "datos";
+type Pestana = "motores" | "day" | "indicadores" | "empresa" | "fundamentos" | "datos";
 const INTERVALO: Record<Horizonte, string> = { intradia: "15", swing: "D", largo: "W" };
 const NOMBRE_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas", materia: "Materia prima", indice: "Índice" };
 const esNumero = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
@@ -186,14 +189,31 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
   const grande = (v: number) => (v >= 1e9 ? `${n(v / 1e9, 2)} G` : v >= 1e6 ? `${n(v / 1e6, 2)} M` : v >= 1e3 ? `${n(v / 1e3, 1)} k` : n(v, 0));
   const nombre = activo?.nombre ?? meta?.nombre ?? undefined;
   const esAccion = activo?.mercado === "accion" && !demo;
+  const puedeDia = !demo && Boolean(activo?.datos) && activo?.datos?.fuente !== "stooq";
   const pestanas: { id: Pestana; texto: string }[] = [
     { id: "motores", texto: "Motores" },
+    ...(puedeDia ? [{ id: "day" as const, texto: "Day trading" }] : []),
     { id: "indicadores", texto: "Indicadores" },
-    ...(!demo && activo ? [{ id: "empresa" as const, texto: "Empresa y noticias" }] : []),
+    ...(!demo && activo ? [{ id: "empresa" as const, texto: "Empresa" }] : []),
     ...(esAccion ? [{ id: "fundamentos" as const, texto: "Fundamentos" }] : []),
     { id: "datos", texto: "Datos" },
   ];
   const pestanaActiva = pestanas.some((p) => p.id === pestana) ? pestana : "motores";
+  const dia = useDayTrading(pestanaActiva === "day" && puedeDia, activo?.datos ?? null, activo?.mercado ?? "accion");
+  const lecturaDia = useMemo(
+    () => (activo && dia.datos ? leerDayTrading(dia.datos.velas, dia.datos.tfMs, activo.mercado, dia.datos.ahora, dia.datos.meta?.precio, dia.datos.meta?.precioT) : null),
+    [activo, dia.datos],
+  );
+  const nivelesDia = useMemo<Nivel[]>(() => {
+    if (!lecturaDia) return [];
+    const x: Nivel[] = [];
+    if (lecturaDia.niveles.vwap) x.push({ etiqueta: "VWAP", precio: lecturaDia.niveles.vwap, tipo: "media" });
+    if (lecturaDia.niveles.maxPrevio) x.push({ etiqueta: "Máx. previo", precio: lecturaDia.niveles.maxPrevio, tipo: "referencia" });
+    if (lecturaDia.niveles.minPrevio) x.push({ etiqueta: "Mín. previo", precio: lecturaDia.niveles.minPrevio, tipo: "referencia" });
+    if (lecturaDia.escenario) { x.push({ etiqueta: "Invalida", precio: lecturaDia.escenario.invalida, tipo: "invalidacion" }); x.push({ etiqueta: "Objetivo 2 R", precio: lecturaDia.escenario.objetivo, tipo: "interes" }); }
+    return x;
+  }, [lecturaDia]);
+  const verDia = pestanaActiva === "day" && dia.datos !== null;
   const ult = cargaActual?.velas[cargaActual.velas.length - 1];
   const zonas = resultado?.corto?.zonas ?? [];
   const href = tv ? `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tv)}` : abrirEn?.href;
@@ -253,10 +273,10 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
         <div className="ana-terminal-chart">
           <Visor
             simbolo={simboloTxt}
-            intervalo={INTERVALO[horizonte]}
-            velas={cargaActual?.velas ?? null}
-            niveles={resultado?.niveles ?? []}
-            zonas={zonas}
+            intervalo={verDia ? "5" : INTERVALO[horizonte]}
+            velas={verDia ? dia.datos!.velas : cargaActual?.velas ?? null}
+            niveles={verDia ? nivelesDia : resultado?.niveles ?? []}
+            zonas={verDia ? [] : zonas}
             moneda={meta?.moneda}
             cargando={cargando}
           />
@@ -266,7 +286,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
             <>
               <div className="ana-tabs" role="tablist" aria-label="Herramientas">
                 {pestanas.map((p) => (
-                  <button key={p.id} type="button" role="tab" id={`tab-${p.id}`} aria-selected={pestanaActiva === p.id} aria-controls={`panel-${p.id}`} onClick={() => setPestana(p.id)}>{p.texto}</button>
+                  <button key={p.id} type="button" role="tab" id={`tab-${p.id}`} aria-selected={pestanaActiva === p.id} aria-controls={`panel-${p.id}`} onClick={() => setPestana(p.id)}>{p.id === "day" ? <i className="ana-pt" aria-hidden="true" /> : null}{p.texto}</button>
                 ))}
               </div>
               <div className="ana-tab-panel" role="tabpanel" id={`panel-${pestanaActiva}`} aria-labelledby={`tab-${pestanaActiva}`}>
@@ -281,6 +301,9 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
                       accionDividendo={{ q, h: horizonte, valor: dividendo ? String(dividendo) : "" }}
                     />
                   ) : <p className="emp-estado" role="status">{cargando ? "Los motores se activan cuando llegan las velas…" : "Sin velas, los motores no pueden leer este activo."}</p>
+                ) : null}
+                {pestanaActiva === "day" && activo?.datos ? (
+                  <PanelDayTrading datos={dia.datos} cargando={dia.cargando} error={dia.error} pausa={dia.pausa} setPausa={dia.setPausa} cuenta={dia.cuenta} analizarAhora={dia.analizarAhora} mercado={activo.mercado} simbolo={simboloTxt} lectura={lecturaDia} instante={dia.datos?.ahora ?? 0} />
                 ) : null}
                 {pestanaActiva === "indicadores" ? (
                   cargaActual ? <PanelIndicadores velas={cargaActual.velas} meta={meta} intradia={horizonte === "intradia"} /> : <p className="emp-estado">Disponible cuando haya velas.</p>

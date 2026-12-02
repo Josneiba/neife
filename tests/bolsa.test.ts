@@ -6,6 +6,7 @@ import type { Candle } from "../lib/bolsa/motor/types";
 import { leerCorto, leerLargo } from "../lib/bolsa/lectura";
 import { alternativaCripto, parseBinance, parseCoinbase, parseStooq, parseYahoo, traerVelas, traerVelasConRespaldo, SIMBOLO_VALIDO } from "../lib/bolsa/fuentes";
 import { mesaBolsa, type ContextoBolsa } from "../lib/mesa/mesas/bolsa";
+import { sugerencias } from "../lib/bolsa/busqueda";
 
 /** Datos de PRUEBA con generador fijo. Nunca se usan en la aplicación. */
 function serie(n: number, tf: number, seed = 7, deriva = 0): Candle[] {
@@ -49,6 +50,30 @@ test("traerVelas valida antes de pedir y nunca lanza", async () => {
   const b = await traerVelas("binance", "AAPL", "swing", "accion");
   assert.equal(b.ok, false);
   assert.ok(SIMBOLO_VALIDO.test("BRK.B") && !SIMBOLO_VALIDO.test("a b"));
+});
+
+test("la búsqueda descarta sugerencias de Yahoo que no coinciden con la consulta", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.startsWith("https://query1.finance.yahoo.com/")) {
+      return new Response(JSON.stringify({ quotes: [
+        { symbol: "JNJ", longname: "Johnson & Johnson", quoteType: "EQUITY" },
+        { symbol: "SONY", longname: "Sony Group Corporation", quoteType: "EQUITY" },
+      ] }), { status: 200 });
+    }
+    if (url.startsWith("https://symbol-search.tradingview.com/")) {
+      return new Response(JSON.stringify([{ symbol: "SONY", description: "Sony Group Corporation", type: "stock", exchange: "NYSE" }]), { status: 200 });
+    }
+    throw new Error("Proveedor inesperado en prueba");
+  };
+  try {
+    const resultados = await sugerencias("sony");
+    assert.ok(resultados.some((x) => x.simbolo === "SONY"));
+    assert.ok(!resultados.some((x) => x.simbolo === "JNJ"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test("el respaldo cripto usa el otro proveedor y deja claro el par realmente consultado", async () => {

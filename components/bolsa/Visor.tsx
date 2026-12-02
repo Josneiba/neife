@@ -17,7 +17,7 @@ export function Visor({ simbolo, intervalo, velas, niveles, zonas, moneda, carga
   return (
     <section className="ana-visor" aria-label={`Gráfico de ${simbolo}`}>
       {velas?.length ? (
-        <GraficoInteractivo velas={velas} niveles={niveles} zonas={zonas} simbolo={simbolo} intervalo={intervalo} moneda={moneda} />
+        <GraficoInteractivo key={intervalo} velas={velas} niveles={niveles} zonas={zonas} simbolo={simbolo} intervalo={intervalo} moneda={moneda} />
       ) : (
         <div className="ana-esqueleto" role="status">
           <p>{cargando ? `Cargando velas de ${simbolo}…` : "No hay velas para mostrar este activo."}</p>

@@ -56,3 +56,11 @@ Para acciones y ETF, el análisis de mercado enlaza a `/inversion/fundamentos`, 
 
 ## Navegación de Inversión
 Portada con una tarjeta por tarea (meta, analizar mercado, invertir entre Chile y otro país, exportar/importar), barra común `SubnavInversion` en todas las herramientas y explicaciones largas plegadas (`<details>`): «Cómo se calcula», «Lo que esto no es», lista de acuerdos y «Cómo funciona». Estilos en `app/hub.css`.
+
+## Sala de bolsa, day trading y búsqueda ampliada (última versión)
+
+- **Diseño**: todas las páginas de Inversión usan «Sala de bolsa» (`app/sala.css`): fondo pizarra, paneles azul acero, doble filete latón, esquinas cuadradas, Cinzel/Cormorant/Plex. Se aplica sobreescribiendo los tokens `--inv-*` y `--ana-*` con `--sb-*`. La barra Inicio/Analizar/Fundamentos/Mi meta/Tratados se quitó (`SubnavInversion` devuelve `null`).
+- **Day trading** (`lib/bolsa/daytrading.ts`, `PanelDayTrading`, `/api/inversion/daytrading`): lee velas de 5 min, se actualiza cada 15 s mientras la pestaña está visible, con «Analizar estado actual» y Pausar. Ocho revisiones (movimiento/ATR, volumen, dirección/VWAP, estructura, sesión, noticias, costos, niveles). Resultado: condiciones favorables / mixtas / difíciles / cerrado. Las noticias y el calendario económico figuran «no evaluado»; los costos son estimados. Es educativo, no una recomendación.
+- **Mercado ahora** (`MercadoVivo`, `/api/inversion/movimientos`): cinta y tablero que rotan cripto, tecnológicas, Chile, divisas, materias y mayores movimientos.
+- **Búsqueda**: catálogo → Yahoo → TradingView (`lib/bolsa/tradingview.ts`) con traducción a símbolo Yahoo (IPSA → `^IPSA`).
+- Pruebas: `npx tsx --test tests/daytrading.test.ts`. Los endpoints en vivo (Yahoo, TradingView, Google Noticias, Wikipedia) se probaron solo con datos simulados.

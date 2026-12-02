@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icono } from "@/components/Iconos";
+import { BarraEnlace } from "@/components/bolsa/BarraEnlace";
+import { MercadoVivo } from "@/components/bolsa/MercadoVivo";
 import { AvisoCorto } from "@/components/inversion/AvisoInversion";
 import type { NombreIcono } from "@/components/Iconos";
 
@@ -23,11 +25,13 @@ export default function LandingInversion() {
     <div className="inv-pagina">
       <header className="inv-hero inv-hero-land inv-hero-compacto">
         <div className="contenedor">
-          <h1>Inversión</h1>
-          <p className="inv-bajada">¿Qué inversión quieres analizar o planificar?</p>
+          <p className="sala-kicker">Inversión</p>
+          <h1>¿Qué quieres mirar hoy?</h1>
+          <div className="sala-buscar"><BarraEnlace grande /></div>
         </div>
       </header>
 
+      <MercadoVivo cinta titulo="Mercado ahora" />
       <div className="contenedor inv-land-cuerpo">
         <ul className="hub-tareas" aria-label="Qué quieres hacer">
           {TAREAS.map((t) => (

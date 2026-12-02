@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MercadoVivo } from "@/components/bolsa/MercadoVivo";
 import { BarraEnlace } from "@/components/bolsa/BarraEnlace";
 import { ResultadoAutomatico } from "@/components/bolsa/ResultadoAutomatico";
 import { type Activo } from "@/lib/bolsa/enlace";
@@ -19,15 +20,6 @@ const HORIZONTES: { id: Horizonte; texto: string }[] = [
   { id: "swing", texto: "Días a semanas" },
   { id: "largo", texto: "Largo plazo" },
 ];
-const EJEMPLOS = [
-  { texto: "Oro", q: "oro" },
-  { texto: "Dólar / peso chileno", q: "USDCLP" },
-  { texto: "Apple", q: "AAPL" },
-  { texto: "Bitcoin", q: "BTC-USD" },
-  { texto: "S&P 500", q: "SPY" },
-  { texto: "IPSA", q: "IPSA" },
-  { texto: "Ejemplo con datos ficticios", q: "demo" },
-];
 export default async function PaginaAnalizar({ searchParams }: { searchParams: Promise<Params> }) {
   const sp = await searchParams;
   const q = (primero(sp.q) ?? "").trim();
@@ -42,12 +34,9 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
         <div className="ana-vacio">
           <p className="ana-kicker">Mercado</p>
           <h1>Analiza un activo</h1>
-          <p>Busca por nombre o símbolo: acciones, ETF, criptomonedas, divisas, oro y otras materias primas, e índices. Verás el gráfico en grande y los motores de lectura al lado.</p>
           <BarraEnlace grande enfocar />
-          <p className="ana-chips">
-            {EJEMPLOS.map((e) => <Link key={e.q} href={`/inversion/analizar?q=${encodeURIComponent(e.q)}`} prefetch={false}>{e.texto}</Link>)}
-          </p>
-          <p className="ana-privacidad">La búsqueda aparece temporalmente en la dirección del navegador; Neife no la guarda en tu cuenta. Los sitios externos aplican sus propias políticas.</p>
+          <MercadoVivo />
+          <p className="ana-privacidad">Neife no guarda lo que buscas. Los datos vienen de fuentes públicas y pueden tener retraso.</p>
         </div>
       </div>
     );

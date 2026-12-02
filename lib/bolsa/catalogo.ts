@@ -56,7 +56,7 @@ export const CATALOGO: EntradaCatalogo[] = [
   e("Índices", "indice", "^DJI", "Dow Jones", "DJ:DJI", ["dow jones", "dow", "dji", "dowjones", "us30", "dow jones industrial"], "30 grandes empresas de EE. UU. No se compra directamente."),
   e("Índices", "indice", "^RUT", "Russell 2000", "TVC:RUT", ["russell", "russell 2000", "rut", "russell2000", "small caps"], "Pequeñas empresas de EE. UU. No se compra directamente."),
   e("Índices", "indice", "^VIX", "VIX (volatilidad)", "CBOE:VIX", ["vix", "volatilidad", "indice del miedo", "índice del miedo", "fear index"], "Volatilidad esperada del S&P 500. No es un activo que se compre."),
-  e("Índices", "indice", "^IPSA", "IPSA (Chile)", "TVC:IPSA", ["ipsa", "bolsa de santiago", "bolsa chilena", "indice chileno", "índice chileno", "ipsa chile"], "Las 30 acciones más transadas de la Bolsa de Santiago. No se compra directamente.", undefined, "La fuente pública disponible no ofrece un historial descargable del IPSA. Puedes buscar ECH, un ETF chileno que no replica exactamente el índice, o importar una serie histórica en la pestaña Datos."),
+  e("Índices", "indice", "^IPSA", "IPSA (Chile)", "TVC:IPSA", ["ipsa", "bolsa de santiago", "bolsa chilena", "indice chileno", "índice chileno", "ipsa chile"], "Las 30 acciones más transadas de la Bolsa de Santiago. No se compra directamente."),
   e("Índices", "indice", "^BVSP", "Ibovespa (Brasil)", "BMFBOVESPA:IBOV", ["bovespa", "ibovespa", "ibov", "bolsa de brasil", "bolsa brasil"]),
   e("Índices", "indice", "^MXX", "S&P/BMV IPC (México)", "BMV:ME", ["ipc mexico", "ipc méxico", "bmv", "bolsa mexicana", "bolsa de mexico", "ipc"]),
   e("Índices", "indice", "^MERV", "Merval (Argentina)", "BCBA:IMV", ["merval", "bolsa argentina", "bolsa de argentina"]),
@@ -184,10 +184,11 @@ export function buscarCatalogo(texto: string, n = 8): EntradaCatalogo[] {
   const k = clave(texto);
   if (k.length < 2) return [];
   const puntaje = (i: Indexada): number => {
+    const palabras = [i.nombre, ...i.alias].flatMap((x) => x.split(/[\s(/)\-&]+/)).map(clave).filter(Boolean);
     if (i._simbolo === k || i._alias.includes(k) || i._nombre === k) return 100;
     if (i._nombre.startsWith(k) || i._alias.some((a) => a.startsWith(k))) return 70;
     if (i.nombre.toLowerCase().split(/[\s(/)\-&]+/).some((w) => clave(w).startsWith(k))) return 55;
-    if (k.length >= 3 && (i._nombre.includes(k) || i._alias.some((a) => a.includes(k)))) return 35;
+    if (k.length >= 3 && palabras.some((p) => p.includes(k))) return 35;
     return 0;
   };
   return INDICE.map((i, orden) => ({ i, p: puntaje(i), orden }))

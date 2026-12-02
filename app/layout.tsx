@@ -17,6 +17,7 @@ import "./mesa.css";
 import "./bolsa.css";
 import "./hub.css";
 import "./analizar.css";
+import "./sala.css";
 import "./portada.css";
 import { BarraNavegacion } from "@/components/BarraNavegacion";
 import { connection } from "next/server";

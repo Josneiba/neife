@@ -1,12 +1,13 @@
-import { buscarCatalogo } from "./catalogo";
+import { buscarCatalogo, clave } from "./catalogo";
 import type { Mercado } from "./tipos";
+import { buscarTradingView } from "./tradingview";
 
 /**
  * Búsqueda de activos por nombre. Primero el catálogo propio (oro, dólar, cobre, S&P 500, Falabella…) y, para todo lo
  * demás, el buscador público de Yahoo Finance (sin clave). Todo falla en silencio: si Yahoo no responde, quedan las
  * sugerencias del catálogo. Solo se llama a direcciones fijas; lo que escribe la persona va como parámetro codificado.
  */
-export type Sugerencia = { simbolo: string; nombre: string; mercado: Mercado; detalle: string; origen: "catalogo" | "yahoo" };
+export type Sugerencia = { simbolo: string; nombre: string; mercado: Mercado; detalle: string; origen: "catalogo" | "yahoo" | "tradingview" };
 export type NoticiaCruda = { titulo: string; fuente: string; fecha: number | null; url: string };
 export type CotizacionYahoo = { simbolo: string; nombre: string; mercado: Mercado; bolsa: string | null; sector: string | null; industria: string | null };
 
@@ -74,16 +75,31 @@ export function sugerenciasLocales(q: string, n = 8): Sugerencia[] {
   return buscarCatalogo(q, n).map((x) => ({ simbolo: x.simbolo, nombre: x.nombre, mercado: x.mercado, detalle: x.grupo, origen: "catalogo" as const }));
 }
 
-/** Catálogo primero y Yahoo después, sin repetir símbolos. */
+/** Catálogo primero, Yahoo después y TradingView como respaldo cuando quedan pocas opciones; sin repetir símbolos. */
 export async function sugerencias(q: string): Promise<Sugerencia[]> {
   const locales = sugerenciasLocales(q, 6);
   const { cotizaciones } = await buscarYahoo(q);
+  const consulta = clave(q);
+  const terminos = q.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1);
+  const relevantes = cotizaciones.filter((c) => {
+    const texto = clave(`${c.simbolo} ${c.nombre}`);
+    return texto.includes(consulta) || (terminos.length > 1 && terminos.every((x) => texto.includes(x)));
+  });
   const vistos = new Set(locales.map((s) => s.simbolo.toUpperCase()));
   const remotas: Sugerencia[] = [];
-  for (const c of cotizaciones) {
+  for (const c of relevantes) {
     if (vistos.has(c.simbolo.toUpperCase())) continue;
     vistos.add(c.simbolo.toUpperCase());
     remotas.push({ simbolo: c.simbolo, nombre: c.nombre, mercado: c.mercado, detalle: c.bolsa ?? ETIQUETA_MERCADO[c.mercado], origen: "yahoo" });
   }
-  return [...locales, ...remotas].slice(0, 10);
+  const todas = [...locales, ...remotas];
+  if (todas.length < 5) {
+    for (const t of await buscarTradingView(q, 6)) {
+      const id = t.simbolo.toUpperCase();
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      todas.push({ simbolo: t.simbolo, nombre: t.nombre, mercado: t.mercado, detalle: `${t.detalle} · TradingView`, origen: "tradingview" });
+    }
+  }
+  return todas.slice(0, 10);
 }
