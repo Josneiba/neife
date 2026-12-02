@@ -18,7 +18,7 @@ export type ContextoBolsa = {
 export const AVISO_BOLSA =
   "Lectura educativa generada por reglas sobre velas pasadas, sin inteligencia artificial de pago. No es una recomendación de inversión ni una predicción: el pasado no garantiza resultados y Neife no administra ni recomienda inversiones.";
 
-const VOL: Record<Mercado, [number, number]> = { cripto: [70, 120], accion: [30, 50], etf: [20, 35], divisa: [10, 20] };
+const VOL: Record<Mercado, [number, number]> = { cripto: [70, 120], accion: [30, 50], etf: [20, 35], divisa: [10, 20], materia: [35, 60], indice: [20, 35] };
 const fecha = (t: number) => new Date(t).toISOString().slice(0, 10);
 const num = (x: number, d = 2) => x.toLocaleString("es-CL", { maximumFractionDigits: d });
 const nombreSesgo = (s: string) => (s === "bull" ? "alcista" : s === "bear" ? "bajista" : "lateral");

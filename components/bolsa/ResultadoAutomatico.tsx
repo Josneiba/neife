@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { PanelAnalisis } from "@/components/bolsa/PanelAnalisis";
+import { PanelMotores } from "@/components/bolsa/PanelMotores";
+import { PanelIndicadores } from "@/components/bolsa/PanelIndicadores";
+import { PanelEmpresa } from "@/components/bolsa/PanelEmpresa";
 import { Visor } from "@/components/bolsa/Visor";
 import { ImportarDatosLocal } from "@/components/bolsa/ImportarDatosLocal";
 import { PanelFundamentosMercado } from "@/components/fundamentos/PanelFundamentosMercado";
@@ -9,7 +11,8 @@ import type { Nivel } from "@/components/bolsa/GraficoVelas";
 import { velasDemo } from "@/lib/bolsa/demo";
 import type { Activo } from "@/lib/bolsa/enlace";
 import { leerCorto, leerLargo } from "@/lib/bolsa/lectura";
-import type { Calidad, Horizonte, Mercado } from "@/lib/bolsa/tipos";
+import type { Calidad, Horizonte, Mercado, MetaActivo } from "@/lib/bolsa/tipos";
+import { cotizacion, rango52 } from "@/lib/bolsa/indicadores";
 import type { Candle } from "@/lib/bolsa/motor/types";
 import { mesaBolsa } from "@/lib/mesa/mesas/bolsa";
 
@@ -20,13 +23,15 @@ type Datos = {
   fuente: string;
   ahora: number;
   alternativa: { fuenteSolicitada: string; simboloUsado: string } | null;
+  meta: MetaActivo | null;
 };
 
 type Carga = Datos & { clave: string };
 type EstadoAvisos = { clave: string; mensajes: string[] };
 type EstadoCarga = { clave: string; cargando: boolean };
+type Pestana = "motores" | "indicadores" | "empresa" | "fundamentos" | "datos";
 const INTERVALO: Record<Horizonte, string> = { intradia: "15", swing: "D", largo: "W" };
-const NOMBRE_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas" };
+const NOMBRE_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas", materia: "Materia prima", indice: "Índice" };
 const esNumero = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const esRegistro = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
 
@@ -38,6 +43,7 @@ function esDatos(x: unknown): x is Datos {
   if (!esRegistro(x) || !Array.isArray(x.velas) || !x.velas.every(esVela) || !esNumero(x.tfMs) || !esNumero(x.ahora) || typeof x.fuente !== "string" || !esRegistro(x.calidad)) return false;
   const q = x.calidad;
   if (![q.invalidas, q.duplicadas, q.huecos, q.velasFaltantes].every(esNumero)) return false;
+  if (x.meta !== undefined && x.meta !== null && !esRegistro(x.meta)) return false;
   return x.alternativa === null || (
     esRegistro(x.alternativa) && typeof x.alternativa.fuenteSolicitada === "string" && typeof x.alternativa.simboloUsado === "string"
   );
@@ -47,7 +53,7 @@ function leerRespuesta(x: unknown): Datos {
   if (!esRegistro(x)) throw new Error("La fuente local devolvió una respuesta inválida.");
   if (x.ok !== true) throw new Error(typeof x.message === "string" ? x.message : "No se pudieron cargar las velas.");
   if (!esDatos(x.data)) throw new Error("La fuente local devolvió datos incompletos.");
-  return x.data;
+  return { ...x.data, meta: (x.data as { meta?: MetaActivo | null }).meta ?? null };
 }
 
 export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avisoInicial, tv, abrirEn }: {
@@ -61,6 +67,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
   abrirEn: { texto: string; href: string } | null;
 }) {
   const [carga, setCarga] = useState<Carga | null>(null);
+  const [pestana, setPestana] = useState<Pestana>("motores");
   const [estadoAvisos, setEstadoAvisos] = useState<EstadoAvisos | null>(null);
   const [estadoCarga, setEstadoCarga] = useState<EstadoCarga | null>(null);
   const clave = demo
@@ -90,6 +97,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
         fuente: "Datos ficticios de demostración",
         ahora,
         alternativa: null,
+        meta: null,
       });
       setEstadoCarga({ clave, cargando: false });
       return () => { vigente = false; };
@@ -170,60 +178,135 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
   }, [activo, cargaActual, dividendo, demo, horizonte]);
 
   const ultimo = cargaActual?.velas[cargaActual.velas.length - 1];
+  const meta = cargaActual?.meta ?? null;
+  const cot = cargaActual ? cotizacion(cargaActual.velas, meta, cargaActual.tfMs, cargaActual.ahora) : null;
+  const r52 = cargaActual ? rango52(cargaActual.velas, meta) : null;
+  const decs = (cot?.precio ?? 1) < 1 ? 5 : (cot?.precio ?? 1) < 10 ? 4 : 2;
+  const n = (x: number, d = decs) => x.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const grande = (v: number) => (v >= 1e9 ? `${n(v / 1e9, 2)} G` : v >= 1e6 ? `${n(v / 1e6, 2)} M` : v >= 1e3 ? `${n(v / 1e3, 1)} k` : n(v, 0));
+  const nombre = activo?.nombre ?? meta?.nombre ?? undefined;
+  const esAccion = activo?.mercado === "accion" && !demo;
+  const pestanas: { id: Pestana; texto: string }[] = [
+    { id: "motores", texto: "Motores" },
+    { id: "indicadores", texto: "Indicadores" },
+    ...(!demo && activo ? [{ id: "empresa" as const, texto: "Empresa y noticias" }] : []),
+    ...(esAccion ? [{ id: "fundamentos" as const, texto: "Fundamentos" }] : []),
+    { id: "datos", texto: "Datos" },
+  ];
+  const pestanaActiva = pestanas.some((p) => p.id === pestana) ? pestana : "motores";
+  const ult = cargaActual?.velas[cargaActual.velas.length - 1];
+  const zonas = resultado?.corto?.zonas ?? [];
+  const href = tv ? `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tv)}` : abrirEn?.href;
+  const simboloTxt = activo?.simbolo ?? "Activo";
+
   return (
     <div className="ana-terminal">
-      <div className="ana-terminal-chart">
-        <Visor
-          tv={tv}
-          intervalo={INTERVALO[horizonte]}
-          velas={cargaActual?.velas ?? null}
-          niveles={resultado?.niveles ?? []}
-          abrirEn={abrirEn}
-        />
-        {cargaActual ? (
-          <p className="ana-fuente-chart">
-            Datos del motor: {cargaActual.fuente} · última vela {new Date(ultimo!.t).toISOString().slice(0, 16).replace("T", " ")} UTC. El gráfico muestra estas mismas velas.
-          </p>
+      <section className="ana-cabecera" aria-label="Resumen del activo">
+        <div className="ana-id">
+          <h1 className="ana-simbolo">{simboloTxt}</h1>
+          <div className="ana-id-texto">
+            <p className="ana-nombre">{nombre ?? (demo ? "Datos ficticios de demostración" : "")}</p>
+            <p className="ana-tipo">
+              {activo ? <span className="ana-etq">{NOMBRE_MERCADO[activo.mercado]}</span> : null}
+              {meta?.bolsa ? <span>{meta.bolsa}</span> : null}
+              {meta?.moneda ? <span>{meta.moneda}</span> : null}
+              {activo?.nota ? <span title={activo.nota}>{activo.nota}</span> : null}
+            </p>
+          </div>
+        </div>
+        {cot ? (
+          <div className="ana-cotiza" data-sube={cot.cambio >= 0}>
+            <p className="ana-precio-grande">{n(cot.precio)}</p>
+            <p className="ana-cambio"><span aria-hidden="true">{cot.cambio >= 0 ? "▲" : "▼"}</span> {n(Math.abs(cot.cambio))} ({n(Math.abs(cot.cambioPct), 2)} %)</p>
+            <p className="ana-cotiza-nota">{cot.nota}</p>
+          </div>
+        ) : cargando ? <p className="ana-cotiza-nota" role="status">Consultando cotización…</p> : null}
+        {ult ? (
+          <dl className="ana-cifras" aria-label="Cifras de la última vela y del año">
+            <div><dt>Apertura</dt><dd>{n(ult.o)}</dd></div>
+            <div><dt>Máx.</dt><dd>{n(ult.h)}</dd></div>
+            <div><dt>Mín.</dt><dd>{n(ult.l)}</dd></div>
+            {ult.v > 0 ? <div><dt>Volumen</dt><dd>{grande(ult.v)}</dd></div> : null}
+            {r52 ? (
+              <div className="ana-cifra-rango">
+                <dt>Rango 52 sem.</dt>
+                <dd><span className="ana-mini-rango" aria-hidden="true"><i style={{ left: `${r52.posicion * 100}%` }} /></span><small>{n(r52.min)} – {n(r52.max)}</small></dd>
+              </div>
+            ) : null}
+          </dl>
         ) : null}
+        <div className="ana-cab-acciones">
+          {cargaActual ? <p className="ana-fuente-chart">Fuente: {cargaActual.fuente}</p> : null}
+          {href ? <a className="ana-externo" href={href} target="_blank" rel="noopener noreferrer">{tv ? "TradingView ↗" : abrirEn?.texto}</a> : null}
+        </div>
+      </section>
+
+      {cargando ? <p className="ana-terminal-estado" role="status">Consultando datos históricos para el análisis…</p> : null}
+      {avisos.map((aviso, i) => <p key={`${i}-${aviso}`} className="ana-terminal-estado" role="status">{aviso}</p>)}
+      {cargaActual?.alternativa ? (
+        <p className="ana-terminal-estado" role="status">
+          {cargaActual.alternativa.fuenteSolicitada} no entregó velas válidas; se usaron datos de {cargaActual.fuente} para {cargaActual.alternativa.simboloUsado}. La cotización puede variar ligeramente entre proveedores.
+        </p>
+      ) : null}
+
+      <div className="ana-terminal-cuerpo">
+        <div className="ana-terminal-chart">
+          <Visor
+            simbolo={simboloTxt}
+            intervalo={INTERVALO[horizonte]}
+            velas={cargaActual?.velas ?? null}
+            niveles={resultado?.niveles ?? []}
+            zonas={zonas}
+            moneda={meta?.moneda}
+            cargando={cargando}
+          />
+        </div>
+        <aside className="ana-terminal-tools" aria-label="Herramientas de análisis">
+          {activo ? (
+            <>
+              <div className="ana-tabs" role="tablist" aria-label="Herramientas">
+                {pestanas.map((p) => (
+                  <button key={p.id} type="button" role="tab" id={`tab-${p.id}`} aria-selected={pestanaActiva === p.id} aria-controls={`panel-${p.id}`} onClick={() => setPestana(p.id)}>{p.texto}</button>
+                ))}
+              </div>
+              <div className="ana-tab-panel" role="tabpanel" id={`panel-${pestanaActiva}`} aria-labelledby={`tab-${pestanaActiva}`}>
+                {pestanaActiva === "motores" ? (
+                  resultado && ult ? (
+                    <PanelMotores
+                      mesa={resultado.mesa}
+                      corto={resultado.corto}
+                      largo={resultado.largo}
+                      datosDemo={demo}
+                      dividendoVista={Boolean(resultado.largo && (activo.mercado === "accion" || activo.mercado === "etf"))}
+                      accionDividendo={{ q, h: horizonte, valor: dividendo ? String(dividendo) : "" }}
+                    />
+                  ) : <p className="emp-estado" role="status">{cargando ? "Los motores se activan cuando llegan las velas…" : "Sin velas, los motores no pueden leer este activo."}</p>
+                ) : null}
+                {pestanaActiva === "indicadores" ? (
+                  cargaActual ? <PanelIndicadores velas={cargaActual.velas} meta={meta} intradia={horizonte === "intradia"} /> : <p className="emp-estado">Disponible cuando haya velas.</p>
+                ) : null}
+                {pestanaActiva === "empresa" ? <PanelEmpresa simbolo={activo.datos?.simbolo ?? activo.simbolo} mercado={activo.mercado} nombre={nombre} nota={activo.nota} tv={tv ?? undefined} /> : null}
+                {pestanaActiva === "fundamentos" && ult ? (
+                  <PanelFundamentosMercado simbolo={activo.simbolo} precio={ult.c} fecha={new Date(ult.t).toISOString().slice(0, 10)} />
+                ) : null}
+                {pestanaActiva === "datos" ? (
+                  <div className="dat">
+                    {cargaActual ? (
+                      <ul className="dat-lista">
+                        <li><span>Fuente</span><b>{cargaActual.fuente}</b></li>
+                        <li><span>Velas</span><b>{cargaActual.velas.length.toLocaleString("es-CL")}</b></li>
+                        <li><span>Última vela</span><b>{new Date(ult!.t).toISOString().slice(0, 16).replace("T", " ")} UTC</b></li>
+                        <li><span>Huecos / duplicadas / inválidas</span><b>{cargaActual.calidad.huecos} / {cargaActual.calidad.duplicadas} / {cargaActual.calidad.invalidas}</b></li>
+                      </ul>
+                    ) : null}
+                    {!demo ? <ImportarDatosLocal simbolo={activo.simbolo} mercado={activo.mercado} enlaceOriginal={activo.urlOriginal} /> : null}
+                  </div>
+                ) : null}
+              </div>
+            </>
+          ) : !avisos.length ? <p className="ana-terminal-estado">Elige un activo para ver el gráfico y sus herramientas.</p> : null}
+        </aside>
       </div>
-      <aside className="ana-terminal-tools" aria-label="Herramientas de análisis">
-        {cargando ? (
-          <p className="ana-terminal-estado" role="status">Consultando datos históricos para el análisis. Puedes seguir viendo el gráfico mientras carga.</p>
-        ) : null}
-        {avisos.map((aviso, i) => <p key={`${i}-${aviso}`} className="ana-terminal-estado" role="status">{aviso}</p>)}
-        {cargaActual?.alternativa ? (
-          <p className="ana-terminal-estado" role="status">
-            {cargaActual.alternativa.fuenteSolicitada} no entregó velas válidas; se usaron datos de {cargaActual.fuente} para {cargaActual.alternativa.simboloUsado}. La cotización puede variar ligeramente entre proveedores.
-          </p>
-        ) : null}
-        {resultado && activo && ultimo ? (
-          <PanelAnalisis
-            mesa={resultado.mesa}
-            corto={resultado.corto}
-            largo={resultado.largo}
-            simbolo={activo.simbolo}
-            ultimo={ultimo.c}
-            fecha={new Date(ultimo.t).toISOString().slice(0, 10)}
-            fuente={cargaActual!.fuente}
-            mercado={NOMBRE_MERCADO[activo.mercado]}
-            dividendoVista={Boolean(resultado.largo && (activo.mercado === "accion" || activo.mercado === "etf"))}
-            accionDividendo={{ q, h: horizonte, valor: dividendo ? String(dividendo) : "" }}
-            datosDemo={demo}
-            tema="mercado"
-          />
-        ) : null}
-        {activo?.mercado === "accion" && !demo && ultimo ? (
-          <PanelFundamentosMercado
-            simbolo={activo.simbolo}
-            precio={ultimo.c}
-            fecha={new Date(ultimo.t).toISOString().slice(0, 10)}
-          />
-        ) : null}
-        {activo && !demo ? (
-          <ImportarDatosLocal simbolo={activo.simbolo} mercado={activo.mercado} enlaceOriginal={activo.urlOriginal} />
-        ) : null}
-        {!activo && !avisos.length ? <p className="ana-terminal-estado">Elige un activo para ver el gráfico y sus herramientas.</p> : null}
-      </aside>
     </div>
   );
 }

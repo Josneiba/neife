@@ -1,3 +1,4 @@
+import { buscarExacto, CATALOGO, clave, type EntradaCatalogo } from "./catalogo";
 import type { FuenteId, Mercado } from "./tipos";
 
 /**
@@ -18,6 +19,10 @@ export type Activo = {
   tv: string;
   datos: { fuente: FuenteId; simbolo: string } | null;
   sinDatos?: string;
+  /** Nombre legible («Oro (XAU/USD)», «Apple»), si se conoce. */
+  nombre?: string;
+  /** Qué se está mirando: unidad, tipo de contrato, moneda. */
+  nota?: string;
 };
 export type Reconocido = { ok: true; activo: Activo } | { ok: false; error: string; urlOriginal: string | null };
 
@@ -26,7 +31,9 @@ const BOLSAS_CRIPTO = new Set(["BINANCE", "COINBASE", "KRAKEN", "BITSTAMP", "BYB
 const BOLSAS_EEUU = new Set(["NASDAQ", "NYSE", "AMEX", "ARCA", "NYSEARCA", "NYSEAMERICAN", "BATS", "CBOE", "OTC"]);
 const OTRAS_BOLSAS = new Set(["BCS", "LSE", "TSX", "TSXV", "XETR", "FWB", "EURONEXT", "MIL", "BME", "SIX", "ASX", "TSE", "HKEX", "SSE", "SZSE", "NSE", "BSE", "BMV", "BVC", "BCBA", "BOVESPA", "BMFBOVESPA"]);
 const ETFS = new Set(["SPY", "QQQ", "VOO", "VTI", "IVV", "DIA", "IWM", "EEM", "GLD", "SLV", "TLT", "VEA", "VWO", "ARKK", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "VNQ", "AGG", "BND", "SCHD", "VYM", "VT", "VXUS", "IEFA", "IEMG", "EFA", "HYG", "LQD", "SOXX", "SMH", "VIG", "QQQM", "SPLG", "VUG", "VTV"]);
-const DIVISAS = new Set(["USD", "CLP", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "MXN", "BRL", "ARS", "COP", "PEN", "KRW", "INR", "ZAR", "SEK", "NOK", "DKK", "PLN", "TRY", "THB", "IDR", "PHP", "TWD"]);
+const DIVISAS = new Set(["USD", "CLP", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "MXN", "BRL", "ARS", "COP", "PEN", "KRW", "INR", "ZAR", "SEK", "NOK", "DKK", "PLN", "TRY", "THB", "IDR", "PHP", "TWD", "UYU", "BOB", "PYG", "DOP", "CRC", "GTQ", "HNL", "NIO", "PAB", "AED", "SAR", "ILS", "CZK", "HUF", "RON", "RUB", "EGP", "VND", "MYR", "UAH", "KZT"]);
+/** Sufijos de bolsa que Yahoo Finance entiende (SN = Santiago, L = Londres, TO = Toronto, SA = São Paulo…). */
+const SUFIJOS_YAHOO = new Set(["SN", "L", "TO", "V", "MX", "SA", "BA", "DE", "F", "PA", "MC", "MI", "AS", "BR", "LS", "SW", "ST", "HE", "OL", "CO", "AX", "NZ", "HK", "T", "KS", "KQ", "TW", "SS", "SZ", "NS", "BO", "SI", "JK", "KL", "BK", "TA", "JO", "VI", "WA", "IS", "CN", "NYB"]);
 
 const SIMBOLO = /^[A-Z0-9.=\/\-_^]{1,20}$/;
 
@@ -39,6 +46,26 @@ const pareja = (base: string, quote: string, bolsa?: string): Activo => {
     datos: enBinance ? { fuente: "binance", simbolo: `${base}USDT` } : { fuente: "coinbase", simbolo: `${base}-${q}` },
   };
 };
+
+/** Datos de la ficha del catálogo (nombre, nota, tipo de mercado y símbolo de TradingView) sobre un activo ya reconocido. */
+function conFicha(a: Activo, x: EntradaCatalogo): Activo {
+  return {
+    ...a,
+    datos: x.sinDatos ? null : a.datos,
+    simbolo: x.mercado === "divisa" || x.mercado === "cripto" ? a.simbolo : x.simbolo,
+    mercado: x.mercado,
+    tv: x.tv,
+    nombre: x.nombre,
+    ...(x.nota ? { nota: x.nota } : {}),
+    ...(x.sinDatos ? { sinDatos: x.sinDatos } : {}),
+  };
+}
+
+/** Busca la ficha de un activo ya reconocido, por su símbolo de Yahoo o el que se muestra. */
+function fichaDe(a: Activo): EntradaCatalogo | undefined {
+  const ids = new Set([clave(a.simbolo), clave(a.datos?.simbolo ?? "")]);
+  return CATALOGO.find((x) => ids.has(clave(x.simbolo)) || ids.has(clave(x.yahoo ?? "")));
+}
 
 /** Interpreta un símbolo suelto. Devuelve null si no parece un símbolo. */
 export function desdeSimbolo(crudo: string, bolsa?: string): Activo | null {
@@ -56,13 +83,22 @@ export function desdeSimbolo(crudo: string, bolsa?: string): Activo | null {
   if (par && (BASES_CRIPTO.has(par[1]!) || (b && BOLSAS_CRIPTO.has(b))) && par[1] !== par[2]) return pareja(par[1]!, par[2]!, b);
   if (BASES_CRIPTO.has(s) && !(b && (BOLSAS_EEUU.has(b) || OTRAS_BOLSAS.has(b)))) return pareja(s, "USD", b);
 
-  if (s.startsWith("^")) return { entrada: "", sitio: null, urlOriginal: null, simbolo: s, mercado: "etf", tv: s.slice(1), datos: null, sinDatos: "Los índices no se analizan con las fuentes gratuitas; el gráfico en vivo sí funciona." };
+  // Índices («^GSPC», «^IPSA»): Yahoo entrega su historial como el de cualquier otro activo.
+  if (/^\^[A-Z0-9]{1,10}$/.test(s)) return { entrada: "", sitio: null, urlOriginal: null, simbolo: s, mercado: "indice", tv: s.slice(1), datos: { fuente: "yahoo", simbolo: s } };
+  // Futuros de materias primas («GC=F» oro, «CL=F» petróleo, «HG=F» cobre…).
+  if (/^[A-Z0-9]{1,4}=F$/.test(s)) return { entrada: "", sitio: null, urlOriginal: null, simbolo: s, mercado: "materia", tv: s.replace("=F", "1!"), datos: { fuente: "yahoo", simbolo: s } };
 
-  const ext = /^([A-Z0-9\-]+)\.([A-Z]{2})$/.exec(s);
-  if (ext || (b && OTRAS_BOLSAS.has(b))) {
-    const base = ext ? ext[1]! : s;
-    const tv = ext?.[2] === "SN" ? `BCS:${base.replace(/-/g, ".")}` : b ? `${b}:${s}` : s;
-    return { entrada: "", sitio: null, urlOriginal: null, simbolo: s, mercado: "accion", tv, datos: null, sinDatos: "Las fuentes gratuitas no cubren esa bolsa; el gráfico en vivo sí funciona." };
+  // Acciones de otras bolsas con sufijo de Yahoo («FALABELLA.SN», «VOD.L», «SHOP.TO»).
+  const ext = /^([A-Z0-9\-]+)\.([A-Z]{1,3})$/.exec(s);
+  if (ext && SUFIJOS_YAHOO.has(ext[2]!)) {
+    const base = ext[1]!;
+    const tv = ext[2] === "SN" ? `BCS:${base.replace(/-/g, ".")}` : s;
+    return { entrada: "", sitio: null, urlOriginal: null, simbolo: s, mercado: ext[2] === "NYB" ? "indice" : "accion", tv, datos: { fuente: "yahoo", simbolo: s } };
+  }
+  if (b && OTRAS_BOLSAS.has(b)) {
+    const yahooSufijo = b === "BCS" ? ".SN" : b === "LSE" ? ".L" : b === "TSX" ? ".TO" : b === "XETR" ? ".DE" : b === "ASX" ? ".AX" : b === "BMV" ? ".MX" : b === "BOVESPA" || b === "BMFBOVESPA" ? ".SA" : null;
+    const simboloYahoo = yahooSufijo && !s.includes(".") ? `${s.replace(/\./g, "-")}${yahooSufijo}` : null;
+    return { entrada: "", sitio: null, urlOriginal: null, simbolo: simboloYahoo ?? s, mercado: "accion", tv: `${b}:${s}`, datos: simboloYahoo ? { fuente: "yahoo", simbolo: simboloYahoo } : null, ...(simboloYahoo ? {} : { sinDatos: "Esa bolsa no tiene datos gratuitos para el análisis; el gráfico en vivo sí funciona." }) };
   }
 
   if (!/^[A-Z][A-Z0-9]{0,4}(\.[A-Z])?$/.test(s) && !/^[A-Z][A-Z0-9]{0,4}-[A-Z]$/.test(s)) return null;
@@ -74,7 +110,7 @@ export function desdeSimbolo(crudo: string, bolsa?: string): Activo | null {
   };
 }
 
-const AYUDA_SITIO = "Escribe el símbolo (por ejemplo AAPL o BTC-USD) o pega un enlace de TradingView, Yahoo Finance, Google Finance, Binance o Coinbase.";
+const AYUDA_SITIO = "Escribe un nombre (oro, dólar, Apple, S&P 500), un símbolo (AAPL, BTC-USD, GC=F) o pega un enlace de TradingView, Yahoo Finance, Google Finance, Binance o Coinbase.";
 
 function aUrl(txt: string): URL | null {
   if (/\s/.test(txt)) return null;
@@ -105,8 +141,16 @@ export function reconocer(entrada: string): Reconocido {
 
   const u = aUrl(txt);
   if (!u) {
+    // 1) Nombres y alias conocidos («oro», «dólar», «S&P 500», «Falabella»): se entienden sin saber el símbolo.
+    const conocido = buscarExacto(txt);
+    if (conocido && txt.trim().toUpperCase() !== conocido.simbolo.toUpperCase()) {
+      const base = desdeSimbolo(conocido.yahoo ?? conocido.simbolo);
+      if (base) return { ok: true, activo: { ...conFicha(base, conocido), entrada: txt } };
+    }
+    // 2) Un símbolo escrito tal cual («AAPL», «GC=F», «BTC-USD»), con su ficha si la tenemos.
     const a = desdeSimbolo(txt.includes(":") ? txt.split(":")[1]! : txt, txt.includes(":") ? txt.split(":")[0] : undefined);
-    return a ? { ok: true, activo: { ...a, entrada: txt } } : { ok: false, error: `No reconozco esa entrada como símbolo o enlace. ${AYUDA_SITIO}`, urlOriginal: null };
+    const ficha = a ? fichaDe(a) : undefined;
+    return a ? { ok: true, activo: { ...(ficha ? conFicha(a, ficha) : a), entrada: txt } } : { ok: false, error: `No reconozco esa entrada como símbolo o enlace. ${AYUDA_SITIO}`, urlOriginal: null };
   }
 
   const host = u.hostname.toLowerCase().replace(/^www\./, "");

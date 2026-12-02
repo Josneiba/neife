@@ -1,5 +1,6 @@
 import { cleanCandles } from "./motor/candles";
 import type { Candle } from "./motor/types";
+import type { Mercado } from "./tipos";
 import { TF_1D } from "./tipos";
 
 const MAX_CARACTERES = 1_000_000;
@@ -128,7 +129,7 @@ function numero(valor: string, comaDecimal = false): number {
   return negativo ? -n : n;
 }
 
-export function leerHistorialCsv(texto: string): CalidadImportada {
+export function leerHistorialCsv(texto: string, mercado: Mercado = "accion"): CalidadImportada {
   const { filas, separador: delim } = tabla(texto);
   const comaDecimal = delim === ";" || delim === "\t";
   if (filas.length - 1 > MAX_FILAS_HISTORIAL) throw new Error(`El historial supera el máximo de ${MAX_FILAS_HISTORIAL.toLocaleString("es-CL")} filas.`);
@@ -160,7 +161,7 @@ export function leerHistorialCsv(texto: string): CalidadImportada {
     }
     velas.push({ t, o, h, l, c, v });
   }
-  const limpia = cleanCandles(velas, TF_1D);
+  const limpia = cleanCandles(velas, TF_1D, mercado === "cripto" ? "continuo" : "bursatil");
   return {
     velas: limpia.candles,
     invalidas: filasInvalidas + limpia.invalid,

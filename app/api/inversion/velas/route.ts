@@ -31,6 +31,7 @@ export async function GET(request: Request) {
       calidad: resultado.calidad,
       fuente: resultado.fuente.nombre,
       ahora: resultado.obtenidoEn,
+      meta: resultado.meta,
       alternativa: resultado.solicitud.alternativa
         ? { fuenteSolicitada: resultado.solicitud.fuente.nombre, simboloUsado: resultado.solicitud.simboloUsado }
         : null,

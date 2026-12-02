@@ -11,6 +11,7 @@ import "@fontsource/cormorant-garamond/700.css";
 import "./globals.css";
 import "./tema.css";
 import "./inversion.css";
+import "./inversion-tema.css";
 import "./tratados.css";
 import "./mesa.css";
 import "./bolsa.css";

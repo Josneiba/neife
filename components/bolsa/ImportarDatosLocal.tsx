@@ -11,7 +11,7 @@ import type { Mercado } from "@/lib/bolsa/tipos";
 import { mesaBolsa } from "@/lib/mesa/mesas/bolsa";
 
 const MAX_ARCHIVO = 1_000_000;
-const MONEDA_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas" };
+const MONEDA_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas", materia: "Materia prima", indice: "Índice" };
 const fmt = (n: number, d = 2) => n.toLocaleString("es-CL", { maximumFractionDigits: d });
 const fmtPct = (n: number | null) => n === null ? "Sin datos suficientes" : `${fmt(n, 1)} %`;
 const fmtMonto = (n: number | null, moneda: string) => n === null ? "Sin datos suficientes" : `${moneda === "No especificada" ? "" : `${moneda} `}${fmt(n, 2)}`;
@@ -86,7 +86,7 @@ export function ImportarDatosLocal({ simbolo, mercado, enlaceOriginal }: {
       }
 
       if (csvHistorial.trim()) {
-        const importado = leerHistorialCsv(csvHistorial);
+        const importado = leerHistorialCsv(csvHistorial, mercado);
         const ahora = Date.now();
         const velas = closedOnly(importado.velas, TF_1D, ahora).slice(-2_500);
         if (velas.length < 60) throw new Error(`Solo hay ${velas.length} velas diarias cerradas; se necesitan al menos 60.`);

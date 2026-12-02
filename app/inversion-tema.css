@@ -1,0 +1,85 @@
+/*
+  Neife · Tema de sección: INVERSIÓN.
+  Cuando la página abierta es de Inversión (el layout de /inversion pone data-seccion="inversion"), el encabezado y
+  el pie del sitio cambian al color de la sección —azul acero del logo— en lugar del marrón de Casos legales.
+  Se hace solo con CSS (:has), así que no parpadea al cargar ni al navegar entre secciones.
+  Para otra sección (p. ej. propiedades) basta repetir este bloque con su propio data-seccion y sus colores.
+*/
+
+.sec-inversion { display: contents; }
+
+/* ---------- Encabezado: azul acero, con la franja de colores del logo como borde ---------- */
+body:has([data-seccion="inversion"]) .encabezado {
+  background: var(--nf-azul);
+  border-bottom: 0;
+  position: relative;
+}
+body:has([data-seccion="inversion"]) .encabezado::after {
+  content: "";
+  display: block;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--nf-marron) 0 20%,
+    var(--nf-azul-hondo) 20% 40%,
+    var(--nf-terracota) 40% 60%,
+    var(--nf-pizarra) 60% 80%,
+    var(--nf-mostaza) 80% 100%
+  );
+}
+body:has([data-seccion="inversion"]) .encabezado .nav a:not(.btn),
+body:has([data-seccion="inversion"]) .encabezado .nav-boton {
+  color: var(--nf-crema);
+}
+body:has([data-seccion="inversion"]) .encabezado .nav a:not(.btn):hover,
+body:has([data-seccion="inversion"]) .encabezado .nav-boton:hover {
+  background: rgba(31, 37, 43, 0.28);
+  color: #fff;
+}
+body:has([data-seccion="inversion"]) .encabezado .nav a:not(.btn)[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--nf-mostaza);
+  color: #fff;
+}
+body:has([data-seccion="inversion"]) .encabezado .nav-sep { background: rgba(246, 244, 238, 0.4); }
+body:has([data-seccion="inversion"]) .encabezado .btn-secundario { color: var(--nf-crema); border-color: var(--nf-crema); }
+body:has([data-seccion="inversion"]) .encabezado .btn-secundario:hover:not(:disabled) { background: rgba(31, 37, 43, 0.28); color: #fff; }
+body:has([data-seccion="inversion"]) .encabezado .btn-primario { background: var(--nf-mostaza); border-color: var(--nf-mostaza); color: var(--nf-pizarra-hondo); }
+body:has([data-seccion="inversion"]) .encabezado .btn-primario:hover:not(:disabled) { background: #f0c565; border-color: #f0c565; }
+body:has([data-seccion="inversion"]) .encabezado :focus-visible,
+body:has([data-seccion="inversion"]) .pie :focus-visible { outline-color: var(--nf-mostaza); }
+@media (max-width: 720px) {
+  body:has([data-seccion="inversion"]) .encabezado .nav a.nav-icono,
+  body:has([data-seccion="inversion"]) .encabezado .nav-boton.nav-icono { color: var(--nf-crema); }
+}
+
+/* ---------- Pie: azul profundo con filete mostaza ---------- */
+body:has([data-seccion="inversion"]) .pie {
+  margin-top: 0;
+  background: var(--nf-azul-hondo);
+  border-top: 4px solid var(--nf-mostaza);
+  color: #dbe6eb;
+}
+body:has([data-seccion="inversion"]) .pie a { color: #e6eef2; }
+body:has([data-seccion="inversion"]) .pie a:hover { color: #fff; }
+body:has([data-seccion="inversion"]) .pie .logo-lema,
+body:has([data-seccion="inversion"]) .pie-marca p { color: #dbe6eb; }
+body:has([data-seccion="inversion"]) .pie-enlaces { border-top-color: rgba(246, 244, 238, 0.3); }
+
+/* ---------- Barra de progreso de navegación ---------- */
+body:has([data-seccion="inversion"]) .barra-nav > div { background: var(--nf-mostaza); }
+
+/* ---------- Fondo del documento: sin franja marrón al hacer scroll elástico ---------- */
+body:has([data-seccion="inversion"]) { background: var(--nf-pizarra-hondo); }
+body:has([data-seccion="inversion"]) .inv-pagina { background: var(--inv-papel); }
+
+/* ---------- Subnavegación de Inversión (pizarra, continúa el encabezado) ---------- */
+.inv-subnav { background: var(--nf-pizarra); border-bottom: 1px solid #3d4750; }
+.inv-subnav ul { list-style: none; margin: 0 auto; padding-block: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.inv-subnav ul::-webkit-scrollbar { display: none; }
+.inv-subnav a {
+  display: block; padding: 13px 16px; min-height: 46px; color: #c9d6dd; text-decoration: none; white-space: nowrap;
+  font-family: var(--f-titulo, "Cinzel", serif); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.inv-subnav a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.inv-subnav a[aria-current="page"] { color: #fff; border-bottom-color: var(--nf-mostaza); }

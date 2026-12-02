@@ -10,14 +10,29 @@ export function isValidCandle(k: Candle): boolean {
     k.h >= Math.max(k.o, k.c) && k.l <= Math.min(k.o, k.c);
 }
 export interface Quality { candles: Candle[]; invalid: number; duplicates: number; gaps: number; missingBars: number }
+/**
+ * «continuo»: el mercado opera sin pausa (cripto), así que cualquier vela que falte es un hueco.
+ * «bursatil»: acciones, ETF, divisas, índices y materias primas cierran de noche y los fines de semana; esas
+ * pausas NO son huecos. Con velas diarias solo cuentan los días hábiles (lunes a viernes) que no llegaron; con
+ * velas intradía solo los saltos dentro de una misma sesión (menos de 6 horas).
+ */
+export type Calendario = 'continuo' | 'bursatil';
+const DAY = 864e5;
+function weekdaysBetween(a: number, b: number): number {
+  let n = 0;
+  for (let t = Math.floor(a / DAY) * DAY + DAY; t < Math.floor(b / DAY) * DAY && n < 400; t += DAY) { const d = new Date(t).getUTCDay(); if (d !== 0 && d !== 6) n++; }
+  return n;
+}
 /** Sorts, de-duplicates (last wins) and drops malformed rows. Gaps are reported, never filled. */
-export function cleanCandles(input: Candle[], tfMs?: number): Quality {
+export function cleanCandles(input: Candle[], tfMs?: number, calendario: Calendario = 'continuo'): Quality {
   const map = new Map<number, Candle>(); let invalid = 0, duplicates = 0;
   for (const k of input) { if (!isValidCandle(k)) { invalid++; continue; } if (map.has(k.t)) duplicates++; map.set(k.t, k); }
   const candles = [...map.values()].sort((a, b) => a.t - b.t);
   let gaps = 0, missingBars = 0;
   if (tfMs) for (let i = 1; i < candles.length; i++) {
-    const n = Math.round((candles[i]!.t - candles[i - 1]!.t) / tfMs) - 1;
+    const dt = candles[i]!.t - candles[i - 1]!.t;
+    let n = Math.round(dt / tfMs) - 1;
+    if (calendario === 'bursatil') n = tfMs >= DAY ? weekdaysBetween(candles[i - 1]!.t, candles[i]!.t) : dt < 6 * 36e5 ? n : 0;
     if (n > 0) { gaps++; missingBars += n; }
   }
   return { candles, invalid, duplicates, gaps, missingBars };

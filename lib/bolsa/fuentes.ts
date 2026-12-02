@@ -1,6 +1,6 @@
 import { cleanCandles, closedOnly } from "./motor/candles";
 import type { Candle } from "./motor/types";
-import type { FuenteId, FuenteInfo, Horizonte, Mercado, ResultadoVelas, VelasOk } from "./tipos";
+import type { FuenteId, FuenteInfo, Horizonte, MetaActivo, Mercado, ResultadoVelas, VelasOk } from "./tipos";
 import { TF_15M, TF_1D } from "./tipos";
 
 /**
@@ -11,12 +11,12 @@ export const FUENTES: Record<FuenteId, FuenteInfo> = {
   binance: { id: "binance", nombre: "Binance (datos públicos de mercado)", mercados: ["cripto"], intradia: true, nota: "Pares spot, p. ej. BTCUSDT.", url: "https://developers.binance.com/docs/binance-spot-api-docs/faqs/market_data_only" },
   coinbase: { id: "coinbase", nombre: "Coinbase Exchange (datos públicos)", mercados: ["cripto"], intradia: true, nota: "Pares como BTC-USD.", url: "https://docs.cdp.coinbase.com/exchange/reference/exchangerestproxyproducts-getproductcandles" },
   stooq: { id: "stooq", nombre: "Stooq (velas diarias)", mercados: ["accion", "etf"], intradia: false, nota: "Acciones y ETF de EE. UU. con datos diarios, p. ej. AAPL, SPY.", url: "https://stooq.com" },
-  yahoo: { id: "yahoo", nombre: "Yahoo Finance (datos públicos)", mercados: ["accion", "etf", "divisa"], intradia: true, nota: "Historial público; la cotización puede tener retraso.", url: "https://finance.yahoo.com" },
+  yahoo: { id: "yahoo", nombre: "Yahoo Finance (datos públicos)", mercados: ["accion", "etf", "divisa", "materia", "indice"], intradia: true, nota: "Historial público: acciones y ETF de casi todas las bolsas, divisas, materias primas e índices; la cotización puede tener retraso.", url: "https://finance.yahoo.com" },
 };
 
 export const SIMBOLO_VALIDO = /^[A-Za-z0-9.=\/\-_^]{1,20}$/;
 export const esFuente = (x: unknown): x is FuenteId => typeof x === "string" && Object.prototype.hasOwnProperty.call(FUENTES, x);
-export const esMercado = (x: unknown): x is Mercado => x === "cripto" || x === "accion" || x === "etf" || x === "divisa";
+export const esMercado = (x: unknown): x is Mercado => x === "cripto" || x === "accion" || x === "etf" || x === "divisa" || x === "materia" || x === "indice";
 export const esHorizonte = (x: unknown): x is Horizonte => x === "intradia" || x === "swing" || x === "largo";
 
 export type ResultadoVelasConRespaldo =
@@ -96,6 +96,28 @@ export function parseYahoo(payload: unknown): Candle[] {
   return velas;
 }
 
+const numeroONulo = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const textoOEn = (x: unknown): string | null => (typeof x === "string" && x.trim() ? x.trim().slice(0, 120) : null);
+
+/** Ficha que Yahoo incluye en la misma respuesta del gráfico (sin pedir nada más). Devuelve null si no viene. */
+export function parseYahooMeta(payload: unknown): MetaActivo | null {
+  if (!esRegistro(payload) || !esRegistro(payload.chart) || !Array.isArray(payload.chart.result)) return null;
+  const m = (payload.chart.result[0] as { meta?: unknown } | undefined)?.meta;
+  if (!esRegistro(m)) return null;
+  const t = numeroONulo(m.regularMarketTime);
+  return {
+    nombre: textoOEn(m.longName) ?? textoOEn(m.shortName),
+    moneda: textoOEn(m.currency),
+    bolsa: textoOEn(m.fullExchangeName) ?? textoOEn(m.exchangeName),
+    tipo: textoOEn(m.instrumentType),
+    precio: numeroONulo(m.regularMarketPrice),
+    precioT: t === null ? null : t * 1000,
+    max52: numeroONulo(m.fiftyTwoWeekHigh), min52: numeroONulo(m.fiftyTwoWeekLow),
+    maxDia: numeroONulo(m.regularMarketDayHigh), minDia: numeroONulo(m.regularMarketDayLow),
+    volumen: numeroONulo(m.regularMarketVolume),
+  };
+}
+
 // ---------- Red ----------
 
 async function pedir(url: string, tipo: "json" | "texto", signal: AbortSignal): Promise<any> {
@@ -142,13 +164,14 @@ async function stooq(simbolo: string, signal: AbortSignal): Promise<Candle[]> {
   return parseStooq(await pedir(`https://stooq.com/q/d/l/?s=${encodeURIComponent(s.includes(".") ? s : `${s}.us`)}&i=d`, "texto", signal));
 }
 
-async function yahoo(simbolo: string, horizonte: Horizonte, signal: AbortSignal): Promise<Candle[]> {
+async function yahoo(simbolo: string, horizonte: Horizonte, signal: AbortSignal): Promise<{ velas: Candle[]; meta: MetaActivo | null }> {
   const interval = horizonte === "intradia" ? "15m" : "1d";
   const range = horizonte === "intradia" ? "60d" : horizonte === "largo" ? "10y" : "5y";
   const url = new URL(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(simbolo.toUpperCase())}`);
   url.searchParams.set("interval", interval);
   url.searchParams.set("range", range);
-  return parseYahoo(await pedir(url.href, "json", signal));
+  const cuerpo = await pedir(url.href, "json", signal);
+  return { velas: parseYahoo(cuerpo), meta: parseYahooMeta(cuerpo) };
 }
 
 /** Pide, limpia y devuelve velas CERRADAS. Nunca lanza: cualquier falla vuelve como `{ok:false, error}` en español. */
@@ -164,17 +187,16 @@ export async function traerVelas(fuente: FuenteId, simbolo: string, horizonte: H
   const tiempo = setTimeout(() => control.abort(), 12_000);
   try {
     const limite = LIMITE[horizonte];
-    const crudas = fuente === "binance"
-      ? await binance(simbolo, tf, limite, control.signal)
-      : fuente === "coinbase"
-        ? await coinbase(simbolo, tf, limite, control.signal)
-        : fuente === "stooq"
-          ? await stooq(simbolo, control.signal)
-          : await yahoo(simbolo, horizonte, control.signal);
-    const q = cleanCandles(crudas, tfMs);
+    let meta: MetaActivo | null = null;
+    let crudas: Candle[];
+    if (fuente === "binance") crudas = await binance(simbolo, tf, limite, control.signal);
+    else if (fuente === "coinbase") crudas = await coinbase(simbolo, tf, limite, control.signal);
+    else if (fuente === "stooq") crudas = await stooq(simbolo, control.signal);
+    else ({ velas: crudas, meta } = await yahoo(simbolo, horizonte, control.signal));
+    const q = cleanCandles(crudas, tfMs, mercado === "cripto" ? "continuo" : "bursatil");
     const velas = closedOnly(q.candles, tfMs, ahora).slice(-limite);
     if (velas.length < 60) return { ok: false, error: `Solo llegaron ${velas.length} velas cerradas; no alcanzan para analizar.` };
-    return { ok: true, velas, tfMs, calidad: { invalidas: q.invalid, duplicadas: q.duplicates, huecos: q.gaps, velasFaltantes: q.missingBars }, fuente: info, obtenidoEn: ahora };
+    return { ok: true, velas, tfMs, calidad: { invalidas: q.invalid, duplicadas: q.duplicates, huecos: q.gaps, velasFaltantes: q.missingBars }, fuente: info, obtenidoEn: ahora, meta };
   } catch (e) {
     return { ok: false, error: control.signal.aborted ? "El proveedor tardó demasiado en responder" : e instanceof Error ? e.message : "Falló la consulta de datos" };
   } finally {
@@ -191,7 +213,7 @@ export async function traerVelasConRespaldo(fuente: FuenteId, simbolo: string, h
 
   const alternativa = mercado === "cripto"
     ? alternativaCripto(fuente, simbolo)
-    : mercado !== "divisa" && horizonte !== "intradia"
+    : (mercado === "accion" || mercado === "etf") && horizonte !== "intradia" && !/\.[A-Za-z]{1,3}$/.test(simbolo)
       ? { fuente: fuente === "yahoo" ? "stooq" as const : "yahoo" as const, simbolo }
       : null;
   if (!alternativa) return { ok: false, fuentesIntentadas: [FUENTES[fuente]] };

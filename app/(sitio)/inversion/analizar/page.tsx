@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BarraEnlace } from "@/components/bolsa/BarraEnlace";
 import { ResultadoAutomatico } from "@/components/bolsa/ResultadoAutomatico";
-import { reconocer, type Activo } from "@/lib/bolsa/enlace";
+import { type Activo } from "@/lib/bolsa/enlace";
+import { resolverEntrada } from "@/lib/bolsa/resolver";
 import { esHorizonte } from "@/lib/bolsa/fuentes";
 import type { Horizonte } from "@/lib/bolsa/tipos";
 
@@ -19,9 +20,12 @@ const HORIZONTES: { id: Horizonte; texto: string }[] = [
   { id: "largo", texto: "Largo plazo" },
 ];
 const EJEMPLOS = [
+  { texto: "Oro", q: "oro" },
+  { texto: "Dólar / peso chileno", q: "USDCLP" },
   { texto: "Apple", q: "AAPL" },
   { texto: "Bitcoin", q: "BTC-USD" },
-  { texto: "SPY", q: "SPY" },
+  { texto: "S&P 500", q: "SPY" },
+  { texto: "IPSA", q: "IPSA" },
   { texto: "Ejemplo con datos ficticios", q: "demo" },
 ];
 export default async function PaginaAnalizar({ searchParams }: { searchParams: Promise<Params> }) {
@@ -35,10 +39,10 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
   if (!q) {
     return (
       <div className="ana">
-        <div className="ana-vacio ana-market-empty">
-          <Link href="/inversion" className="ana-volver">← Inversión</Link>
-          <h1>Mercado</h1>
-          <p>Busca una acción, ETF, criptomoneda o par de divisas. El gráfico y las herramientas de análisis se mantienen en el mismo espacio.</p>
+        <div className="ana-vacio">
+          <p className="ana-kicker">Mercado</p>
+          <h1>Analiza un activo</h1>
+          <p>Busca por nombre o símbolo: acciones, ETF, criptomonedas, divisas, oro y otras materias primas, e índices. Verás el gráfico en grande y los motores de lectura al lado.</p>
           <BarraEnlace grande enfocar />
           <p className="ana-chips">
             {EJEMPLOS.map((e) => <Link key={e.q} href={`/inversion/analizar?q=${encodeURIComponent(e.q)}`} prefetch={false}>{e.texto}</Link>)}
@@ -50,12 +54,16 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
   }
 
   const demo = q.toLowerCase() === "demo";
-  const r = demo ? null : reconocer(q);
+  const r = demo ? null : await resolverEntrada(q);
   const activo: Activo | null = demo
     ? { entrada: q, sitio: null, urlOriginal: null, simbolo: "DEMO", mercado: "accion", tv: "", datos: null }
     : r && r.ok ? r.activo : null;
   const aviso: string[] = [];
-  if (r && !r.ok) aviso.push(r.error);
+  if (r && !r.ok) {
+    aviso.push(r.error);
+    if (r.sugerencias?.length) aviso.push(`¿Quisiste decir: ${r.sugerencias.join(", ")}?`);
+  }
+  if (r?.ok && r.aviso) aviso.push(r.aviso);
   if (activo?.datos?.fuente === "stooq" && horizonte === "intradia") {
     horizonte = "swing";
     aviso.push("Las acciones y ETF solo tienen velas diarias en las fuentes gratuitas: se muestra «Días a semanas».");
@@ -74,22 +82,13 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
 
   return (
     <div className="ana">
-      <header className="ana-market-top">
-        <Link href="/inversion" className="ana-volver">← Inversión</Link>
-        <div className="ana-market-heading">
-          <div>
-            <h1>Mercado</h1>
-            <p>Gráfico, movimiento y herramientas de análisis; fundamentos para acciones cuando haya cifras disponibles.</p>
-          </div>
-        </div>
-        <div className="ana-market-controls">
-          <BarraEnlace valor={q} horizonte={horizonte} />
-          <nav className="ana-horizontes" aria-label="Horizonte de análisis">
-            {HORIZONTES.map((h) => (
-              <Link key={h.id} href={`/inversion/analizar?q=${encodeURIComponent(q)}&h=${h.id}${dividendo ? `&d=${dividendo}` : ""}`} aria-current={h.id === horizonte ? "true" : undefined} prefetch={false}>{h.texto}</Link>
-            ))}
-          </nav>
-        </div>
+      <header className="ana-tope">
+        <BarraEnlace valor={q} horizonte={horizonte} />
+        <nav className="ana-horizontes" aria-label="Horizonte de análisis">
+          {HORIZONTES.map((h) => (
+            <Link key={h.id} href={`/inversion/analizar?q=${encodeURIComponent(q)}&h=${h.id}${dividendo ? `&d=${dividendo}` : ""}`} aria-current={h.id === horizonte ? "true" : undefined} prefetch={false}>{h.texto}</Link>
+          ))}
+        </nav>
       </header>
       <ResultadoAutomatico
         activo={activo}

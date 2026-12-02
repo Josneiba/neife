@@ -31,7 +31,7 @@ export type LecturaCorto = {
   sesgoSuperior: Sesgo; sesgoMedio: Sesgo; sesgoLocal: Sesgo;
   eventos: { tipo: string; direccion: "alcista" | "bajista"; t: number; nivel: number; hace: number }[];
   barridos: { direccion: "alcista" | "bajista"; t: number; nivel: number; origen: string; hace: number }[];
-  zonas: { tipo: "FVG" | "bloque"; direccion: "alcista" | "bajista"; arriba: number; abajo: number; distanciaAtr: number }[];
+  zonas: { tipo: "FVG" | "bloque"; direccion: "alcista" | "bajista"; arriba: number; abajo: number; distanciaAtr: number; desde: number }[];
   maxSwing: number | null; minSwing: number | null;
   escenario: Escenario; respaldo: Respaldo;
 };
@@ -106,7 +106,7 @@ const condicionEs = (c: { name: string; met: boolean; mandatory: boolean; detail
 
 const dir = (d: "long" | "short"): "alcista" | "bajista" => (d === "long" ? "alcista" : "bajista");
 const redondeo = (x: number, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
-export const COMISION: Record<Mercado, number> = { cripto: 0.001, accion: 0.0005, etf: 0.0005, divisa: 0.0003 };
+export const COMISION: Record<Mercado, number> = { cripto: 0.001, accion: 0.0005, etf: 0.0005, divisa: 0.0003, materia: 0.0005, indice: 0.0005 };
 export const DESLIZAMIENTO_BPS = 5;
 export const MUESTRA_MINIMA = 30;
 
@@ -129,7 +129,7 @@ export function leerCorto(velas: Candle[], tfMs: number, marco: "intradia" | "sw
 
   const zonas = eng.zones
     .filter((z) => z.invalidatedAt === undefined && z.mitigatedAt === undefined)
-    .map((z) => ({ tipo: (z.kind === "fvg" ? "FVG" : "bloque") as "FVG" | "bloque", direccion: dir(z.dir), arriba: z.top, abajo: z.bottom, distanciaAtr: Math.abs((z.top + z.bottom) / 2 - ultima.c) / atr }))
+    .map((z) => ({ tipo: (z.kind === "fvg" ? "FVG" : "bloque") as "FVG" | "bloque", direccion: dir(z.dir), arriba: z.top, abajo: z.bottom, distanciaAtr: Math.abs((z.top + z.bottom) / 2 - ultima.c) / atr, desde: velas[z.i]?.t ?? z.t }))
     .filter((z) => z.distanciaAtr <= 3)
     .sort((a, b) => a.distanciaAtr - b.distanciaAtr)
     .slice(0, 4);

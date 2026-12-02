@@ -1,36 +1,28 @@
 "use client";
 
-import { GraficoInteractivo } from "@/components/bolsa/GraficoInteractivo";
+import { GraficoInteractivo, type ZonaGrafico } from "@/components/bolsa/GraficoInteractivo";
 import type { Nivel } from "@/components/bolsa/GraficoVelas";
 import type { Candle } from "@/lib/bolsa/motor/types";
 
-export function Visor({ tv, intervalo, velas, niveles, abrirEn }: {
-  tv: string | null;
+/** Marco del gráfico principal: ocupa todo el alto disponible; mientras llegan las velas muestra un esqueleto. */
+export function Visor({ simbolo, intervalo, velas, niveles, zonas, moneda, cargando }: {
+  simbolo: string;
   intervalo: string;
   velas: Candle[] | null;
   niveles: Nivel[];
-  abrirEn: { texto: string; href: string } | null;
+  zonas: ZonaGrafico[];
+  moneda?: string | null;
+  cargando: boolean;
 }) {
-  const href = tv ? `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tv)}` : abrirEn?.href;
-
   return (
-    <section className="ana-visor" aria-label="Gráfico del mercado">
-      <header className="ana-visor-cab">
-        <div>
-          <p className="ana-importar-kicker">Gráfico principal</p>
-          <h2>{tv ?? "Historial cargado"}</h2>
+    <section className="ana-visor" aria-label={`Gráfico de ${simbolo}`}>
+      {velas?.length ? (
+        <GraficoInteractivo velas={velas} niveles={niveles} zonas={zonas} simbolo={simbolo} intervalo={intervalo} moneda={moneda} />
+      ) : (
+        <div className="ana-esqueleto" role="status">
+          <p>{cargando ? `Cargando velas de ${simbolo}…` : "No hay velas para mostrar este activo."}</p>
         </div>
-        {href ? <a className="ana-externo" href={href} target="_blank" rel="noopener noreferrer">{tv ? "Abrir en TradingView ↗" : abrirEn?.texto}</a> : null}
-      </header>
-      <div className="ana-lienzo">
-        {velas?.length ? (
-          <GraficoInteractivo velas={velas} niveles={niveles} simbolo={tv ?? "historial cargado"} intervalo={intervalo} />
-        ) : (
-          <p className="ana-grafico-vacio">
-            {tv ? `Consultando velas de ${tv} para preparar el gráfico interactivo…` : "Carga un historial para ver el gráfico interactivo."}
-          </p>
-        )}
-      </div>
+      )}
     </section>
   );
 }

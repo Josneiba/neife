@@ -25,6 +25,12 @@ test("acepta tabla pegada con encabezados en español y decimales con coma", () 
   assert.equal(r.velas[0]!.v, 1000);
 });
 
+test("al importar, fines de semana no cuentan como huecos en activos bursátiles", () => {
+  const csv = "Date,Open,High,Low,Close\n2024-01-05,10,11,9,10\n2024-01-08,10,11,9,10";
+  assert.equal(leerHistorialCsv(csv, "accion").huecos, 0);
+  assert.equal(leerHistorialCsv(csv, "cripto").huecos, 1);
+});
+
 test("rechaza tablas sin OHLC, fechas inválidas y archivos demasiado grandes", () => {
   assert.throws(() => leerHistorialCsv("Date,Close\n2024-01-01,10"), /Faltan columnas/);
   assert.equal(leerHistorialCsv("Date,Open,High,Low,Close\n31/02/2024,1,2,0.5,1.5").velas.length, 0);

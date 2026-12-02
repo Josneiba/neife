@@ -10,7 +10,7 @@ const ok = (x: string) => {
 
 test("símbolos sueltos", () => {
   const a = ok("aapl");
-  assert.deepEqual([a.simbolo, a.mercado, a.tv, a.datos], ["AAPL", "accion", "AAPL", { fuente: "yahoo", simbolo: "AAPL" }]);
+  assert.deepEqual([a.simbolo, a.mercado, a.tv, a.datos], ["AAPL", "accion", "NASDAQ:AAPL", { fuente: "yahoo", simbolo: "AAPL" }]);
   assert.equal(ok("SPY").mercado, "etf");
   const b = ok("BTC-USD");
   assert.deepEqual([b.mercado, b.tv, b.datos], ["cripto", "COINBASE:BTCUSD", { fuente: "coinbase", simbolo: "BTC-USD" }]);
@@ -19,6 +19,15 @@ test("símbolos sueltos", () => {
   assert.equal(ok("eth").simbolo, "ETH/USD");
   assert.equal(ok("BTC/USD").datos?.simbolo, "BTC-USD");
   assert.equal(ok("BRK.B").datos?.simbolo, "BRK-B");
+});
+
+test("IPSA no se presenta como analizable con datos que la fuente no entrega", () => {
+  for (const q of ["IPSA", "^IPSA"]) {
+    const activo = ok(q);
+    assert.equal(activo.simbolo, "^IPSA");
+    assert.equal(activo.datos, null);
+    assert.match(activo.sinDatos ?? "", /no ofrece un historial descargable del IPSA/);
+  }
 });
 
 test("TradingView", () => {
@@ -50,12 +59,19 @@ test("pares de divisas", () => {
   assert.equal(ok("https://finance.yahoo.com/quote/EURUSD=X/").mercado, "divisa");
 });
 
-test("bolsas sin datos gratuitos siguen mostrando el gráfico", () => {
+test("activos no estadounidenses e índices tienen fuente histórica", () => {
   const a = ok("https://finance.yahoo.com/quote/SQM-B.SN");
-  assert.equal(a.datos, null);
+  assert.deepEqual(a.datos, { fuente: "yahoo", simbolo: "SQM-B.SN" });
   assert.equal(a.tv, "BCS:SQM.B");
-  assert.ok(a.sinDatos);
-  assert.equal(ok("^GSPC").datos, null);
+  assert.equal(a.sinDatos, undefined);
+  assert.deepEqual([ok("^GSPC").mercado, ok("^GSPC").datos], ["indice", { fuente: "yahoo", simbolo: "^GSPC" }]);
+  assert.deepEqual(ok("GC=F").datos, { fuente: "yahoo", simbolo: "GC=F" });
+});
+
+test("el catálogo resuelve nombres de activos conocidos y símbolos bursátiles", () => {
+  assert.deepEqual([ok("oro").mercado, ok("oro").datos, ok("oro").nombre], ["materia", { fuente: "yahoo", simbolo: "GC=F" }, "Oro (XAU/USD)"]);
+  assert.equal(ok("falabella").datos?.simbolo, "FALABELLA.SN");
+  assert.equal(ok("S&P 500").datos?.simbolo, "^GSPC");
 });
 
 test("entradas inválidas o desconocidas dan un error claro", () => {

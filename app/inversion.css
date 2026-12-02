@@ -5,6 +5,22 @@
   (cifras alineadas) para que se sienta de la misma casa. Todo cuelga de .inv-pagina / .inv-banda.
 */
 
+:root {
+  --nf-marron: #6f4236;
+  --nf-azul: #496d7d;
+  --nf-terracota: #b06558;
+  --nf-pizarra: #2a3138;
+  --nf-mostaza: #e7b13b;
+  --nf-tan: #c2a583;
+  --nf-crema: #f6f4ee;
+  --nf-azul-hondo: #385564;
+  --nf-azul-claro: #8bb8ca;
+  --nf-azul-niebla: #e1eaee;
+  --nf-pizarra-hondo: #1f252b;
+  --nf-terracota-hondo: #94503f;
+  --nf-terracota-claro: #e29a8b;
+}
+
 .inv-pagina,
 .inv-banda {
   --inv-tinta: #13233a;
