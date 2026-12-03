@@ -1,0 +1,248 @@
+/*
+  Neife · Ajustes de interfaz (va al final de la cascada).
+  1) Sin marcos amarillos alrededor de cada tarjeta; un solo marco, alrededor del panel de herramientas (Motores).
+  2) Tarjetas del hub de Inversión clickeables completas.
+  3) Panel «Qué quieres mirar hoy» (Mercado · Tratados · Negocios · Ideas).
+  4) Teléfono: pestañas de herramientas que se deslizan de lado, botón Analizar compacto.
+*/
+
+/* ---------- 1. Marcos ---------- */
+.hub-tareas { outline: 0; }
+.mv { outline: 0; }
+.ana-terminal-tools { outline: 0; border: 1px solid var(--sb-latón-o, #a8843a); border-top: 3px solid var(--sb-latón, #e7b13b); box-shadow: 0 0 0 1px rgb(231 177 59 / 0.18); }
+
+/* ---------- 2. Tarjetas del hub completas ---------- */
+.hub-tarea { position: relative; }
+.hub-tarea-enlace { cursor: pointer; transition: background .15s ease; }
+.hub-tarea-enlace:hover { background: var(--sb-panel-2, #2a3138); }
+.hub-tarea-principal.hub-tarea-enlace:hover { background: #3f6272; }
+.hub-total { color: inherit !important; text-decoration: none; }
+.hub-total::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.hub-total:focus-visible { outline: none; }
+.hub-tarea-enlace:has(.hub-total:focus-visible) { outline: 3px solid var(--sb-latón, #e7b13b); outline-offset: -3px; }
+.hub-tarea .hub-acciones .btn { position: relative; z-index: 2; }
+.hub-tarea-enlace .hub-acciones .btn { pointer-events: none; }
+.hub-tarea-enlace:hover .hub-acciones .btn { background: #f0c565; }
+
+/* ---------- 3. Panel Mercado / Tratados / Negocios / Ideas ---------- */
+.pan { min-width: 0; max-width: 100%; background: var(--sb-panel, #232a31); border: 1px solid var(--sb-linea, #3f4c57); }
+.pan-panel { min-width: 0; }
+.pan-barra { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; background: var(--sb-fondo, #1b2026); border-bottom: 1px solid var(--sb-linea, #3f4c57); -webkit-overflow-scrolling: touch; }
+.pan-barra::-webkit-scrollbar { display: none; }
+.pan-barra button { flex: 1 0 auto; scroll-snap-align: center; min-height: 52px; padding: 0 20px; background: transparent; border: 0; border-bottom: 3px solid transparent; color: var(--sb-suave, #aebdc6); font: 700 0.72rem var(--sb-titulo, "Cinzel", serif); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.pan-barra button:hover { color: #fff; }
+.pan-barra button[aria-selected="true"] { color: #fff; background: var(--sb-azul-h, #385564); border-bottom-color: var(--sb-latón, #e7b13b); }
+.pan-barra button:focus-visible { outline: 2px solid var(--sb-latón, #e7b13b); outline-offset: -2px; }
+.pan .mv-cinta { border-bottom: 1px solid var(--sb-linea, #3f4c57); }
+.pan .mv-embebido { border: 0; background: transparent; margin: 0; width: auto; }
+.pan .mv-embebido .mv-tit { justify-content: flex-start; padding-top: 14px; }
+.pan-noticias, .pan-doble { padding: 8px 18px 14px; }
+.pan-estado { padding: 22px 0; color: var(--sb-suave, #aebdc6); font: 0.92rem var(--sb-datos); }
+.pan-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.pan-lista li { border-bottom: 1px solid var(--sb-linea, #3f4c57); }
+.pan-lista a { display: grid; gap: 4px; padding: 13px 0 13px 12px; border-left: 3px solid var(--sb-azul, #496d7d); color: var(--sb-texto, #f6f4ee) !important; text-decoration: none; }
+.pan-lista a:hover { border-left-color: var(--sb-latón, #e7b13b); }
+.pan-lista a:hover .pan-titulo { text-decoration: underline; text-underline-offset: 3px; }
+.pan-titulo { font: 600 0.98rem/1.35 var(--sb-datos); }
+.pan-lista small { color: var(--sb-suave, #aebdc6); font: 0.76rem var(--sb-datos); }
+.pan-pie { margin: 12px 0 0; color: var(--sb-suave, #aebdc6); font: 0.8rem/1.45 var(--sb-datos); }
+.pan-doble { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; padding-top: 16px; }
+.pan-ancho { grid-column: 1 / -1; }
+.pan-bloque h3 { margin: 0 0 8px; font: 700 0.72rem var(--sb-titulo, "Cinzel", serif); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sb-tan, #c2a583); }
+.pan-ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pan-ideas li { display: grid; gap: 2px; padding: 10px 12px; background: var(--sb-fondo, #1b2026); border-left: 3px solid var(--sb-latón, #e7b13b); }
+.pan-ideas b { font: 700 0.92rem var(--sb-datos); }
+.pan-ideas span { color: var(--sb-suave, #aebdc6); font: 0.86rem/1.4 var(--sb-datos); }
+
+/* ---------- 4. Teléfono ---------- */
+@media (max-width: 800px) {
+  .pan-lista, .pan-doble { grid-template-columns: 1fr; }
+  .pan-barra button { min-height: 48px; padding: 0 16px; }
+}
+@media (max-width: 640px) {
+  /* Pestañas Motores · Day trading · Indicadores…: una sola fila que se desliza de lado a lado */
+  .ana-tabs { display: flex !important; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .ana-tabs button { flex: 0 0 auto !important; min-width: 108px; scroll-snap-align: start; padding: 0 16px !important; border-right: 1px solid var(--sb-linea) !important; border-top: 0 !important; white-space: nowrap !important; }
+  .ana-tabs button:last-child { border-right: 0 !important; }
+  .ana-terminal-tools { position: relative; }
+  .ana-terminal-tools::after { content: ""; position: absolute; top: 3px; right: 0; width: 28px; height: 48px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--sb-panel, #232a31)); }
+}
+@media (max-width: 560px) {
+  /* El botón Analizar queda al lado del campo, no gigante debajo */
+  .ana-barra, .ana-barra-grande { flex-direction: row !important; align-items: stretch; }
+  .ana-barra .ana-boton { width: auto !important; flex: 0 0 auto; min-height: 48px; padding: 0 16px; font-size: 0.7rem; letter-spacing: 0.1em; }
+  .ana-barra input, .ana-barra-grande input { min-height: 48px; font-size: 1rem; }
+  .ana-barra-grande .ana-boton { min-height: 52px; padding: 0 16px; font-size: 0.7rem; }
+  .ana-barra-grande input { min-height: 52px; }
+}
+
+/* ---------- 5. Layout B: datos del activo dentro de la tarjeta del gráfico ---------- */
+.ana-tope { padding-top: 10px; padding-bottom: 10px; }
+.ana-terminal { gap: 10px; padding-bottom: 12px; }
+.ana-terminal-cuerpo { gap: 10px; }
+.ana-terminal-chart { display: flex; flex-direction: column; background: #161b20; border: 1px solid var(--sb-linea, #3f4c57); border-top: 3px solid var(--sb-azul, #496d7d); }
+.ana-terminal-chart .ana-visor { border: 0; border-top: 0; }
+
+.ana-cabecera.ana-cabecera-tarjeta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  grid-template-columns: none; grid-template-areas: none;
+  padding: 10px 16px; border: 0; border-bottom: 1px solid var(--sb-linea, #3f4c57);
+  background: var(--sb-azul-h, #385564);
+}
+.ana-cabecera-tarjeta .ana-id { gap: 14px; flex: 0 1 auto; }
+.ana-cabecera-tarjeta .ana-simbolo { font-size: clamp(1.3rem, 1.8vw, 1.7rem); padding-right: 14px; }
+.ana-cabecera-tarjeta .ana-nombre { font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+.ana-cabecera-tarjeta .ana-tipo { margin-top: 2px; }
+.ana-cabecera-tarjeta .ana-cotiza { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; justify-items: start; text-align: left; }
+.ana-cabecera-tarjeta .ana-precio-grande { font-size: clamp(1.4rem, 2vw, 1.85rem); }
+.ana-cabecera-tarjeta .ana-cotiza-nota { flex-basis: 100%; font-size: 0.68rem; line-height: 1.2; }
+.ana-cabecera-tarjeta .ana-cifras {
+  flex: 1 1 380px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 0;
+  border-top: 0; padding-top: 0; margin-left: auto;
+}
+.ana-cabecera-tarjeta .ana-cifras > div { padding: 0 14px; min-width: 0; }
+.ana-cabecera-tarjeta .ana-cifras > div:first-child { padding-left: 14px; border-left: 1px solid rgb(246 244 238 / 0.28); }
+.ana-cabecera-tarjeta .ana-cifra-rango { grid-column: auto; }
+.ana-cabecera-tarjeta .ana-mini-rango { width: 120px; }
+.ana-cabecera-tarjeta .ana-cab-acciones { flex: 1 0 100%; padding-top: 4px; border-top: 1px solid rgb(246 244 238 / 0.2); }
+
+/* El gráfico y las herramientas caben en una sola pantalla */
+@media (min-width: 961px) {
+  .ana-grafico-lienzo, .ana-esqueleto { height: clamp(380px, calc(100dvh - 330px), 900px); }
+  .ana-terminal-chart { position: sticky; top: 8px; }
+  .ana-terminal-tools { top: 8px; max-height: calc(100dvh - 16px); }
+}
+
+/* Teléfono: nombre y precio arriba, cifras en una fila que se desliza */
+@media (max-width: 640px) {
+  .ana-cabecera.ana-cabecera-tarjeta { padding: 10px 12px; gap: 6px 12px; }
+  .ana-cabecera-tarjeta .ana-id { flex: 1 1 auto; flex-wrap: nowrap; gap: 10px; }
+  .ana-cabecera-tarjeta .ana-simbolo { border-right: 2px solid rgb(246 244 238 / 0.4); padding-right: 10px; font-size: 1.35rem; }
+  .ana-cabecera-tarjeta .ana-cotiza { flex: 1 0 100%; }
+  .ana-cabecera-tarjeta .ana-cifras {
+    flex: 1 0 100%; display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -12px; padding: 6px 12px 4px;
+    border-top: 1px solid rgb(246 244 238 / 0.3); scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .ana-cabecera-tarjeta .ana-cifras::-webkit-scrollbar { display: none; }
+  .ana-cabecera-tarjeta .ana-cifras > div, .ana-cabecera-tarjeta .ana-cifras > div:first-child { flex: 0 0 auto; padding: 0 14px; border-left: 1px solid rgb(246 244 238 / 0.28); }
+  .ana-cabecera-tarjeta .ana-cifras > div:first-child { border-left: 0; padding-left: 0; }
+  .ana-cabecera-tarjeta .ana-cifra-rango { flex: 0 0 150px !important; }
+  .ana-cabecera-tarjeta .ana-mini-rango { width: 120px; }
+}
+
+/* Ajustes para acercar la terminal al layout de referencia: gráfico dominante y ficha compacta. */
+@media (min-width: 961px) {
+  .ana-terminal-cuerpo { grid-template-columns: minmax(0, 2.5fr) minmax(280px, 1fr); }
+}
+
+.ana-tope { padding-top: 8px; padding-bottom: 8px; }
+.ana-tope .ana-barra input, .ana-tope .ana-boton { min-height: 44px; }
+.ana-horizontes a { min-height: 36px; padding: 6px 10px; font-size: 0.78rem; }
+.ana-cabecera.ana-cabecera-tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "id precio" "cifras acciones";
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px;
+}
+.ana-cabecera-tarjeta .ana-id { grid-area: id; min-width: 0; align-items: center; gap: 10px; }
+.ana-cabecera-tarjeta .ana-id-texto { min-width: 0; }
+.ana-cabecera-tarjeta .ana-simbolo { padding-right: 10px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+.ana-cabecera-tarjeta .ana-nombre { font-size: clamp(0.95rem, 1.25vw, 1.1rem); }
+.ana-cabecera-tarjeta .ana-tipo { display: none; }
+.ana-cabecera-tarjeta .ana-cotiza { grid-area: precio; min-width: 0; flex-wrap: nowrap; gap: 4px 8px; }
+.ana-cabecera-tarjeta .ana-precio-grande { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
+.ana-cabecera-tarjeta .ana-cambio { font-size: 0.72rem; white-space: nowrap; }
+.ana-cabecera-tarjeta .ana-cotiza-nota { display: none; }
+.ana-cabecera-tarjeta .ana-cifras {
+  grid-area: cifras;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  margin: 0;
+  padding: 4px 0 0;
+  border-top: 1px solid rgb(246 244 238 / 0.25);
+  scrollbar-width: none;
+}
+.ana-cabecera-tarjeta .ana-cifras::-webkit-scrollbar { display: none; }
+.ana-cabecera-tarjeta .ana-cifras > div,
+.ana-cabecera-tarjeta .ana-cifras > div:first-child { flex: 0 0 auto; min-width: 68px; padding: 0 8px; }
+.ana-cabecera-tarjeta .ana-cifra-rango { flex-basis: 150px; }
+.ana-cabecera-tarjeta .ana-mini-rango { width: 100px; }
+.ana-cabecera-tarjeta .ana-cab-acciones {
+  grid-area: acciones;
+  min-width: 0;
+  max-width: 250px;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+.ana-cabecera-tarjeta .ana-fuente-chart { font-size: 0.56rem; line-height: 1.2; text-align: right; }
+.ana-cabecera-tarjeta .ana-externo { min-height: 24px; padding: 2px 6px; }
+
+.ana-grafico-barra {
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px 8px;
+  scrollbar-width: none;
+}
+.ana-grafico-barra::-webkit-scrollbar { display: none; }
+.ana-rangos, .ana-capas { flex-wrap: nowrap; gap: 2px; flex: 0 0 auto; }
+.ana-capas { margin-left: auto; }
+.ana-rangos button, .ana-capa, .ana-pantalla { min-height: 32px; padding: 0 6px; font-size: 0.68rem; white-space: nowrap; }
+.ana-pantalla { flex: 0 0 auto; }
+.ana-grafico-ayuda { padding: 2px 8px; font-size: 0.62rem; line-height: 1.2; }
+
+@media (min-width: 961px) {
+  .ana-grafico-lienzo, .ana-esqueleto { height: clamp(380px, calc(100dvh - 230px), 900px); }
+}
+
+@media (max-width: 640px) {
+  .ana-cabecera.ana-cabecera-tarjeta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "id precio" "cifras cifras" "acciones acciones";
+    gap: 4px 8px;
+    padding: 8px 10px;
+  }
+  .ana-cabecera-tarjeta .ana-id { gap: 8px; }
+  .ana-cabecera-tarjeta .ana-simbolo { padding-right: 8px; font-size: 1.15rem; }
+  .ana-cabecera-tarjeta .ana-nombre { font-size: 0.92rem; }
+  .ana-cabecera-tarjeta .ana-cotiza {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-area: precio;
+    min-width: 0;
+    max-width: 100%;
+    flex: none;
+    justify-self: end;
+    justify-items: end;
+    gap: 0;
+  }
+  .ana-cabecera-tarjeta .ana-precio-grande { font-size: 1.12rem; }
+  .ana-cabecera-tarjeta .ana-cambio { font-size: 0.62rem; }
+  .ana-cabecera-tarjeta .ana-cifras { grid-area: cifras; flex: none; margin: 0; padding: 4px 0 0; }
+  .ana-cabecera-tarjeta .ana-cifras > div,
+  .ana-cabecera-tarjeta .ana-cifras > div:first-child { min-width: 62px; padding: 0 7px; }
+  .ana-cabecera-tarjeta .ana-cifra-rango { flex-basis: 142px; }
+  .ana-cabecera-tarjeta .ana-cab-acciones {
+    grid-area: acciones;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgb(246 244 238 / 0.2);
+    padding-top: 3px;
+  }
+  .ana-cabecera-tarjeta .ana-fuente-chart { text-align: left; }
+  .ana-grafico-lienzo, .ana-esqueleto { height: clamp(210px, 34vh, 320px); min-height: 210px; }
+}

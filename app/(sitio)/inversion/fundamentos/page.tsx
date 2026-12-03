@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FormFundamentos } from "@/components/fundamentos/FormFundamentos";
 import { Resultado } from "@/components/fundamentos/Resultado";
-import { SubnavInversion } from "@/components/inversion/SubnavInversion";
 import { desdeSimbolo } from "@/lib/bolsa/enlace";
 import { traerVelas } from "@/lib/bolsa/fuentes";
 import { cifrasDemo } from "@/lib/fundamentos/demo";
@@ -47,7 +46,6 @@ export default async function PaginaFundamentos({ searchParams }: { searchParams
   if (!t && !hayManual) {
     return (
       <div className="ana">
-        <SubnavInversion actual="fundamentos" />
         <div className="ana-vacio contenedor">
           <h1>Fundamentos de una empresa</h1>
           <p>Escribe el símbolo de una acción: traigo sus últimos resultados y calculo qué dicen las ecuaciones.</p>
@@ -104,7 +102,6 @@ export default async function PaginaFundamentos({ searchParams }: { searchParams
 
   return (
     <div className="ana">
-      <SubnavInversion actual="fundamentos" />
       <div className="ana-tope contenedor fun-tope">
         <FormFundamentos simbolo={t} cifras={cifras} supuestos={sup} abrir={abrir} />
       </div>

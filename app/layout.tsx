@@ -19,6 +19,7 @@ import "./hub.css";
 import "./analizar.css";
 import "./sala.css";
 import "./portada.css";
+import "./ajustes-ui.css";
 import { BarraNavegacion } from "@/components/BarraNavegacion";
 import { connection } from "next/server";
 

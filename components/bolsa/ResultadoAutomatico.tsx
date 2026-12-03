@@ -221,45 +221,6 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
 
   return (
     <div className="ana-terminal">
-      <section className="ana-cabecera" aria-label="Resumen del activo">
-        <div className="ana-id">
-          <h1 className="ana-simbolo">{simboloTxt}</h1>
-          <div className="ana-id-texto">
-            <p className="ana-nombre">{nombre ?? (demo ? "Datos ficticios de demostración" : "")}</p>
-            <p className="ana-tipo">
-              {activo ? <span className="ana-etq">{NOMBRE_MERCADO[activo.mercado]}</span> : null}
-              {meta?.bolsa ? <span>{meta.bolsa}</span> : null}
-              {meta?.moneda ? <span>{meta.moneda}</span> : null}
-              {activo?.nota ? <span title={activo.nota}>{activo.nota}</span> : null}
-            </p>
-          </div>
-        </div>
-        {cot ? (
-          <div className="ana-cotiza" data-sube={cot.cambio >= 0}>
-            <p className="ana-precio-grande">{n(cot.precio)}</p>
-            <p className="ana-cambio"><span aria-hidden="true">{cot.cambio >= 0 ? "▲" : "▼"}</span> {n(Math.abs(cot.cambio))} ({n(Math.abs(cot.cambioPct), 2)} %)</p>
-            <p className="ana-cotiza-nota">{cot.nota}</p>
-          </div>
-        ) : cargando ? <p className="ana-cotiza-nota" role="status">Consultando cotización…</p> : null}
-        {ult ? (
-          <dl className="ana-cifras" aria-label="Cifras de la última vela y del año">
-            <div><dt>Apertura</dt><dd>{n(ult.o)}</dd></div>
-            <div><dt>Máx.</dt><dd>{n(ult.h)}</dd></div>
-            <div><dt>Mín.</dt><dd>{n(ult.l)}</dd></div>
-            {ult.v > 0 ? <div><dt>Volumen</dt><dd>{grande(ult.v)}</dd></div> : null}
-            {r52 ? (
-              <div className="ana-cifra-rango">
-                <dt>Rango 52 sem.</dt>
-                <dd><span className="ana-mini-rango" aria-hidden="true"><i style={{ left: `${r52.posicion * 100}%` }} /></span><small>{n(r52.min)} – {n(r52.max)}</small></dd>
-              </div>
-            ) : null}
-          </dl>
-        ) : null}
-        <div className="ana-cab-acciones">
-          {cargaActual ? <p className="ana-fuente-chart">Fuente: {cargaActual.fuente}</p> : null}
-          {href ? <a className="ana-externo" href={href} target="_blank" rel="noopener noreferrer">{tv ? "TradingView ↗" : abrirEn?.texto}</a> : null}
-        </div>
-      </section>
 
       {cargando ? <p className="ana-terminal-estado" role="status">Consultando datos históricos para el análisis…</p> : null}
       {avisos.map((aviso, i) => <p key={`${i}-${aviso}`} className="ana-terminal-estado" role="status">{aviso}</p>)}
@@ -271,6 +232,45 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
 
       <div className="ana-terminal-cuerpo">
         <div className="ana-terminal-chart">
+          <section className="ana-cabecera ana-cabecera-tarjeta" aria-label="Resumen del activo">
+            <div className="ana-id">
+              <h1 className="ana-simbolo">{simboloTxt}</h1>
+              <div className="ana-id-texto">
+                <p className="ana-nombre">{nombre ?? (demo ? "Datos ficticios de demostración" : "")}</p>
+                <p className="ana-tipo">
+                  {activo ? <span className="ana-etq">{NOMBRE_MERCADO[activo.mercado]}</span> : null}
+                  {meta?.bolsa ? <span>{meta.bolsa}</span> : null}
+                  {meta?.moneda ? <span>{meta.moneda}</span> : null}
+                  {activo?.nota ? <span title={activo.nota}>{activo.nota}</span> : null}
+                </p>
+              </div>
+            </div>
+            {cot ? (
+              <div className="ana-cotiza" data-sube={cot.cambio >= 0}>
+                <p className="ana-precio-grande">{n(cot.precio)}</p>
+                <p className="ana-cambio"><span aria-hidden="true">{cot.cambio >= 0 ? "▲" : "▼"}</span> {n(Math.abs(cot.cambio))} ({n(Math.abs(cot.cambioPct), 2)} %)</p>
+                <p className="ana-cotiza-nota">{cot.nota}</p>
+              </div>
+            ) : cargando ? <p className="ana-cotiza-nota" role="status">Consultando cotización…</p> : null}
+            {ult ? (
+              <dl className="ana-cifras" aria-label="Cifras de la última vela y del año">
+                <div><dt>Apertura</dt><dd>{n(ult.o)}</dd></div>
+                <div><dt>Máx.</dt><dd>{n(ult.h)}</dd></div>
+                <div><dt>Mín.</dt><dd>{n(ult.l)}</dd></div>
+                {ult.v > 0 ? <div><dt>Volumen</dt><dd>{grande(ult.v)}</dd></div> : null}
+                {r52 ? (
+                  <div className="ana-cifra-rango">
+                    <dt>Rango 52 sem.</dt>
+                    <dd><span className="ana-mini-rango" aria-hidden="true"><i style={{ left: `${r52.posicion * 100}%` }} /></span><small>{n(r52.min)} – {n(r52.max)}</small></dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
+            <div className="ana-cab-acciones">
+              {cargaActual ? <p className="ana-fuente-chart">Fuente: {cargaActual.fuente}</p> : null}
+              {href ? <a className="ana-externo" href={href} target="_blank" rel="noopener noreferrer">{tv ? "TradingView ↗" : abrirEn?.texto}</a> : null}
+            </div>
+          </section>
           <Visor
             simbolo={simboloTxt}
             intervalo={verDia ? "5" : INTERVALO[horizonte]}

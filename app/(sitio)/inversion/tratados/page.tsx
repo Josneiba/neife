@@ -6,7 +6,6 @@ import { buscarPais, conCapituloInversion, contarConAcuerdo, fichaPais, listarPa
 import { AVISO_TRATADOS_LARGO, LEY_20848, TRATADOS } from "@/lib/tratados/contenido";
 import { esOperacion, operacion } from "@/lib/tratados/operaciones";
 import { EnlaceFuente } from "@/components/tratados/Piezas";
-import { SubnavInversion } from "@/components/inversion/SubnavInversion";
 
 export const metadata: Metadata = {
   title: "Tratados internacionales de Chile",
@@ -50,7 +49,6 @@ export default async function PaginaTratados({ searchParams }: { searchParams: P
         </p>
       ) : null}
 
-      <SubnavInversion actual="tratados" />
       <header className="inv-hero inv-hero-land inv-hero-compacto">
         <div className="contenedor">
           <h1>{TRATADOS.titulo}</h1>

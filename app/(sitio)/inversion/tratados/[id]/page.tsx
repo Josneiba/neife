@@ -6,7 +6,6 @@ import { AvisoTratadosCorto, EnlaceFuente, ListaPuntos, PuenteHaciaCasos } from 
 import { cargarTratados } from "@/lib/tratados/datos";
 import { buscarPais, normalizarPais } from "@/lib/tratados/consulta";
 import { esOperacion, conContexto, RUTA_TRATADOS } from "@/lib/tratados/operaciones";
-import { SubnavInversion } from "@/components/inversion/SubnavInversion";
 import type { Acuerdo } from "@/lib/tratados/tipos";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -52,7 +51,6 @@ export default async function FichaAcuerdo({ params, searchParams }: { params: P
 
   return (
     <div className="inv-pagina tr-pagina">
-      <SubnavInversion actual="tratados" />
       <header className="inv-hero inv-hero-land">
         <div className="contenedor">
           <Icono nombre="tendencia" tam={34} />

@@ -30,7 +30,7 @@ function Fila({ m }: { m: Movimiento }) {
  * «Mercado ahora»: pestañas por tema que rotan solas cada 6 s (se detienen al pasar el mouse, al enfocar o si la
  * persona elige una). Con `cinta`, agrega arriba una cinta de cotizaciones que corre despacio. Sin datos: no muestra nada.
  */
-export function MercadoVivo({ cinta = false, titulo = "Mercado ahora" }: { cinta?: boolean; titulo?: string }) {
+export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido = false }: { cinta?: boolean; titulo?: string; embebido?: boolean }) {
   const [cats, setCats] = useState<CategoriaMov[] | null>(null);
   const [i, setI] = useState(0);
   const [fija, setFija] = useState(false);
@@ -54,7 +54,7 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora" }: { cinta
     return () => clearInterval(id);
   }, [hay, fija, encima]);
 
-  if (cats === null) return <section className="mv" aria-busy="true" aria-label={titulo}><div className="mv-tit"><span>{titulo}</span></div><p className="mv-vacio" role="status">Consultando el mercado…</p></section>;
+  if (cats === null) return <section className={`mv${embebido ? " mv-embebido" : ""}`} aria-busy="true" aria-label={titulo}><div className="mv-tit">{embebido ? null : <span>{titulo}</span>}</div><p className="mv-vacio" role="status">Consultando el mercado…</p></section>;
   if (!cats.length) return null;
   const cat = cats[Math.min(i, cats.length - 1)]!;
   const todas = [...new Map(cats.flatMap((c) => c.items.slice(0, 3)).map((m) => [m.q, m])).values()];
@@ -68,9 +68,9 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora" }: { cinta
           </div>
         </div>
       ) : null}
-      <section className="mv" ref={caja} aria-label={titulo} onMouseEnter={() => setEncima(true)} onMouseLeave={() => setEncima(false)} onFocusCapture={() => setEncima(true)} onBlurCapture={() => setEncima(false)}>
+      <section className={`mv${embebido ? " mv-embebido" : ""}`} ref={caja} aria-label={titulo} onMouseEnter={() => setEncima(true)} onMouseLeave={() => setEncima(false)} onFocusCapture={() => setEncima(true)} onBlurCapture={() => setEncima(false)}>
         <div className="mv-tit">
-          <span>{titulo}</span>
+          {embebido ? null : <span>{titulo}</span>}
           <div className="mv-cats" role="tablist" aria-label="Tema del mercado">
             {cats.map((c, k) => <button key={c.id} type="button" role="tab" aria-selected={k === i} onClick={() => { setI(k); setFija(true); }}>{c.nombre}</button>)}
           </div>

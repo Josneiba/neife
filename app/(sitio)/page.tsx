@@ -13,14 +13,14 @@ export default function Inicio() {
     <section className="mitades" style={{ "--n": SECCIONES.length } as React.CSSProperties} aria-label="Elige una sección">
       <h1 className="solo-lectores">Neife: casos legales e inversión</h1>
       {SECCIONES.map((s) => (
-        <div key={s.clave} className={`mitad mitad-${s.tema}`}>
+        <Link key={s.clave} href={s.href} className={`mitad mitad-${s.tema}`} aria-label={`${s.pregunta} ${s.texto} Ir a ${s.cta}`}>
           <Icono nombre={s.icono} tam={40} />
           <h2>{s.pregunta}</h2>
           <p>{s.texto}</p>
-          <Link href={s.href} className={`btn ${s.tema === "inversion" ? "btn-inversion" : s.tema === "propiedades" ? "btn-propiedades" : "btn-primario"}`}>
+          <span className={`btn mitad-cta ${s.tema === "inversion" ? "btn-inversion" : s.tema === "propiedades" ? "btn-propiedades" : "btn-primario"}`} aria-hidden="true">
             {s.cta} <Icono nombre="flecha" tam={16} />
-          </Link>
-        </div>
+          </span>
+        </Link>
       ))}
     </section>
   );

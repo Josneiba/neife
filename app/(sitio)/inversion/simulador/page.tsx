@@ -7,7 +7,6 @@ import { COMO_SE_CALCULA, INVERSION } from "@/lib/inversion/contenido";
 import { DIAS_AVISO, DIAS_OCULTAR_MERCADO, cargarSnapshot } from "@/lib/inversion/datos";
 import { conSigno, fechaDMA } from "@/lib/inversion/formato";
 import { diasDeAntiguedad, normalizarEntrada, type Entrada } from "@/lib/inversion/simulador";
-import { SubnavInversion } from "@/components/inversion/SubnavInversion";
 import { cargarTratados } from "@/lib/tratados/datos";
 import { contextoTratados } from "@/lib/tratados/consulta";
 
@@ -64,7 +63,6 @@ export default async function PaginaInversion({ searchParams }: { searchParams: 
       ) : null}
       {!snapshot.demo && mostrarCinta ? <CintaMercado snapshot={snapshot} /> : null}
 
-      <SubnavInversion actual="meta" />
       <header className="inv-hero">
         <div className="contenedor">
           <h1>{INVERSION.titulo}</h1>
