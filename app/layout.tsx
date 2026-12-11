@@ -20,6 +20,8 @@ import "./analizar.css";
 import "./sala.css";
 import "./portada.css";
 import "./ajustes-ui.css";
+import "./panorama-dinamico.css";
+import "./motor.css";
 import { BarraNavegacion } from "@/components/BarraNavegacion";
 import { connection } from "next/server";
 

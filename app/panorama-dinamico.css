@@ -1,0 +1,21 @@
+/* Panel de Inversión: sub-pestañas, controles de actualización y etiquetas de ideas. Complementa a ajustes-ui.css. */
+.pan-subtabs { display: flex; gap: 8px; padding: 14px 18px 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pan-subtabs::-webkit-scrollbar { display: none; }
+.pan-chip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; background: transparent; border: 1px solid var(--sb-linea, #3f4c57); border-radius: 999px; color: var(--sb-suave, #aebdc6); font: 600 0.82rem var(--sb-datos); cursor: pointer; white-space: nowrap; }
+.pan-chip:hover { color: #fff; border-color: var(--sb-azul, #496d7d); }
+.pan-chip[aria-pressed="true"] { color: #fff; background: var(--sb-azul-h, #385564); border-color: var(--sb-latón, #e7b13b); }
+.pan-chip:focus-visible, .pan-boton:focus-visible { outline: 2px solid var(--sb-latón, #e7b13b); outline-offset: 2px; }
+
+.pan-controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; padding: 12px 0 0; }
+.pan-actualizado { margin-right: auto; color: var(--sb-suave, #aebdc6); font: 0.76rem var(--sb-datos); }
+.pan-boton { min-height: 34px; padding: 0 14px; background: var(--sb-fondo, #1b2026); border: 1px solid var(--sb-linea, #3f4c57); color: var(--sb-texto, #f6f4ee); font: 600 0.8rem var(--sb-datos); cursor: pointer; }
+.pan-boton:hover:not(:disabled) { border-color: var(--sb-latón, #e7b13b); }
+.pan-boton:disabled { opacity: 0.55; cursor: default; }
+
+.pan-etiqueta { justify-self: start; font: 700 0.64rem var(--sb-titulo, "Cinzel", serif); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sb-tan, #c2a583); }
+
+@media (max-width: 720px) {
+  .pan-subtabs { padding: 12px 14px 0; }
+  .pan-controles { justify-content: space-between; }
+  .pan-actualizado { flex: 1 0 100%; }
+}

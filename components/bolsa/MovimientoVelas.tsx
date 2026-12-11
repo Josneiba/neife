@@ -34,7 +34,7 @@ export function MovimientoVelas({ corto, largo, claridad, datosDemo = false, div
             {e.zonaInteres !== null ? <div><dt>Zona de interés</dt><dd>{num(e.zonaInteres, 4)}</dd></div> : null}
             {e.invalidacion !== null ? <div><dt>Invalidación</dt><dd>{num(e.invalidacion, 4)}</dd></div> : null}
             {e.referencias.slice(0, 2).map((referencia, i) => (
-              <div key={`${referencia.origen}-${referencia.precio}`}>
+              <div key={`${referencia.origen}-${referencia.precio}-${i}`}>
                 <dt>Referencia {i + 1}</dt>
                 <dd>{num(referencia.precio, 4)}</dd>
               </div>
@@ -66,7 +66,7 @@ export function MovimientoVelas({ corto, largo, claridad, datosDemo = false, div
               <>
                 <h4>Barridos de liquidez</h4>
                 <ul className="movimiento-fundamento-lista">
-                  {corto.barridos.slice(-3).map((x) => <li key={`${x.t}-${x.origen}`}>{x.direccion} en {x.origen}, nivel {num(x.nivel, 4)}, hace {x.hace} velas.</li>)}
+                  {corto.barridos.slice(-3).map((x, i) => <li key={`${x.t}-${x.origen}-${i}`}>{x.direccion} en {x.origen}, nivel {num(x.nivel, 4)}, hace {x.hace} velas.</li>)}
                 </ul>
               </>
             ) : null}
@@ -74,7 +74,7 @@ export function MovimientoVelas({ corto, largo, claridad, datosDemo = false, div
               <>
                 <h4>Zonas cercanas</h4>
                 <ul className="movimiento-fundamento-lista">
-                  {corto.zonas.map((x) => <li key={`${x.tipo}-${x.direccion}-${x.abajo}`}>{x.tipo} {x.direccion}: {num(x.abajo, 4)}–{num(x.arriba, 4)}, a {num(x.distanciaAtr, 2)} ATR.</li>)}
+                  {corto.zonas.map((x, i) => <li key={`${x.tipo}-${x.direccion}-${x.abajo}-${i}`}>{x.tipo} {x.direccion}: {num(x.abajo, 4)}–{num(x.arriba, 4)}, a {num(x.distanciaAtr, 2)} ATR.</li>)}
                 </ul>
               </>
             ) : null}

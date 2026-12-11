@@ -8,7 +8,7 @@ import type { NombreIcono } from "@/components/Iconos";
 
 export const metadata: Metadata = {
   title: "Inversión",
-  description: "Mide si tu meta de inversión es realista, lee una acción, ETF o cripto con datos reales y revisa los tratados de Chile. Herramientas educativas, sin comisiones y sin guardar lo que escribes.",
+  description: "Mide si tu meta de inversión es realista, analiza mercados y negocios, y revisa los tratados de Chile. Herramientas educativas y sin comisiones.",
 };
 
 type Tarea = { id: string; icono: NombreIcono; titulo: string; texto: string; acciones: { texto: string; href: string; secundaria?: boolean }[] };
@@ -16,6 +16,7 @@ type Tarea = { id: string; icono: NombreIcono; titulo: string; texto: string; ac
 const TAREAS: Tarea[] = [
   { id: "mercado", icono: "tendencia", titulo: "Analizar el mercado", texto: "Gráficos, velas, motores, indicadores y day trading; además de resultados y fundamentos de la empresa.", acciones: [{ texto: "Abrir mercado", href: "/inversion/analizar" }] },
   { id: "meta", icono: "tendencia", titulo: "¿Es realista mi objetivo de inversión?", texto: "Compara tu capital, aporte, objetivo y plazo con distintos escenarios históricos.", acciones: [{ texto: "Evaluar mi objetivo", href: "/inversion/simulador" }] },
+  { id: "negocio", icono: "balanza", titulo: "Evaluar o mejorar un negocio", texto: "Escenarios, punto de equilibrio y capital necesario. Compara lo que estimaste con lo que realmente pasó para mejorar cada estudio.", acciones: [{ texto: "Abrir el motor de negocios", href: "/inversion/motor" }] },
   { id: "fundamentos", icono: "edificio", titulo: "Analizar fundamentos", texto: "Consulta resultados de empresas y revisa valoración, calidad, deuda y riesgos.", acciones: [{ texto: "Ver fundamentos", href: "/inversion/fundamentos" }] },
   { id: "invertir", icono: "balanza", titulo: "Invertir entre Chile y otro país", texto: "Acuerdos, doble tributación y fuentes oficiales.", acciones: [{ texto: "Invierto afuera", href: "/inversion/tratados?op=invertir_afuera" }, { texto: "Invierto en Chile", href: "/inversion/tratados?op=invertir_en_chile", secundaria: true }] },
   { id: "comercio", icono: "edificio", titulo: "Exportar o importar", texto: "Aranceles y acuerdos por país, y su lado legal.", acciones: [{ texto: "Exporto", href: "/inversion/tratados?op=exportar" }, { texto: "Importo", href: "/inversion/tratados?op=importar", secundaria: true }] },
@@ -57,7 +58,7 @@ export default function LandingInversion() {
         </ul>
 
         <ul className="hub-confianza" aria-label="Lo que incluye">
-          {["Herramienta educativa", "Sin comisiones", "No guarda lo que escribes", "No toca tu dinero"].map((t) => (
+          {["Herramienta educativa", "Sin comisiones", "Mercado y simulador no guardan tus datos", "No toca tu dinero"].map((t) => (
             <li key={t}><Icono nombre="check" tam={16} />{t}</li>
           ))}
         </ul>
