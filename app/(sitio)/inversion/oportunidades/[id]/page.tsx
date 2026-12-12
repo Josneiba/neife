@@ -136,7 +136,7 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
         </section>
 
         <section className="mt-tarjeta" aria-labelledby="op-4">
-          <h2 id="op-4">4 · Inversión inicial de referencia</h2>
+          <h2 id="op-4">4 · Inversión y preparación</h2>
           <p className="mt-ayuda">Son cifras de referencia para ordenar la idea, no precios reales ni cotizaciones. Reemplázalas por presupuestos reales de tu zona antes de decidir.</p>
           <div className="mt-tabla-scroll">
             <table className="mt-tabla">
@@ -159,83 +159,35 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
             <li><small>Dinero total necesario</small><b>{clp(e.capitalTotal)}</b></li>
           </ul>
           <p className="mt-ayuda">«Para sostener los primeros meses» lo calcula el motor: gastos fijos, cobros y pagos a crédito y un arranque gradual de las ventas, hasta que el negocio se sostiene solo.</p>
-        </section>
-
-        <section className="mt-tarjeta" aria-labelledby="op-5">
-          <h2 id="op-5">5 · Rentabilidad <Etiq e="FORECAST" /></h2>
-          <div className={`mt-veredicto mt-veredicto-${est.tono}`}>
-            <p className="mt-sobre">Estado de la evidencia</p>
-            <h3>{est.titulo}</h3>
-            <p>Las noticias muestran una necesidad, pero ninguna prueba que alguien vaya a comprarte a este precio. Por eso la demanda se trata como un supuesto y el estado no pasa de «requiere validación». {NOTA_ESTADOS}</p>
-          </div>
-          <ul className="mt-fichas" aria-label="Cifras clave del caso esperado">
-            <li><small>Punto de equilibrio</small><b>{central.beUnidades === null ? "No existe" : `${numero(Math.ceil(central.beUnidades))} ${p.modelo.unidadPlural} al mes`}</b></li>
-            <li><small>Ventas supuestas, cuando esté andando</small><b>{numero(p.modelo.unidadesMes)} {p.modelo.unidadPlural} al mes</b></li>
-            <li><small>Ganancia mensual estable, antes de impuestos</small><b className={e.gananciaMensual < 0 ? "mt-falta" : undefined}>{clp(e.gananciaMensual)}</b></li>
-            <li><small>Recuperas la inversión en</small><b>{meses(e.mesesRecuperacion, s.horizonteMeses)}</b></li>
-          </ul>
-          <div className="mt-tabla-scroll">
-            <table className="mt-tabla">
-              <caption className="mt-caption">Tres caminos posibles a {s.horizonteMeses} meses <Etiq e="FORECAST" /> · «peor» y «mejor» son porcentajes de ventas de partida <Etiq e="ASSUMPTION" /></caption>
-              <thead><tr><th scope="col">Caso</th><th scope="col">Dinero que necesitas</th><th scope="col">Recuperas en</th><th scope="col">Caja al final</th></tr></thead>
-              <tbody>
-                {ESC.map((x) => {
-                  const m = r.escenarios[x.id].resumen;
-                  return <tr key={x.id}><th scope="row">{x.nombre}</th><td>{clp(m.capitalRequerido)}</td><td>{meses(m.mesesRecuperacion, s.horizonteMeses)}</td><td>{clp(m.cajaFinal)}</td></tr>;
-                })}
-              </tbody>
-            </table>
-          </div>
-          {r.evidencia.condiciones.length ? (
-            <div>
-              <h3 className="mt-subtitulo">Qué tendría que pasar</h3>
-              <ul className="mt-vineta">{r.evidencia.condiciones.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          ) : null}
           <details className="mt-avanzado">
-            <summary>Los supuestos detrás de estas cifras <Etiq e="ASSUMPTION" /></summary>
+            <summary>Qué necesitas para operar</summary>
+            <ul className="mt-vineta">{p.permisos.map((x) => <li key={x}>{x}</li>)}</ul>
+            <h3 className="mt-subtitulo">Riesgos a tener presentes</h3>
+            <ul className="mt-vineta">{p.riesgos.map((x) => <li key={x}>{x}</li>)}</ul>
+          </details>
+          <details className="mt-avanzado">
+            <summary>Primeros pasos para validar y fuentes oficiales</summary>
+            <ol className="mt-vineta op-pasos">{p.validar.map((x) => <li key={x}>{x}</li>)}</ol>
+            <h3 className="mt-subtitulo">Fuentes oficiales</h3>
             <ul className="mt-vineta">
-              <li>Precio de cada {p.modelo.unidad}: {clp(p.modelo.precio)}.</li>
-              <li>Costo de producir o comprar lo que vendes: {p.modelo.costoVariablePct} % del precio.</li>
-              <li>Gastos fijos al mes: {clp(p.modelo.costosFijos)}.</li>
-              <li>Meses hasta vender al ritmo normal: {p.modelo.mesesRampa}.</li>
-              <li>Cobras a {p.modelo.diasCobro} días y pagas a proveedores a {p.modelo.diasPago} días.</li>
-              <li>Impuestos: no incluidos (consulta a un contador).</li>
+              {p.fuentes.map((f) => (
+                <li key={f.href}>{f.href.startsWith("/") ? <Link href={f.href}>{f.texto}</Link> : <a href={f.href} target="_blank" rel="noopener noreferrer">{f.texto}</a>}</li>
+              ))}
             </ul>
-            <p className="mt-ayuda">Son valores genéricos para este tipo de negocio. Los tuyos serán distintos: cámbialos en «Evaluar con mis números».</p>
+          </details>
+          <details className="mt-avanzado">
+            <summary>Servicios estatales gratuitos para empezar</summary>
+            <p className="mt-ayuda">La orientación puede ser gratuita, pero no todos los trámites, cursos o permisos lo son. Revisa requisitos, vigencia y costos en la fuente oficial.</p>
+            <ul className="mt-vineta">
+              {SERVICIOS_GRATUITOS.map((s) => (
+                <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer"><b>{s.nombre}</b>: {s.texto}</a></li>
+              ))}
+            </ul>
           </details>
         </section>
 
-        <section className="mt-tarjeta" aria-labelledby="op-6">
-          <h2 id="op-6">6 · Qué necesitas para operar</h2>
-          <ul className="mt-vineta">{p.permisos.map((x) => <li key={x}>{x}</li>)}</ul>
-          <h3 className="mt-subtitulo">Riesgos a tener presentes</h3>
-          <ul className="mt-vineta">{p.riesgos.map((x) => <li key={x}>{x}</li>)}</ul>
-        </section>
-
-        <section className="mt-tarjeta" aria-labelledby="op-7">
-          <h2 id="op-7">7 · Primeros pasos para validarlo antes de invertir</h2>
-          <ol className="mt-vineta op-pasos">{p.validar.map((x) => <li key={x}>{x}</li>)}</ol>
-          <h3 className="mt-subtitulo">Fuentes oficiales</h3>
-          <ul className="mt-vineta">
-            {p.fuentes.map((f) => (
-              <li key={f.href}>{f.href.startsWith("/") ? <Link href={f.href}>{f.texto}</Link> : <a href={f.href} target="_blank" rel="noopener noreferrer">{f.texto}</a>}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-tarjeta" aria-labelledby="op-8">
-          <h2 id="op-8">8 · Servicios estatales gratuitos para empezar</h2>
-          <p className="mt-ayuda">La orientación puede ser gratuita, pero no todos los trámites, cursos o permisos lo son. Revisa requisitos, vigencia y costos en la fuente oficial.</p>
-          <ul className="mt-vineta">
-            {SERVICIOS_GRATUITOS.map((s) => (
-              <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer"><b>{s.nombre}</b>: {s.texto}</a></li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-tarjeta op-cta" aria-labelledby="op-9">
-          <h2 id="op-9">¿Es rentable para ti?</h2>
+        <section className="mt-tarjeta op-cta" aria-labelledby="op-5">
+          <h2 id="op-5">5 · ¿Es rentable para ti?</h2>
           <p>La noticia no decide la rentabilidad. Reemplaza los valores de referencia con tus cotizaciones, costos, ventas reales y demanda comprobada.</p>
           <ul className="op-cta-resumen">
             <li><small>Ganancia mensual de referencia</small><b>{clp(e.gananciaMensual)}</b></li>
@@ -248,6 +200,50 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
             <li>Compara punto de equilibrio, escenarios y caja disponible.</li>
           </ol>
           <Link className="btn inv-btn inv-btn-auto" href={idea}>Evaluar mi rentabilidad con mis números</Link>
+          <details className="mt-avanzado">
+            <summary>Ver escenarios y supuestos de rentabilidad <Etiq e="FORECAST" /></summary>
+            <div className={`mt-veredicto mt-veredicto-${est.tono}`}>
+              <p className="mt-sobre">Estado de la evidencia</p>
+              <h3>{est.titulo}</h3>
+              <p>Las noticias muestran una necesidad, pero ninguna prueba que alguien vaya a comprarte a este precio. Por eso la demanda se trata como un supuesto y el estado no pasa de «requiere validación». {NOTA_ESTADOS}</p>
+            </div>
+            <ul className="mt-fichas" aria-label="Cifras clave del caso esperado">
+              <li><small>Punto de equilibrio</small><b>{central.beUnidades === null ? "No existe" : `${numero(Math.ceil(central.beUnidades))} ${p.modelo.unidadPlural} al mes`}</b></li>
+              <li><small>Ventas supuestas, cuando esté andando</small><b>{numero(p.modelo.unidadesMes)} {p.modelo.unidadPlural} al mes</b></li>
+              <li><small>Ganancia mensual estable, antes de impuestos</small><b className={e.gananciaMensual < 0 ? "mt-falta" : undefined}>{clp(e.gananciaMensual)}</b></li>
+              <li><small>Recuperas la inversión en</small><b>{meses(e.mesesRecuperacion, s.horizonteMeses)}</b></li>
+            </ul>
+            <div className="mt-tabla-scroll">
+              <table className="mt-tabla">
+                <caption className="mt-caption">Tres caminos posibles a {s.horizonteMeses} meses <Etiq e="FORECAST" /> · «peor» y «mejor» son porcentajes de ventas de partida <Etiq e="ASSUMPTION" /></caption>
+                <thead><tr><th scope="col">Caso</th><th scope="col">Dinero que necesitas</th><th scope="col">Recuperas en</th><th scope="col">Caja al final</th></tr></thead>
+                <tbody>
+                  {ESC.map((x) => {
+                    const m = r.escenarios[x.id].resumen;
+                    return <tr key={x.id}><th scope="row">{x.nombre}</th><td>{clp(m.capitalRequerido)}</td><td>{meses(m.mesesRecuperacion, s.horizonteMeses)}</td><td>{clp(m.cajaFinal)}</td></tr>;
+                  })}
+                </tbody>
+              </table>
+            </div>
+            {r.evidencia.condiciones.length ? (
+              <div>
+                <h3 className="mt-subtitulo">Qué tendría que pasar</h3>
+                <ul className="mt-vineta">{r.evidencia.condiciones.map((c) => <li key={c}>{c}</li>)}</ul>
+              </div>
+            ) : null}
+            <details className="mt-avanzado">
+              <summary>Los supuestos detrás de estas cifras <Etiq e="ASSUMPTION" /></summary>
+              <ul className="mt-vineta">
+                <li>Precio de cada {p.modelo.unidad}: {clp(p.modelo.precio)}.</li>
+                <li>Costo de producir o comprar lo que vendes: {p.modelo.costoVariablePct} % del precio.</li>
+                <li>Gastos fijos al mes: {clp(p.modelo.costosFijos)}.</li>
+                <li>Meses hasta vender al ritmo normal: {p.modelo.mesesRampa}.</li>
+                <li>Cobras a {p.modelo.diasCobro} días y pagas a proveedores a {p.modelo.diasPago} días.</li>
+                <li>Impuestos: no incluidos (consulta a un contador).</li>
+              </ul>
+              <p className="mt-ayuda">Son valores genéricos para este tipo de negocio. Los tuyos serán distintos: cámbialos en «Evaluar con mis números».</p>
+            </details>
+          </details>
           <p className="mt-ayuda">La estimación es educativa y no garantiza resultado.</p>
         </section>
 
