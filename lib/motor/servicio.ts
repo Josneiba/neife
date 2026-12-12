@@ -15,39 +15,45 @@ export class ErrorMotor extends Error {}
 export const MAX_NEGOCIOS = 20;
 export const MAX_ESTUDIOS = 200;
 
-const ctxNegocio = (usuarioId: number) => `motor:negocio:${usuarioId}`;
+/** Dueño de un negocio: una cuenta (número = id de usuario) o un visitante sin cuenta (id aleatorio de su cookie firmada). */
+export type Dueno = number | { visitante: string };
+const ctxNegocio = (d: Dueno) => (typeof d === "number" ? `motor:negocio:${d}` : `motor:negocio:v:${d.visitante}`);
+const condDueno = (d: Dueno, alias = ""): { sql: string; arg: string | number } =>
+  typeof d === "number" ? { sql: `${alias}usuario_id = ?`, arg: d } : { sql: `${alias}visitante = ?`, arg: d.visitante };
 const ctxEstudio = (negocioId: number, version: number, campo: "supuestos" | "resultado") => `motor:estudio:${negocioId}:${version}:${campo}`;
 const aMs = (creado: unknown) => Date.parse(`${String(creado).replace(" ", "T")}Z`);
 
 export type Negocio = { id: number; nombre: string; rubro: string; modo: "nuevo" | "existente"; creadoEn: string };
 export type ResumenNegocio = Negocio & { estudios: number; ultimoEstado: EstadoEvidencia | null; mesesReales: number };
 
-export async function crearNegocio(usuarioId: number, datos: { nombre: string; rubro: string; modo: "nuevo" | "existente" }): Promise<number> {
+export async function crearNegocio(dueno: Dueno, datos: { nombre: string; rubro: string; modo: "nuevo" | "existente" }): Promise<number> {
   const nombre = datos.nombre.trim();
   if (nombre.length < 2 || nombre.length > 80) throw new ErrorMotor("El nombre del negocio debe tener entre 2 y 80 caracteres.");
   const db = await getDb();
-  const n = Number((await db.execute({ sql: "SELECT COUNT(*) AS n FROM motor_negocios WHERE usuario_id = ?", args: [usuarioId] })).rows[0]?.n ?? 0);
+  const c = condDueno(dueno);
+  const n = Number((await db.execute({ sql: `SELECT COUNT(*) AS n FROM motor_negocios WHERE ${c.sql}`, args: [c.arg] })).rows[0]?.n ?? 0);
   if (n >= MAX_NEGOCIOS) throw new ErrorMotor(`Llegaste al máximo de ${MAX_NEGOCIOS} negocios. Elimina alguno para crear otro.`);
   const r = await db.execute({
-    sql: "INSERT INTO motor_negocios (usuario_id, nombre_enc, rubro, modo) VALUES (?, ?, ?, ?) RETURNING id",
-    args: [usuarioId, cifrar(nombre, ctxNegocio(usuarioId)), datos.rubro.trim().slice(0, 80), datos.modo],
+    sql: "INSERT INTO motor_negocios (usuario_id, visitante, nombre_enc, rubro, modo) VALUES (?, ?, ?, ?, ?) RETURNING id",
+    args: [typeof dueno === "number" ? dueno : null, typeof dueno === "number" ? null : dueno.visitante, cifrar(nombre, ctxNegocio(dueno)), datos.rubro.trim().slice(0, 80), datos.modo],
   });
   return Number(r.rows[0]!.id);
 }
 
-export async function listarNegocios(usuarioId: number): Promise<ResumenNegocio[]> {
+export async function listarNegocios(dueno: Dueno): Promise<ResumenNegocio[]> {
   const db = await getDb();
+  const c = condDueno(dueno, "n.");
   const r = await db.execute({
     sql: `SELECT n.id, n.nombre_enc, n.rubro, n.modo, n.creado_en,
             (SELECT COUNT(*) FROM motor_estudios e WHERE e.negocio_id = n.id) AS estudios,
             (SELECT e.estado FROM motor_estudios e WHERE e.negocio_id = n.id ORDER BY e.version DESC LIMIT 1) AS ultimo_estado,
             (SELECT COUNT(DISTINCT r.periodo) FROM motor_reales r WHERE r.negocio_id = n.id AND r.metrica = 'ventas') AS meses
-          FROM motor_negocios n WHERE n.usuario_id = ? ORDER BY n.id DESC`,
-    args: [usuarioId],
+          FROM motor_negocios n WHERE ${c.sql} ORDER BY n.id DESC`,
+    args: [c.arg],
   });
   return r.rows.map((f) => ({
     id: Number(f.id),
-    nombre: descifrar(String(f.nombre_enc), ctxNegocio(usuarioId)),
+    nombre: descifrar(String(f.nombre_enc), ctxNegocio(dueno)),
     rubro: String(f.rubro),
     modo: f.modo as Negocio["modo"],
     creadoEn: String(f.creado_en),
@@ -57,18 +63,20 @@ export async function listarNegocios(usuarioId: number): Promise<ResumenNegocio[
   }));
 }
 
-export async function obtenerNegocio(usuarioId: number, id: number): Promise<Negocio | null> {
+export async function obtenerNegocio(dueno: Dueno, id: number): Promise<Negocio | null> {
   const db = await getDb();
-  const r = await db.execute({ sql: "SELECT id, nombre_enc, rubro, modo, creado_en FROM motor_negocios WHERE id = ? AND usuario_id = ?", args: [id, usuarioId] });
+  const c = condDueno(dueno);
+  const r = await db.execute({ sql: `SELECT id, nombre_enc, rubro, modo, creado_en FROM motor_negocios WHERE id = ? AND ${c.sql}`, args: [id, c.arg] });
   const f = r.rows[0];
   if (!f) return null;
-  return { id: Number(f.id), nombre: descifrar(String(f.nombre_enc), ctxNegocio(usuarioId)), rubro: String(f.rubro), modo: f.modo as Negocio["modo"], creadoEn: String(f.creado_en) };
+  return { id: Number(f.id), nombre: descifrar(String(f.nombre_enc), ctxNegocio(dueno)), rubro: String(f.rubro), modo: f.modo as Negocio["modo"], creadoEn: String(f.creado_en) };
 }
 
 /** Borra el negocio y todo lo que cuelga de él (estudios, estimaciones y resultados reales). No se puede deshacer. */
-export async function eliminarNegocio(usuarioId: number, id: number): Promise<void> {
+export async function eliminarNegocio(dueno: Dueno, id: number): Promise<void> {
   const db = await getDb();
-  await db.execute({ sql: "DELETE FROM motor_negocios WHERE id = ? AND usuario_id = ?", args: [id, usuarioId] });
+  const c = condDueno(dueno);
+  await db.execute({ sql: `DELETE FROM motor_negocios WHERE id = ? AND ${c.sql}`, args: [id, c.arg] });
 }
 
 /* ---------- Resultados reales ---------- */
@@ -84,8 +92,8 @@ export async function listarReales(negocioId: number): Promise<Real[]> {
 }
 
 /** Guarda meses de resultados reales. Lo que no cambió respecto del último valor no se vuelve a guardar. Devuelve cuántos datos nuevos entraron. */
-export async function guardarReales(usuarioId: number, negocioId: number, registros: RegistroMes[], origen: "manual" | "csv"): Promise<number> {
-  if (!(await obtenerNegocio(usuarioId, negocioId))) throw new ErrorMotor("No encontré ese negocio.");
+export async function guardarReales(dueno: Dueno, negocioId: number, registros: RegistroMes[], origen: "manual" | "csv"): Promise<number> {
+  if (!(await obtenerNegocio(dueno, negocioId))) throw new ErrorMotor("No encontré ese negocio.");
   const actuales = new Map((await listarReales(negocioId)).map((r) => [`${r.metrica}|${r.periodo}`, r.valor]));
   const nuevos: { periodo: string; metrica: string; valor: number }[] = [];
   for (const reg of registros) {
@@ -169,8 +177,8 @@ export async function listarEstudios(negocioId: number): Promise<FilaEstudio[]> 
  * Calcula y guarda un estudio NUEVO (versión siguiente). Nunca modifica uno anterior. Guarda además lo que estimó mes a mes,
  * para poder compararlo con lo real cuando se cargue.
  */
-export async function guardarEstudio(usuarioId: number, negocioId: number, supuestos: SupuestosEstudio): Promise<number> {
-  if (!(await obtenerNegocio(usuarioId, negocioId))) throw new ErrorMotor("No encontré ese negocio.");
+export async function guardarEstudio(dueno: Dueno, negocioId: number, supuestos: SupuestosEstudio): Promise<number> {
+  if (!(await obtenerNegocio(dueno, negocioId))) throw new ErrorMotor("No encontré ese negocio.");
   const db = await getDb();
   const previo = (await db.execute({ sql: "SELECT COALESCE(MAX(version), 0) AS v FROM motor_estudios WHERE negocio_id = ?", args: [negocioId] })).rows[0];
   const version = Number(previo?.v ?? 0) + 1;
@@ -217,8 +225,8 @@ export async function obtenerEstudio(negocioId: number, version: number): Promis
 }
 
 /** Todo lo que el motor guarda de un negocio, para descargarlo (derecho de acceso y portabilidad). */
-export async function exportarNegocio(usuarioId: number, negocioId: number) {
-  const negocio = await obtenerNegocio(usuarioId, negocioId);
+export async function exportarNegocio(dueno: Dueno, negocioId: number) {
+  const negocio = await obtenerNegocio(dueno, negocioId);
   if (!negocio) return null;
   const versiones = await listarEstudios(negocioId);
   const estudios = (await Promise.all(versiones.map((v) => obtenerEstudio(negocioId, v.version)))).filter((e): e is EstudioCompleto => e !== null);

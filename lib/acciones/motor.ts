@@ -2,10 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requerirUsuarioMotor } from "../motor/acceso";
+import { asegurarDueno, claveDueno } from "../motor/dueno";
 import { leerSupuestos } from "../motor/entrada";
 import { MAX_BYTES_CSV, leerCsvResultados, type RegistroMes } from "../motor/importacion";
 import { leerPeriodo } from "../motor/periodos";
+import { leerEntradaRapida } from "../motor/rapido";
 import * as motor from "../motor/servicio";
 import { leerNumero } from "../inversion/simulador";
 import { permitir } from "../ratelimit";
@@ -25,19 +26,20 @@ const idDe = (fd: FormData): number => {
 };
 
 /** Frena el abuso (60 acciones cada 10 minutos por persona). */
-async function dentroDelLimite(usuarioId: number): Promise<boolean> {
-  return permitir(`motor:${usuarioId}`, 60, 600_000);
+async function dentroDelLimite(dueno: motor.Dueno): Promise<boolean> {
+  return permitir(`motor:${claveDueno(dueno)}`, 60, 600_000);
 }
 const DEMASIADAS = "Hiciste muchas acciones seguidas. Espera unos minutos y vuelve a intentar.";
 
 export async function crearNegocioAccion(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
-  const u = await requerirUsuarioMotor(BASE);
+  const u = await asegurarDueno();
+  if (u === null) return { errores: [DEMASIADAS], valores: datosDeForm(fd) };
   const valores = datosDeForm(fd);
-  if (!(await dentroDelLimite(u.id))) return { errores: [DEMASIADAS], valores };
+  if (!(await dentroDelLimite(u))) return { errores: [DEMASIADAS], valores };
   const modo = valores.modo === "existente" ? "existente" : "nuevo";
   let id: number;
   try {
-    id = await motor.crearNegocio(u.id, { nombre: valores.nombre ?? "", rubro: valores.rubro ?? "", modo });
+    id = await motor.crearNegocio(u, { nombre: valores.nombre ?? "", rubro: valores.rubro ?? "", modo });
   } catch (e) {
     if (e instanceof motor.ErrorMotor) return { errores: [e.message], valores };
     throw e;
@@ -48,14 +50,15 @@ export async function crearNegocioAccion(_prev: EstadoForm, fd: FormData): Promi
 
 export async function guardarEstudioAccion(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
   const negocioId = idDe(fd);
-  const u = await requerirUsuarioMotor(`${BASE}/${negocioId}`);
+  const u = await asegurarDueno();
+  if (u === null) return { errores: [DEMASIADAS], valores: datosDeForm(fd) };
   const valores = datosDeForm(fd);
-  if (!(await dentroDelLimite(u.id))) return { errores: [DEMASIADAS], valores };
+  if (!(await dentroDelLimite(u))) return { errores: [DEMASIADAS], valores };
   const lectura = leerSupuestos(valores);
   if (!lectura.ok) return { errores: lectura.errores, valores };
   let version: number;
   try {
-    version = await motor.guardarEstudio(u.id, negocioId, lectura.supuestos);
+    version = await motor.guardarEstudio(u, negocioId, lectura.supuestos);
   } catch (e) {
     if (e instanceof motor.ErrorMotor) return { errores: [e.message], valores };
     throw e;
@@ -64,11 +67,45 @@ export async function guardarEstudioAccion(_prev: EstadoForm, fd: FormData): Pro
   redirect(`${BASE}/${negocioId}/estudio/${version}`);
 }
 
+/**
+ * Guarda una estimación rápida como negocio + primer estudio, en un solo paso. Los números se vuelven a validar y a
+ * calcular aquí, en el servidor: lo que calculó el navegador es solo una vista previa.
+ */
+export async function guardarRapidoAccion(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  const u = await asegurarDueno();
+  if (u === null) return { errores: [DEMASIADAS], valores: datosDeForm(fd) };
+  const valores = datosDeForm(fd);
+  if (!(await dentroDelLimite(u))) return { errores: [DEMASIADAS], valores };
+  const lectura = leerEntradaRapida(valores);
+  if (!lectura.ok) return { errores: lectura.errores, valores };
+  const primero = (valores.ofreces ?? "").split(",").map((x) => x.trim()).find(Boolean);
+  const nombre = (valores.nombre ?? "").trim().slice(0, 80) || (primero ? `Negocio de ${primero}`.slice(0, 80) : "Mi negocio");
+  let negocioId: number | null = null;
+  let version: number;
+  try {
+    negocioId = await motor.crearNegocio(u, { nombre, rubro: lectura.referencia?.rubro ?? "", modo: lectura.supuestos.tipo === "existente" ? "existente" : "nuevo" });
+    version = await motor.guardarEstudio(u, negocioId, lectura.supuestos);
+  } catch (e) {
+    if (negocioId !== null) {
+      try {
+        await motor.eliminarNegocio(u, negocioId);
+      } catch (errorLimpieza) {
+        throw new AggregateError([e, errorLimpieza], "No se pudo guardar el estudio ni limpiar el negocio incompleto.", { cause: e });
+      }
+    }
+    if (e instanceof motor.ErrorMotor) return { errores: [e.message], valores };
+    throw e;
+  }
+  revalidatePath(BASE);
+  redirect(`${BASE}/${negocioId}/estudio/${version}`);
+}
+
 export async function guardarRealesManualAccion(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
   const negocioId = idDe(fd);
-  const u = await requerirUsuarioMotor(`${BASE}/${negocioId}`);
+  const u = await asegurarDueno();
+  if (u === null) return { errores: [DEMASIADAS], valores: datosDeForm(fd) };
   const valores = datosDeForm(fd);
-  if (!(await dentroDelLimite(u.id))) return { errores: [DEMASIADAS], valores };
+  if (!(await dentroDelLimite(u))) return { errores: [DEMASIADAS], valores };
   const periodo = leerPeriodo(valores.periodo ?? "");
   const errores: string[] = [];
   if (!periodo) errores.push("Indica el mes (por ejemplo 2027-03 o 03/2027).");
@@ -83,7 +120,7 @@ export async function guardarRealesManualAccion(_prev: EstadoForm, fd: FormData)
   if (periodo && reg.ventas === undefined && reg.costos_variables === undefined && reg.costos_fijos === undefined && reg.unidades === undefined) errores.push("Ingresa al menos un dato del mes.");
   if (errores.length) return { errores, valores };
   try {
-    const n = await motor.guardarReales(u.id, negocioId, [reg], "manual");
+    const n = await motor.guardarReales(u, negocioId, [reg], "manual");
     revalidatePath(`${BASE}/${negocioId}`);
     return { ...vacio, ok: n ? `Guardé ${n} ${n === 1 ? "dato" : "datos"} de ${reg.periodo}.` : `Esos datos de ${reg.periodo} ya estaban guardados: no cambió nada.` };
   } catch (e) {
@@ -94,9 +131,10 @@ export async function guardarRealesManualAccion(_prev: EstadoForm, fd: FormData)
 
 export async function importarCsvAccion(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
   const negocioId = idDe(fd);
-  const u = await requerirUsuarioMotor(`${BASE}/${negocioId}`);
+  const u = await asegurarDueno();
+  if (u === null) return { errores: [DEMASIADAS], valores: datosDeForm(fd) };
   const valores = datosDeForm(fd);
-  if (!(await dentroDelLimite(u.id))) return { errores: [DEMASIADAS], valores };
+  if (!(await dentroDelLimite(u))) return { errores: [DEMASIADAS], valores };
   let texto = (valores.csv ?? "").trim();
   const archivo = fd.get("archivo");
   if (archivo instanceof File && archivo.size > 0) {
@@ -107,7 +145,7 @@ export async function importarCsvAccion(_prev: EstadoForm, fd: FormData): Promis
   const lectura = leerCsvResultados(texto);
   if (!lectura.ok) return { errores: lectura.errores, valores: { csv: valores.csv ?? "" } };
   try {
-    const n = await motor.guardarReales(u.id, negocioId, lectura.registros, "csv");
+    const n = await motor.guardarReales(u, negocioId, lectura.registros, "csv");
     revalidatePath(`${BASE}/${negocioId}`);
     const resumen = n ? `Guardé ${n} ${n === 1 ? "dato" : "datos"} de ${lectura.registros.length} ${lectura.registros.length === 1 ? "mes" : "meses"}.` : "Esos datos ya estaban guardados: no cambió nada.";
     return { errores: [], valores: {}, ok: [resumen, ...lectura.avisos].join(" ") };
@@ -120,9 +158,10 @@ export async function importarCsvAccion(_prev: EstadoForm, fd: FormData): Promis
 /** Borra el negocio y todo lo suyo. Pide marcar la casilla de confirmación. */
 export async function eliminarNegocioAccion(fd: FormData): Promise<void> {
   const negocioId = idDe(fd);
-  const u = await requerirUsuarioMotor(`${BASE}/${negocioId}`);
+  const u = await asegurarDueno();
+  if (u === null) redirect(BASE);
   if (fd.get("confirmo") !== "si") redirect(`${BASE}/${negocioId}?error=${encodeURIComponent("Marca la casilla para confirmar que quieres borrar este negocio.")}#datos`);
-  await motor.eliminarNegocio(u.id, negocioId);
+  await motor.eliminarNegocio(u, negocioId);
   revalidatePath(BASE);
   redirect(BASE);
 }

@@ -5,7 +5,7 @@ import { Etiq } from "@/components/motor/Etiq";
 import { GraficoCaja } from "@/components/motor/GraficoCaja";
 import { ESTADOS, NOMBRE_TIPO, NOTA_ESTADOS } from "@/lib/motor/contenido";
 import { clp, fechaCreado, numero, periodoCorto, porcentaje } from "@/lib/motor/formato";
-import { requerirUsuarioMotor } from "@/lib/motor/acceso";
+import { duenoActual } from "@/lib/motor/dueno";
 import { obtenerEstudio, obtenerNegocio } from "@/lib/motor/servicio";
 import type { Etiqueta, NombreEscenario, ResumenEscenario } from "@/lib/motor/tipos";
 
@@ -27,9 +27,9 @@ const FILAS: { titulo: string; e: Etiqueta; ver: (r: ResumenEscenario) => string
 export default async function PaginaEstudio({ params }: { params: Promise<{ id: string; version: string }> }) {
   const p = await params;
   const id = Number(p.id), version = Number(p.version);
-  const u = await requerirUsuarioMotor(`/inversion/motor/${Number.isInteger(id) ? id : ""}/estudio/${Number.isInteger(version) ? version : ""}`);
-  if (!Number.isInteger(id) || id < 1 || !Number.isInteger(version) || version < 1) notFound();
-  const negocio = await obtenerNegocio(u.id, id);
+  const u = await duenoActual();
+  if (u === null || !Number.isInteger(id) || id < 1 || !Number.isInteger(version) || version < 1) notFound();
+  const negocio = await obtenerNegocio(u, id);
   if (!negocio) notFound();
   const e = await obtenerEstudio(id, version);
   if (!e) notFound();
@@ -158,7 +158,7 @@ export default async function PaginaEstudio({ params }: { params: Promise<{ id: 
             </dl>
           </details>
           <p className="mt-ayuda">
-            Algoritmo <code>{e.algoritmo}</code>. Fuente de los datos: lo que ingresaste tú; el motor no usa por ahora fuentes externas. Con los mismos supuestos y la misma versión del algoritmo, el resultado es idéntico.
+            Algoritmo <code>{e.algoritmo}</code>. Fuente de este estudio: lo que ingresaste tú. El contexto oficial del SII solo aparece en la estimación rápida y no se guarda dentro del estudio. Con los mismos supuestos y la misma versión del algoritmo, el resultado es idéntico.
             Este estudio guardó su estimación mes a mes: cuando cargues los resultados reales, se compararán con lo que realmente ocurrió.
           </p>
         </section>

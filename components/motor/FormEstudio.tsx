@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { guardarEstudioAccion, type EstadoForm } from "@/lib/acciones/motor";
 import { NOMBRE_TIPO } from "@/lib/motor/contenido";
@@ -38,6 +39,7 @@ export function FormEstudio({ negocioId, inicial, ejemplos, pistas = {} }: Props
     <form action={accion} className="mt-form mt-form-ancho" noValidate>
       <input type="hidden" name="negocioId" value={negocioId} />
       <Mensajes errores={estado.errores} />
+      <p className="mt-sugerencia">¿Poco tiempo? Solo <b>necesitas llenar las secciones 1 a 4</b>: lo demás ya viene con valores razonables y está en «Opciones avanzadas». También puedes hacer una <Link href="/inversion/motor/rapido">estimación rápida</Link> partiendo de un tipo de negocio.</p>
 
       <fieldset className="mt-grupo">
         <legend>1 · Qué estás evaluando</legend>
@@ -82,41 +84,45 @@ export function FormEstudio({ negocioId, inicial, ejemplos, pistas = {} }: Props
         <Campo nombre="rampaInicialPct" etiqueta="Ventas del primer mes" unidad="% del volumen estable" tipo="numeric" {...c} />
       </fieldset>
 
-      <fieldset className="mt-grupo">
-        <legend>5 · Cobros, pagos e impuestos</legend>
-        <Campo nombre="diasCobro" etiqueta="Días que tardas en cobrar" unidad="días" ayuda="0 si cobras al contado. Si vendes a crédito, necesitas más capital." tipo="numeric" {...c} />
-        <Campo nombre="diasPago" etiqueta="Días que tardas en pagar a proveedores" unidad="días" tipo="numeric" {...c} />
-        <Campo nombre="impuestoPct" etiqueta="Impuesto sobre el resultado positivo" unidad="%" ayuda="Si lo dejas en 0 el estudio no incluye impuestos y te lo advierte. Consulta con un contador qué corresponde." {...c} />
-        <Campo nombre="tasaDescuentoAnual" etiqueta="Tasa de descuento anual" unidad="%, opcional" ayuda="Solo si quieres el valor presente neto. Si la dejas vacía no se calcula." {...c} />
-      </fieldset>
+      <details className="mt-avanzado mt-avanzado-grande" open={estado.errores.length > 0}>
+        <summary>Opciones avanzadas <small>(cobros, impuestos, escenarios y factor de realismo; ya vienen con valores de partida)</small></summary>
+        <fieldset className="mt-grupo">
+          <legend>5 · Cobros, pagos e impuestos</legend>
+          <Campo nombre="diasCobro" etiqueta="Días que tardas en cobrar" unidad="días" ayuda="0 si cobras al contado. Si vendes a crédito, necesitas más capital." tipo="numeric" {...c} />
+          <Campo nombre="diasPago" etiqueta="Días que tardas en pagar a proveedores" unidad="días" tipo="numeric" {...c} />
+          <Campo nombre="impuestoPct" etiqueta="Impuesto sobre el resultado positivo" unidad="%" ayuda="Si lo dejas en 0 el estudio no incluye impuestos y te lo advierte. Consulta con un contador qué corresponde." {...c} />
+          <Campo nombre="tasaDescuentoAnual" etiqueta="Tasa de descuento anual" unidad="%, opcional" ayuda="Solo si quieres el valor presente neto. Si la dejas vacía no se calcula." {...c} />
+        </fieldset>
 
-      <fieldset className="mt-grupo">
-        <legend>6 · Escenarios <Etiq e="ASSUMPTION" /></legend>
-        <p className="mt-ayuda">El central usa tus datos tal cual. Aquí defines qué pasa si sale peor o mejor. Los valores de partida son supuestos genéricos, no datos de tu mercado: ajústalos si tienes información. Cada número es un porcentaje del valor central (100 = igual).</p>
-        <div className="mt-esc">
-          <div>
-            <h3>Adverso</h3>
-            <Campo nombre="advVolumen" etiqueta="Volumen de ventas" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="advPrecio" etiqueta="Precio" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="advCostoVariable" etiqueta="Costo variable" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="advCostosFijos" etiqueta="Costos fijos" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="advRetraso" etiqueta="Retraso de apertura" unidad="meses" tipo="numeric" {...c} />
+        <fieldset className="mt-grupo">
+          <legend>6 · Escenarios <Etiq e="ASSUMPTION" /></legend>
+          <p className="mt-ayuda">El central usa tus datos tal cual. Aquí defines qué pasa si sale peor o mejor. Los valores de partida son supuestos genéricos, no datos de tu mercado: ajústalos si tienes información. Cada número es un porcentaje del valor central (100 = igual).</p>
+          <div className="mt-esc">
+            <div>
+              <h3>Adverso</h3>
+              <Campo nombre="advVolumen" etiqueta="Volumen de ventas" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="advPrecio" etiqueta="Precio" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="advCostoVariable" etiqueta="Costo variable" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="advCostosFijos" etiqueta="Costos fijos" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="advRetraso" etiqueta="Retraso de apertura" unidad="meses" tipo="numeric" {...c} />
+            </div>
+            <div>
+              <h3>Favorable</h3>
+              <Campo nombre="favVolumen" etiqueta="Volumen de ventas" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="favPrecio" etiqueta="Precio" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="favCostoVariable" etiqueta="Costo variable" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="favCostosFijos" etiqueta="Costos fijos" unidad="%" tipo="numeric" {...c} />
+              <Campo nombre="favRetraso" etiqueta="Retraso de apertura" unidad="meses" tipo="numeric" {...c} />
+            </div>
           </div>
-          <div>
-            <h3>Favorable</h3>
-            <Campo nombre="favVolumen" etiqueta="Volumen de ventas" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="favPrecio" etiqueta="Precio" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="favCostoVariable" etiqueta="Costo variable" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="favCostosFijos" etiqueta="Costos fijos" unidad="%" tipo="numeric" {...c} />
-            <Campo nombre="favRetraso" etiqueta="Retraso de apertura" unidad="meses" tipo="numeric" {...c} />
-          </div>
-        </div>
-      </fieldset>
+        </fieldset>
 
-      <fieldset className="mt-grupo">
-        <legend>7 · Factor de realismo <Etiq e="ASSUMPTION" /></legend>
-        <Campo nombre="factorRealismo" etiqueta="Multiplicador del volumen en todos los escenarios" unidad="1 = sin cambio" ayuda="Entre 0,3 y 1,5. Si en estudios anteriores vendiste menos de lo estimado, puedes bajarlo para ser más realista." pista={pistas.factorRealismo} {...c} />
-      </fieldset>
+        <fieldset className="mt-grupo">
+          <legend>7 · Factor de realismo <Etiq e="ASSUMPTION" /></legend>
+          <Campo nombre="factorRealismo" etiqueta="Multiplicador del volumen en todos los escenarios" unidad="1 = sin cambio" ayuda="Entre 0,3 y 1,5. Si en estudios anteriores vendiste menos de lo estimado, puedes bajarlo para ser más realista." pista={pistas.factorRealismo} {...c} />
+        </fieldset>
+
+      </details>
 
       <button className="btn inv-btn mt-btn" type="submit" disabled={pendiente}>{pendiente ? "Calculando…" : "Calcular y guardar estudio"}</button>
       <p className="mt-ayuda">Guardar crea una versión nueva: los estudios anteriores no se modifican. El cálculo se hace en el servidor y queda registrada la versión del algoritmo.</p>

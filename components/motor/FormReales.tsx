@@ -25,7 +25,7 @@ export function FormReales({ negocioId, sugerirPeriodo }: { negocioId: number; s
         <label className="mt-campo"><span>Costos variables <small>($, lo que costó lo vendido)</small></span><input name="costos_variables" defaultValue={m.costos_variables ?? ""} inputMode="decimal" /></label>
         <label className="mt-campo"><span>Costos fijos <small>($: arriendo, sueldos, cuentas…)</small></span><input name="costos_fijos" defaultValue={m.costos_fijos ?? ""} inputMode="decimal" /></label>
         <label className="mt-campo"><span>Unidades vendidas</span><input name="unidades" defaultValue={m.unidades ?? ""} inputMode="decimal" /></label>
-        <p className="mt-ayuda">Deja vacío lo que no sepas. Un campo vacío es un dato que falta, no un cero.</p>
+        <p className="mt-ayuda">Con las ventas del mes alcanza; lo demás afina la comparación. Deja vacío lo que no sepas: un campo vacío es un dato que falta, no un cero.</p>
         <button className="btn inv-btn mt-btn" type="submit" disabled={pendienteManual}>{pendienteManual ? "Guardando…" : "Guardar mes"}</button>
       </form>
 

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "periodo": 2025,
+  "actualizacion": "2026-10",
+  "fuente": {
+    "nombre": "Servicio de Impuestos Internos",
+    "pagina": "https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html",
+    "archivo": "https://www.sii.cl/sobre_el_sii/empresas/EMPRESAS.zip"
+  },
+  "perfiles": {
+    "cafeteria": {
+      "actividadCodigo": "561000",
+      "actividadNombre": "Actividades de restaurantes y de servicio móvil de comidas",
+      "coincidencia": "relacionada",
+      "empresas": 62429,
+      "ventasAnualesUf": 226545587.2,
+      "trabajadores": 294857
+    },
+    "comida": {
+      "actividadCodigo": "561000",
+      "actividadNombre": "Actividades de restaurantes y de servicio móvil de comidas",
+      "coincidencia": "directa",
+      "empresas": 62429,
+      "ventasAnualesUf": 226545587.2,
+      "trabajadores": 294857
+    },
+    "tienda": {
+      "actividadCodigo": "471100",
+      "actividadNombre": "Venta al por menor en comercios de alimentos, bebidas o tabaco (supermercados e hipermercados)",
+      "coincidencia": "relacionada",
+      "empresas": 5708,
+      "ventasAnualesUf": 664960767.8,
+      "trabajadores": 133472
+    },
+    "online": {
+      "actividadCodigo": "479100",
+      "actividadNombre": "Venta al por menor por correo, por internet y vía telefónica",
+      "coincidencia": "directa",
+      "empresas": 18762,
+      "ventasAnualesUf": 42182600.04,
+      "trabajadores": 12347
+    },
+    "servicios": {
+      "actividadCodigo": "702000",
+      "actividadNombre": "Actividades de consultoría de gestión",
+      "coincidencia": "relacionada",
+      "empresas": 38218,
+      "ventasAnualesUf": 240743668.68,
+      "trabajadores": 88472
+    },
+    "belleza": {
+      "actividadCodigo": "960200",
+      "actividadNombre": "Peluquería y otros tratamientos de belleza",
+      "coincidencia": "directa",
+      "empresas": 19602,
+      "ventasAnualesUf": 7459721.25,
+      "trabajadores": 6059
+    },
+    "produccion": {
+      "actividadCodigo": "162200",
+      "actividadNombre": "Fabricación de partes y piezas de carpintería para edificios y construcciones",
+      "coincidencia": "relacionada",
+      "empresas": 1625,
+      "ventasAnualesUf": 6716116.84,
+      "trabajadores": 4723
+    }
+  }
+}

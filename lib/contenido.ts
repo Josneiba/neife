@@ -54,7 +54,7 @@ export const INICIO = {
 export type SeccionPortada = {
   clave: string;
   tema: "legal" | "inversion" | "propiedades";
-  icono: "balanza" | "tendencia" | "edificio";
+  icono: "balanza" | "mercado" | "propiedad";
   pregunta: string;
   texto: string;
   cta: string;
@@ -74,7 +74,7 @@ export const SECCIONES: SeccionPortada[] = [
   {
     clave: "inversion",
     tema: "inversion",
-    icono: "tendencia",
+    icono: "mercado",
     pregunta: "¿Quieres ayuda con tus inversiones?",
     texto: "Mide si tu meta es realista.",
     cta: "Inversión",
@@ -83,7 +83,7 @@ export const SECCIONES: SeccionPortada[] = [
   {
     clave: "propiedades",
     tema: "propiedades",
-    icono: "edificio",
+    icono: "propiedad",
     pregunta: "¿Administras o arriendas una propiedad?",
     texto: "Pagos, contratos y mantenciones en un solo lugar.",
     cta: "Propiedades",

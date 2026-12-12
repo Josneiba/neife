@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icono } from "@/components/Iconos";
 import { AvisoCorto } from "@/components/inversion/AvisoInversion";
 import { FormNegocio } from "@/components/motor/FormNegocio";
-import { usuarioActual } from "@/lib/auth";
+import { duenoActual } from "@/lib/motor/dueno";
 import { ESTADOS, MOTOR } from "@/lib/motor/contenido";
 import { fechaCreado } from "@/lib/motor/formato";
-import { cuentaPuedeUsarMotor } from "@/lib/motor/acceso";
 import { MAX_NEGOCIOS, listarNegocios } from "@/lib/motor/servicio";
 
 export const metadata: Metadata = {
@@ -15,9 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaMotor() {
-  const u = await usuarioActual();
-  const habilitado = !!u && cuentaPuedeUsarMotor(u.estado, u.emailVerificado);
-  const negocios = habilitado ? await listarNegocios(u.id) : [];
+  const dueno = await duenoActual();
+  const negocios = dueno !== null ? await listarNegocios(dueno) : [];
   return (
     <div className="inv-pagina mt-pagina">
       <header className="inv-hero inv-hero-land inv-hero-compacto">
@@ -29,23 +26,20 @@ export default async function PaginaMotor() {
       </header>
 
       <div className="contenedor inv-land-cuerpo">
-        {!u ? (
-          <section className="mt-tarjeta mt-acceso">
-            <Icono nombre="escudo" tam={26} />
-            <h2>Ingresa para guardar tus estudios</h2>
-            <p>El motor compara lo que estimaste con lo que realmente pasó, así que necesita guardar tus datos en tu cuenta (cifrados y privados).</p>
-            <div className="mt-acciones">
-              <Link className="btn inv-btn inv-btn-auto" href="/ingresar?siguiente=/inversion/motor">Ingresar</Link>
-              <Link className="btn inv-btn inv-btn-auto hub-sec" href="/registro">Crear cuenta</Link>
-            </div>
-          </section>
-        ) : !habilitado ? (
-          <section className="mt-tarjeta mt-acceso">
-            <h2>Verifica tu correo para usar el motor</h2>
-            <p>Para guardar datos de tu negocio necesitamos que tu cuenta esté activa y con el correo verificado.</p>
-            <Link className="btn inv-btn inv-btn-auto" href="/cuenta">Ir a mi cuenta</Link>
-          </section>
-        ) : (
+        <ul className="mt-caminos" aria-label="Cómo quieres empezar">
+          <li className="mt-camino mt-camino-principal">
+            <h2><Link href="/inversion/motor/rapido" className="hub-total">Estimación rápida</Link></h2>
+            <p>Cuenta tu idea con tus palabras, pon tus números y mira el resultado en segundos. No necesitas cuenta; muestra contexto oficial del SII separado de las referencias genéricas.</p>
+            <span className="btn inv-btn inv-btn-auto" aria-hidden="true">Empezar ahora</span>
+          </li>
+          <li className="mt-camino">
+            <h2><a href="#mt-completo" className="hub-total">Estudio completo y seguimiento</a></h2>
+            <p>Todos los datos uno por uno, escenarios editables y comparación con lo que realmente vendes. Se guarda en este navegador, sin cuenta.</p>
+            <span className="btn inv-btn inv-btn-auto hub-sec" aria-hidden="true">Ver mis negocios</span>
+          </li>
+        </ul>
+        <div id="mt-completo" />
+        {(
           <div className="mt-doble">
             <section className="mt-tarjeta" aria-labelledby="mt-mis">
               <h2 id="mt-mis">Tus negocios</h2>
@@ -80,26 +74,30 @@ export default async function PaginaMotor() {
             ) : null}
           </div>
         )}
+        <p className="mt-ayuda">No necesitas cuenta. Tus negocios quedan guardados (cifrados) y atados a este navegador: si borras las cookies, no podrás reabrirlos. Dentro de cada negocio puedes descargar una copia (JSON).</p>
 
-        <section className="mt-tarjeta" aria-labelledby="mt-como">
-          <h2 id="mt-como">Cómo funciona</h2>
-          <ol className="mt-pasos">
-            <li><b>Estudia.</b> Ingresas precio, costos, inversión y cuánto crees vender. El motor calcula tres escenarios, tu punto de equilibrio y qué supuesto pesa más.</li>
-            <li><b>Opera y registra.</b> Cada mes cargas lo que realmente vendiste y gastaste.</li>
-            <li><b>Compara y aprende.</b> El motor mide cuánto se alejó cada estimación de la realidad y te sugiere cómo corregir el próximo estudio. Tú decides si aplicarlo.</li>
-          </ol>
-        </section>
+        <details className="mt-plegable">
+          <summary>Cómo funciona, principios y lo que el motor no hace</summary>
+          <section className="mt-tarjeta" aria-labelledby="mt-como">
+            <h2 id="mt-como">Cómo funciona</h2>
+            <ol className="mt-pasos">
+              <li><b>Estudia.</b> Ingresas precio, costos, inversión y cuánto crees vender. El motor calcula tres escenarios, tu punto de equilibrio y qué supuesto pesa más.</li>
+              <li><b>Opera y registra.</b> Cada mes cargas lo que realmente vendiste y gastaste.</li>
+              <li><b>Compara y aprende.</b> El motor mide cuánto se alejó cada estimación de la realidad y te sugiere cómo corregir el próximo estudio. Tú decides si aplicarlo.</li>
+            </ol>
+          </section>
 
-        <ul className="mt-principios" aria-label="Principios del motor">
-          {MOTOR.principios.map((p) => (
-            <li key={p.titulo}><h3>{p.titulo}</h3><p>{p.texto}</p></li>
-          ))}
-        </ul>
+          <ul className="mt-principios" aria-label="Principios del motor">
+            {MOTOR.principios.map((p) => (
+              <li key={p.titulo}><h3>{p.titulo}</h3><p>{p.texto}</p></li>
+            ))}
+          </ul>
 
-        <section className="mt-tarjeta" aria-labelledby="mt-lim">
-          <h2 id="mt-lim">Lo que el motor no hace</h2>
-          <ul className="mt-vineta">{MOTOR.limites.map((l) => <li key={l}>{l}</li>)}</ul>
-        </section>
+          <section className="mt-tarjeta" aria-labelledby="mt-lim">
+            <h2 id="mt-lim">Lo que el motor no hace</h2>
+            <ul className="mt-vineta">{MOTOR.limites.map((l) => <li key={l}>{l}</li>)}</ul>
+          </section>
+        </details>
         <AvisoCorto />
         <p className="inv-volver"><Link href="/inversion">← Volver a Inversión</Link></p>
       </div>

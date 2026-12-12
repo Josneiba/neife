@@ -85,3 +85,28 @@ test("motor + base de datos: límite de negocios por persona", { skip: !HAY_BASE
     await db.execute({ sql: "DELETE FROM usuarios WHERE id = ?", args: [u] });
   }
 });
+
+test("motor + base de datos: visitantes sin cuenta, aislados entre sí y de las cuentas", { skip: !HAY_BASE && "sin DATABASE_URL" }, async () => {
+  const { getDb } = await import("../lib/db");
+  const S = await import("../lib/motor/servicio");
+  const { SUPUESTOS_INICIALES } = await import("../lib/motor/entrada");
+  const db = await getDb();
+  const v1 = { visitante: "11111111-1111-4111-8111-111111111111" };
+  const v2 = { visitante: "22222222-2222-4222-8222-222222222222" };
+  try {
+    const id = await S.crearNegocio(v1, { nombre: "Cafetería Luna", rubro: "", modo: "nuevo" });
+    assert.equal((await S.obtenerNegocio(v1, id))?.nombre, "Cafetería Luna");
+    assert.equal(await S.obtenerNegocio(v2, id), null);
+    assert.deepEqual(await S.listarNegocios(v2), []);
+    assert.equal(await S.obtenerNegocio(1, id), null);
+    await assert.rejects(() => S.guardarEstudio(v2, id, SUPUESTOS_INICIALES), /No encontré/);
+    assert.equal(await S.guardarEstudio(v1, id, SUPUESTOS_INICIALES), 1);
+    assert.equal((await S.exportarNegocio(v1, id))?.estudios.length, 1);
+    await S.eliminarNegocio(v2, id);
+    assert.ok(await S.obtenerNegocio(v1, id));
+    await S.eliminarNegocio(v1, id);
+    assert.equal(await S.obtenerNegocio(v1, id), null);
+  } finally {
+    await db.execute({ sql: "DELETE FROM motor_negocios WHERE visitante IN (?, ?)", args: [v1.visitante, v2.visitante] });
+  }
+});

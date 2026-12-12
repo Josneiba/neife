@@ -31,6 +31,13 @@ const RUTAS = {
   actualizar: "M23 4v6h-6 M1 20v-6h6 M3.51 9a9 9 0 0 1 14.85-3.36L23 10 M1 14l4.64 4.36A9 9 0 0 0 20.49 15",
   balanza: "M12 3v18 M7 21h10 M5 7h14 M5 7l-3 8a4 4 0 0 0 6 0z M19 7l-3 8a4 4 0 0 0 6 0z",
   tendencia: "M3 17l6-6 4 4 8-8 M14 7h7v7",
+  mercado: "M3 3v18h18 M6 17l4-5 4 2 6-8 M17 6h3v3",
+  objetivo: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M12 12l8-8 M16 4h4v4",
+  negocio: "M8 7V5a4 4 0 0 1 8 0v2 M3 7h18v13H3z M3 12h18 M10 12v2h4v-2",
+  fundamentos: "M6 3h9l3 3v15H6z M15 3v4h4 M9 18v-3 M12 18v-6 M15 18v-4",
+  globo: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2c2.5 2.8 4 6.1 4 10s-1.5 7.2-4 10 M12 2c-2.5 2.8-4 6.1-4 10s1.5 7.2 4 10",
+  comercio: "M3 5h12v11H3z M15 9h4l2 3v4h-6z M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  propiedad: "M3 21h18 M5 21V9l7-5 7 5v12 M9 21v-6h6v6 M8 10h.01 M16 10h.01",
   edificio: "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2 M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2 M10 6h4 M10 10h4 M10 14h4 M10 18h4",
   menu: "M3 6h18 M3 12h18 M3 18h18",
   copiar: "M9 9h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
@@ -47,7 +54,7 @@ export function Icono({ nombre, tam = 18, className }: { nombre: NombreIcono; ta
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth="1.65"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

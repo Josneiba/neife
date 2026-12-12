@@ -9,7 +9,7 @@ import { ESTADOS, NOMBRE_METRICA, NOMBRE_TIPO } from "@/lib/motor/contenido";
 import { diagnosticar } from "@/lib/motor/diagnostico";
 import { clp, conSigno, fechaCreado, numero, periodoCorto, porcentaje } from "@/lib/motor/formato";
 import { periodoDe, sumarMeses } from "@/lib/motor/periodos";
-import { requerirUsuarioMotor } from "@/lib/motor/acceso";
+import { duenoActual } from "@/lib/motor/dueno";
 import { aprendizajeDe, listarEstudios, listarReales, obtenerNegocio } from "@/lib/motor/servicio";
 import type { MetricaPrediccion } from "@/lib/motor/tipos";
 
@@ -20,9 +20,9 @@ const fmtMetrica = (m: MetricaPrediccion, v: number) => (m === "unidades" ? nume
 
 export default async function PaginaNegocio({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const id = Number((await params).id);
-  const u = await requerirUsuarioMotor(`/inversion/motor/${Number.isInteger(id) ? id : ""}`);
-  if (!Number.isInteger(id) || id < 1) notFound();
-  const negocio = await obtenerNegocio(u.id, id);
+  const u = await duenoActual();
+  if (u === null || !Number.isInteger(id) || id < 1) notFound();
+  const negocio = await obtenerNegocio(u, id);
   if (!negocio) notFound();
   const [estudios, reales, ap, sp] = await Promise.all([listarEstudios(id), listarReales(id), aprendizajeDe(id), searchParams]);
   const diag = diagnosticar(reales);

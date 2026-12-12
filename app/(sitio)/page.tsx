@@ -17,9 +17,6 @@ export default function Inicio() {
           <Icono nombre={s.icono} tam={40} />
           <h2>{s.pregunta}</h2>
           <p>{s.texto}</p>
-          <span className={`btn mitad-cta ${s.tema === "inversion" ? "btn-inversion" : s.tema === "propiedades" ? "btn-propiedades" : "btn-primario"}`} aria-hidden="true">
-            {s.cta} <Icono nombre="flecha" tam={16} />
-          </span>
         </Link>
       ))}
     </section>

@@ -37,11 +37,11 @@ export const MOTOR = {
     { titulo: "Aprende de lo real", texto: "Cada estudio guarda lo que estimó mes a mes. Cuando cargas tus resultados reales, el motor mide cuánto se equivocó y te sugiere cómo corregir el siguiente estudio." },
     { titulo: "Sin promesas", texto: "El resultado es el estado de la evidencia, no una probabilidad de éxito. Si los datos no alcanzan, el motor lo dice." },
     { titulo: "Todo se puede revisar", texto: "Cada cifra indica si es un dato tuyo, un cálculo, una proyección o un supuesto. Cada estudio guarda su versión del algoritmo y no se sobrescribe." },
-    { titulo: "Datos tuyos y privados", texto: "Se guardan cifrados en tu cuenta, no se comparten ni se usan para entrenar nada con otras personas, y puedes descargarlos o borrarlos cuando quieras." },
+    { titulo: "Datos tuyos y privados", texto: "Se guardan cifrados y atados a tu cuenta o, si no tienes, a este navegador. No se comparten ni se usan para entrenar nada con otras personas, y puedes descargarlos o borrarlos cuando quieras." },
   ],
   limites: [
     "No conoce las ventas de tus competidores ni tu participación de mercado.",
-    "No usa por ahora fuentes externas (INE, SII, mapas): trabaja con los números que tú ingresas.",
+    "La estimación rápida muestra contexto oficial del SII; no mide utilidad, margen ni probabilidad de éxito.",
     "No incluye inflación, mermas ni financiamiento externo, y los impuestos solo si los indicas.",
     "No reemplaza a un contador ni a un asesor financiero.",
   ],

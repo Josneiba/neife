@@ -5,16 +5,16 @@ import { FormEstudio } from "@/components/motor/FormEstudio";
 import { SUPUESTOS_INICIALES, aCamposFormulario } from "@/lib/motor/entrada";
 import { clp, numero } from "@/lib/motor/formato";
 import { periodoDe, sumarMeses } from "@/lib/motor/periodos";
-import { requerirUsuarioMotor } from "@/lib/motor/acceso";
+import { duenoActual } from "@/lib/motor/dueno";
 import { aprendizajeDe, listarEstudios, listarReales, obtenerEstudio, obtenerNegocio } from "@/lib/motor/servicio";
 
 export const metadata: Metadata = { title: "Nuevo estudio · Motor de negocios", robots: { index: false, follow: false } };
 
 export default async function PaginaNuevoEstudio({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ desde?: string }> }) {
   const id = Number((await params).id);
-  const u = await requerirUsuarioMotor(`/inversion/motor/${Number.isInteger(id) ? id : ""}/estudio/nuevo`);
-  if (!Number.isInteger(id) || id < 1) notFound();
-  const negocio = await obtenerNegocio(u.id, id);
+  const u = await duenoActual();
+  if (u === null || !Number.isInteger(id) || id < 1) notFound();
+  const negocio = await obtenerNegocio(u, id);
   if (!negocio) notFound();
   const sp = await searchParams;
   const [versiones, ap, reales] = await Promise.all([listarEstudios(id), aprendizajeDe(id), listarReales(id)]);

@@ -6,7 +6,13 @@ La portada `/` presenta dos entradas independientes: casos legales e inversión.
 
 El motor evalúa negocios con escenarios, punto de equilibrio, caja y sensibilidad; permite registrar resultados reales y comparar cada mes con las estimaciones previas. Los estudios se versionan y las comparaciones generan hipótesis y sugerencias, no recomendaciones ni garantías.
 
-Su uso requiere una cuenta activa con correo verificado. Los nombres, supuestos y resultados calculados de los estudios se cifran con `DATA_ENCRYPTION_KEY`; los resultados reales se guardan en tablas privadas, accesibles solo desde el servidor. Todos los datos quedan asociados a la cuenta. Las tablas `motor_negocios`, `motor_estudios`, `motor_predicciones` y `motor_reales` se crean con `prisma/migrations/20261206000000_motor_negocios`. Antes de usar el motor en un entorno local, aplica las migraciones con `npm run db:migrate`; el script de producción `npm run build` también las despliega.
+La estimación rápida de `/inversion/motor/rapido` permite describir una idea y corregir el análisis que se hace en el navegador. Esa descripción y los productos ofrecidos no se envían al servidor, ni siquiera al guardar. Solo se guardan las cifras del estudio, el rubro seleccionado y el nombre escrito. Los perfiles de cafetería, comercio y otros siguen siendo ejemplos ilustrativos codificados, no promedios provenientes de estadísticas o estudios de mercado. Cuando se elige uno, la pantalla puede mostrar además contexto oficial del SII para Chile: número de empresas, ventas anuales tributarias y trabajadores dependientes del año comercial 2025. Estos indicadores describen escala sectorial, no utilidad, margen, costo unitario, precio ni probabilidad de éxito. Las ventas anuales del SII son un cálculo tributario que puede no representar el valor económico real.
+
+El contexto SII se versiona en `data/motor/sii-2025.json`, se valida al cargar y se muestra con la actividad, el nivel de coincidencia y el enlace a la página/archivo oficial. Si el mapeo es aproximado, se indica. Para evaluar rentabilidad, reemplaza cada supuesto con cotizaciones, ventas de prueba, contratos y gastos comprobables del lugar y fecha específicos; el motor solo puede recomendar una conclusión cuando esos datos propios respaldan la demanda.
+
+La sección `/inversion/oportunidades` detecta señales recientes en noticias públicas de Google Noticias para Chile. La coincidencia es determinista, no una predicción: cada titular debe cumplir una regla de tema y condición. Si la consulta específica no encuentra señal, se prueba una consulta alternativa más simple y se combinan los resultados; las fuentes extranjeras y las noticias sin vínculo verificable con Chile se descartan. La cobertura actual reúne 22 oportunidades; 12 pueden iniciarse con herramientas propias. Las páginas detalladas muestran la noticia, el fundamento, a quién va dirigido y una evidencia reciente de interés. Los clientes concretos quedan visibles; dónde buscar, canales y prueba de captación quedan en un bloque desplegable para no ocupar demasiado espacio. No se inventan nombres ni correos: el usuario debe usar los contactos oficiales de las fuentes y confirmar identidad/vigencia. Los filtros permiten limitar por presupuesto máximo, habilidad que tiene la persona y oportunidades que pueden iniciarse con herramientas propias. “Sin capital” no elimina costos de constitución, permisos o formación; la pantalla recomienda la opción de postulación a fondos y concursos como una idea a validar, no como una receta. Se muestran servicios estatales de orientación gratuita cuando corresponden, con advertencia de que no todos los trámites, cursos o permisos son gratuitos. Las cifras de oportunidad son genéricas y no reemplazan cotizaciones. El usuario puede abrir la estimación rápida con esas cifras como sugerencias; nada se aplica solo.
+
+El motor funciona sin cuenta. Si no hay sesión, crea una cookie firmada con un identificador aleatorio y los negocios quedan atados a ese navegador; si borras las cookies no podrás reabrirlos. Una cuenta activa con correo verificado conserva sus negocios asociados a la cuenta. Los nombres, supuestos y resultados calculados se cifran con `DATA_ENCRYPTION_KEY`; los resultados reales quedan en tablas privadas. Las tablas `motor_negocios`, `motor_estudios`, `motor_predicciones` y `motor_reales` se crean con `prisma/migrations/20261206000000_motor_negocios`; `prisma/migrations/20261211000000_motor_visitantes` permite propietarios sin cuenta. Antes de usar el motor en un entorno local, aplica las migraciones con `npm run db:migrate`; el script de producción `npm run build` también las despliega.
 
 ## Cómo está armado (y por qué)
 
@@ -27,6 +33,8 @@ python3 export_neife.py  ──►  data/inversion/snapshot.json  ──►  lib
 - `/inversion`: landing educativa con acceso al simulador y al motor de negocios.
 - `/inversion/simulador`: simulador y resultados.
 - `/inversion/motor`: lista de negocios y creación de nuevos.
+- `/inversion/motor/rapido`: estimación local en el navegador, análisis editable de la idea, referencias ilustrativas y contexto oficial del SII para Chile.
+- `/inversion/oportunidades`: señales recientes en noticias públicas y oportunidades de negocio con cifras de referencia.
 - `/inversion/motor/[id]`: estudios, carga CSV/manual de resultados reales, diagnóstico, aprendizaje y exportación/eliminación de datos.
 - `/inversion/motor/[id]/estudio/nuevo` y `/inversion/motor/[id]/estudio/[version]`: creación y consulta de estudios versionados.
 
@@ -80,6 +88,8 @@ cd goal-investor && python3 -m unittest tests.test_neife_export   # 8 pruebas de
 | `lib/acciones/motor.ts`, `app/api/inversion/motor/` | acciones y exportación privada de datos |
 | `prisma/migrations/20261206000000_motor_negocios/` | tablas privadas del motor |
 | `tests/motor.test.ts`, `tests/motor-db.test.ts` | pruebas de cálculos e integración con PostgreSQL |
+| `app/(sitio)/inversion/motor/rapido/`, `components/motor/EstimadorRapido.tsx`, `lib/motor/{idea,rapido,estadisticas}.ts`, `data/motor/sii-2025.json` | estimación rápida con ejemplos ilustrativos y contexto oficial SII versionado |
+| `app/(sitio)/inversion/oportunidades/`, `components/oportunidades/`, `lib/oportunidades/`, `app/api/inversion/oportunidades/` | oportunidades de negocio con señal de noticias, economía de referencia y detalle |
 
 | Modificado | Cambio |
 |---|---|
