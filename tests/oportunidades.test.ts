@@ -5,7 +5,10 @@ import { PLANTILLAS, plantillaPorId } from "../lib/oportunidades/plantillas";
 import { evaluarSenal, titularCoincide } from "../lib/oportunidades/senales";
 import { economiaDe, rangoInversion } from "../lib/oportunidades/economia";
 import { filtrarOportunidades } from "../lib/oportunidades/filtros";
+import { clp, numero } from "../lib/motor/formato";
 import { canalesCaptacion, clientesObjetivo } from "../lib/oportunidades/captacion";
+import { planEmprender, textoUmbral, type InsumoPlan } from "../lib/oportunidades/plan";
+import { generarPlanEmprenderPdf } from "../lib/oportunidades/plan-pdf";
 
 const AHORA = Date.UTC(2026, 11, 11);
 const DIA = 86_400_000;
@@ -14,8 +17,9 @@ const insumos = plantillaPorId("insumos-criticos")!;
 
 test("plantillas: ids únicos, regex válidas y rangos de inversión ordenados", () => {
   assert.equal(new Set(PLANTILLAS.map((p) => p.id)).size, PLANTILLAS.length);
-  assert.ok(PLANTILLAS.length >= 20, "debe haber al menos 20 oportunidades");
+  assert.ok(PLANTILLAS.length >= 30, "debe haber al menos 30 oportunidades");
   assert.ok(PLANTILLAS.filter((p) => p.inicioSinCapital).length >= 10, "debe haber al menos 10 opciones sin capital");
+  assert.ok(PLANTILLAS.some((p) => p.id === "cultivos-cosechas" && p.nombre.includes("Cultivos")), "debe existir oportunidad adaptable de cultivos");
   for (const p of PLANTILLAS) {
     assert.doesNotThrow(() => titularCoincide(p, "prueba"), p.id);
     const r = rangoInversion(p);
@@ -23,8 +27,67 @@ test("plantillas: ids únicos, regex válidas y rangos de inversión ordenados",
     assert.ok(p.fuentes.length >= 1 && p.validar.length >= 1 && p.riesgos.length >= 1, `${p.id}: contenido`);
     assert.ok(p.habilidades.length >= 3, `${p.id}: habilidades`);
     assert.ok(p.captacion.length >= 20, `${p.id}: captación`);
+    assert.ok(p.tipo === "producto" || p.tipo === "mixto" || p.tipo === "servicio", `${p.id}: tipo`);
     assert.equal(typeof p.inicioSinCapital, "boolean", `${p.id}: inicio sin capital`);
   }
+});
+
+function insumoDe(id: string, equilibrio: number | null = 4): InsumoPlan {
+  const p = plantillaPorId(id)!;
+  const e = economiaDe(p, new Date(AHORA));
+  return {
+    id: p.id,
+    nombre: p.nombre,
+    porQue: p.porQue,
+    queHacer: p.queHacer,
+    captacion: p.captacion,
+    clientes: clientesObjetivo(p.quienCompra),
+    canales: canalesCaptacion(p),
+    permisoClave: p.permisos[0] ?? "Inicio de actividades en el SII.",
+    precio: p.modelo.precio,
+    equilibrio,
+    unidadPlural: p.modelo.unidadPlural,
+    capitalTotal: e.capitalTotal,
+    inicioSinCapital: p.inicioSinCapital,
+    hrefRentable: `/inversion/motor/rapido?oportunidad=${p.id}`,
+  };
+}
+
+test("plan de emprender: cinco pasos, consultas antes de constituir y umbral de rentabilidad", () => {
+  for (const p of PLANTILLAS) {
+    const plan = planEmprender(insumoDe(p.id));
+    assert.equal(plan.pasos.length, 5, p.id);
+    assert.deepEqual(plan.pasos.map((x) => x.id), ["necesidad", "consultas", "numeros", "prueba", "constituir"], p.id);
+    assert.ok(plan.pasos.every((x) => x.acciones.length === 3 && x.texto.length > 40), p.id);
+    assert.ok(plan.pasos.every((x) => x.criterio.length > 20 && x.decision.length > 20), p.id);
+    const ids = plan.pasos.flatMap((x) => x.acciones.map((a) => a.id));
+    assert.equal(new Set(ids).size, ids.length, p.id);
+    const texto = JSON.stringify(plan);
+    assert.equal(texto.includes("@"), false, p.id);
+    assert.ok(plan.pasos[1]?.texto.includes(clientesObjetivo(p.quienCompra)[0] ?? ""), p.id);
+    assert.equal(plan.pasos[2]?.enlace?.href, `/inversion/motor/rapido?oportunidad=${p.id}`, p.id);
+    assert.equal(plan.pasos[4]?.enlace?.externo, true, p.id);
+    assert.match(plan.pasos[4]?.enlace?.href ?? "", /^https:\/\/www\.sii\.cl\//, p.id);
+  }
+  const sinMargen = planEmprender(insumoDe("gestion-redes-pymes", null));
+  assert.match(textoUmbral(insumoDe("gestion-redes-pymes", null)), /no alcanza a pagar los gastos fijos/);
+  assert.match(sinMargen.pasos[2]?.texto ?? "", /no alcanza a pagar los gastos fijos/);
+  const redes = plantillaPorId("gestion-redes-pymes")!;
+  const conUmbral = textoUmbral(insumoDe(redes.id, 6));
+  assert.ok(conUmbral.includes(`${numero(6)} ${redes.modelo.unidadPlural}`));
+  assert.ok(conUmbral.includes(clp(redes.modelo.precio)));
+});
+
+test("plan de emprender: el PDF contiene los cinco pasos y el progreso", async () => {
+  const plan = planEmprender(insumoDe("gestion-redes-pymes"));
+  const pdf = await generarPlanEmprenderPdf({
+    plan,
+    marcas: [plan.pasos[0].acciones[0].id],
+    notas: { llamadas: "Tres conversaciones realizadas." },
+    fecha: "12 de diciembre de 2026",
+  });
+  assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
+  assert.ok(pdf.length > 1500);
 });
 
 test("captación: genera clientes y canales sin inventar contactos", () => {
@@ -104,9 +167,12 @@ test("filtros: presupuesto, sin capital y habilidad se combinan sin inventar res
     habilidades: p.habilidades,
     inicioSinCapital: p.inicioSinCapital,
   }));
-  const r = filtrarOportunidades(base, { categoria: "", presupuestoMax: 5_000_000, sinCapital: true, habilidad: "Organización" });
+  const r = filtrarOportunidades(base, { categoria: "", presupuestoMax: 5_000_000, sinCapital: true, habilidad: "Organización", fuerza: "" });
   assert.ok(r.length >= 1);
   assert.ok(r.every((o) => o.inversionTipica <= 5_000_000 && o.inicioSinCapital && o.habilidades.includes("Organización")));
+  const fuerte = filtrarOportunidades(base.map((o) => ({ ...o, fuerza: "alta" as const })), { categoria: "", presupuestoMax: null, sinCapital: false, habilidad: "", fuerza: "alta" });
+  assert.equal(fuerte.length, base.length);
+  assert.equal(filtrarOportunidades(base.map((o) => ({ ...o, fuerza: "alta" as const })), { categoria: "", presupuestoMax: null, sinCapital: false, habilidad: "", fuerza: "media" }).length, 0);
 });
 
 test("fuentes: sin red no se inventan noticias", async () => {

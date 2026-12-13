@@ -9,6 +9,7 @@ import { clp, numero } from "@/lib/motor/formato";
 import { canalesCaptacion, clientesObjetivo } from "@/lib/oportunidades/captacion";
 import { economiaDe } from "@/lib/oportunidades/economia";
 import { senalDe } from "@/lib/oportunidades/fuentes";
+import { insumoPlanDe, textoUmbral } from "@/lib/oportunidades/plan";
 import { PLANTILLAS, plantillaPorId } from "@/lib/oportunidades/plantillas";
 import { NOMBRE_FUERZA } from "@/lib/oportunidades/senales";
 
@@ -55,6 +56,9 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
   const idea = `/inversion/motor/rapido?oportunidad=${p.id}`;
   const objetivos = clientesObjetivo(p.quienCompra);
   const canales = canalesCaptacion(p);
+  const equilibrio = central.beUnidades === null ? null : Math.ceil(central.beUnidades);
+  const insumo = insumoPlanDe(p, e);
+  const emprender = `/inversion/oportunidades/${p.id}/emprender`;
 
   return (
     <div className="inv-pagina mt-pagina">
@@ -67,6 +71,10 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
       </header>
 
       <div className="contenedor inv-land-cuerpo op-detalle">
+        <div className="op-emprender-inicio">
+          <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>
+          <p className="mt-ayuda">Abre una página separada con cinco decisiones, seguimiento y descarga PDF.</p>
+        </div>
         <section className="mt-tarjeta" aria-labelledby="op-1">
           <h2 id="op-1">1 · Por qué se necesita ahora <span className={`op-fuerza op-fuerza-${senal.fuerza}`}>{NOMBRE_FUERZA[senal.fuerza]}</span></h2>
           {senal.noticias.length ? (
@@ -87,13 +95,14 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
             <p className="mt-aviso">{fuenteDisponible ? "No encontré noticias recientes que apunten a esta necesidad. Aparece como idea de referencia, sin señal actual: antes de avanzar, verifica por tu cuenta si hoy existe la demanda." : "No pude consultar las noticias ahora, así que no sé si hoy hay señal. Aparece como idea de referencia; vuelve a intentar en unos minutos."}</p>
           )}
           <p><Etiq e="DERIVED" /> <b>Cómo se conecta con una necesidad:</b> {p.porQue}</p>
-          <p className="mt-ayuda">Esto es una hipótesis a validar, no un hecho: las noticias muestran qué está pasando, y la conexión con una oportunidad es una inferencia. Los titulares los encuentra una regla automática; léelos completos antes de decidir.{actualizado ? <> Noticias consultadas <HaceTiempo desde={actualizado} />.</> : null}</p>
+          <p className="mt-ayuda">Las noticias muestran qué está pasando. La conexión con una oportunidad es una inferencia para comprobar con personas reales, en el plan de emprender. Los titulares los encuentra una regla automática; léelos completos antes de decidir.{actualizado ? <> Noticias consultadas <HaceTiempo desde={actualizado} />.</> : null}</p>
         </section>
 
         <section className="mt-tarjeta" aria-labelledby="op-2">
-          <h2 id="op-2">2 · A quién va dirigido</h2>
-          <p className="op-clientes-intro">Estos son los tipos de clientes que podrían necesitarlo:</p>
+          <h2 id="op-2">2 · A quién vas a buscar</h2>
+          <p className="op-clientes-intro">Estos son los clientes a los que puedes llamar o escribir, antes de constituir la empresa:</p>
           <ul className="op-clientes">{objetivos.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p><b>Primera prueba:</b> {p.captacion}</p>
           {senal.noticias[0] ? (
             <p className="op-evidencia-cliente">
               <b>Señal reciente que respalda la necesidad:</b>{" "}
@@ -128,16 +137,17 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
         </section>
 
         <section className="mt-tarjeta" aria-labelledby="op-3">
-          <h2 id="op-3">3 · En qué consistiría</h2>
+          <h2 id="op-3">3 · Qué le ofrecerías</h2>
           <p>{p.queHacer}</p>
+          <p className="mt-ayuda">Esta es la primera oferta, la que puedes probar con un cliente. La empresa completa viene después, si alguien la quiere y los números cierran.</p>
           <h3 className="mt-subtitulo">Habilidades que necesitas</h3>
           <ul className="mt-vineta">{p.habilidades.map((h) => <li key={h}>{h}</li>)}</ul>
           {p.inicioSinCapital ? <p className="mt-ayuda"><b>Inicio sin capital:</b> puedes empezar usando herramientas propias; todavía hay costos de constitución, permisos, formación o materiales.</p> : null}
         </section>
 
         <section className="mt-tarjeta" aria-labelledby="op-4">
-          <h2 id="op-4">4 · Inversión y preparación</h2>
-          <p className="mt-ayuda">Son cifras de referencia para ordenar la idea, no precios reales ni cotizaciones. Reemplázalas por presupuestos reales de tu zona antes de decidir.</p>
+          <h2 id="op-4">4 · Qué tendrías que invertir</h2>
+          <p className="mt-ayuda">Son cifras de referencia para saber qué preguntar: cuánto pagarían y cuántos te comprarían. Reemplázalas con presupuestos de tu zona. Si las respuestas no alcanzan el punto de equilibrio del paso 5, todavía no corresponde constituir.</p>
           <div className="mt-tabla-scroll">
             <table className="mt-tabla">
               <caption className="mt-sr">Desglose de la inversión inicial</caption>
@@ -166,7 +176,8 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
             <ul className="mt-vineta">{p.riesgos.map((x) => <li key={x}>{x}</li>)}</ul>
           </details>
           <details className="mt-avanzado">
-            <summary>Primeros pasos para validar y fuentes oficiales</summary>
+            <summary>Comprobaciones extra y fuentes oficiales</summary>
+            <p className="mt-ayuda">El orden para empezar está en el plan de emprender. Aquí queda material de apoyo.</p>
             <ol className="mt-vineta op-pasos">{p.validar.map((x) => <li key={x}>{x}</li>)}</ol>
             <h3 className="mt-subtitulo">Fuentes oficiales</h3>
             <ul className="mt-vineta">
@@ -188,20 +199,19 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
 
         <section className="mt-tarjeta op-cta" aria-labelledby="op-5">
           <h2 id="op-5">5 · ¿Es rentable para ti?</h2>
-          <p>La noticia no decide la rentabilidad. Reemplaza los valores de referencia con tus cotizaciones, costos, ventas reales y demanda comprobada.</p>
+          <p>La noticia no decide la rentabilidad. Estos números sirven para decidir si sigues, cuando los compares con lo que te digan los clientes del paso 2.</p>
+          <p><Etiq e="ASSUMPTION" /> {textoUmbral(insumo)} {equilibrio === null ? "Mientras tus costos reales no dejen margen para los gastos fijos, constituir la empresa puede esperar." : "Si en las conversaciones nadie pagaría cerca de ese precio, o no aparece ese volumen, los números no cierran y constituir la empresa puede esperar."}</p>
           <ul className="op-cta-resumen">
             <li><small>Ganancia mensual de referencia</small><b>{clp(e.gananciaMensual)}</b></li>
             <li><small>Dinero total necesario</small><b>{clp(e.capitalTotal)}</b></li>
             <li><small>Recuperas la inversión</small><b>{meses(e.mesesRecuperacion, s.horizonteMeses)}</b></li>
           </ul>
-          <ol className="mt-vineta op-cta-pasos">
-            <li>Reemplaza inversión, precio, costos y ventas con tus datos.</li>
-            <li>Confirma demanda real antes de confiar en el volumen.</li>
-            <li>Compara punto de equilibrio, escenarios y caja disponible.</li>
-          </ol>
-          <Link className="btn inv-btn inv-btn-auto" href={idea}>Evaluar mi rentabilidad con mis números</Link>
+          <div className="op-emprender-acciones">
+            <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>
+            <Link className="btn inv-btn inv-btn-auto" href={idea}>Evaluar mi rentabilidad con mis números</Link>
+          </div>
           <details className="mt-avanzado">
-            <summary>Ver escenarios y supuestos de rentabilidad <Etiq e="FORECAST" /></summary>
+            <summary>Ver los fundamentos de estos números <Etiq e="FORECAST" /></summary>
             <div className={`mt-veredicto mt-veredicto-${est.tono}`}>
               <p className="mt-sobre">Estado de la evidencia</p>
               <h3>{est.titulo}</h3>

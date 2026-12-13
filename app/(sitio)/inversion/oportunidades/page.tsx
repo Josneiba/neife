@@ -15,7 +15,7 @@ export default function PaginaOportunidades() {
         <div className="contenedor">
           <p className="sala-kicker">Inversión · Oportunidades</p>
           <h1>Qué se necesita ahora en Chile</h1>
-          <p className="inv-bajada">Leemos noticias recientes y detectamos qué negocios o servicios se están haciendo necesarios. Toca una para ver el fundamento, cuánto hay que invertir y qué rentabilidad podría tener.</p>
+          <p className="inv-bajada">Leemos noticias recientes y detectamos qué negocios o servicios se están haciendo necesarios. Toca una para ver a quién le venderías, si los números de referencia cierran y cómo empezar a comprobarlo.</p>
         </div>
       </header>
       <div className="contenedor inv-land-cuerpo">

@@ -7,6 +7,7 @@ import { useAhora } from "@/components/inversion/useNoticias";
 import { clp } from "@/lib/motor/formato";
 import { filtrarOportunidades } from "@/lib/oportunidades/filtros";
 import { NOMBRE_FUERZA } from "@/lib/oportunidades/senales";
+import type { FuerzaSenal } from "@/lib/oportunidades/senales";
 import type { PanoramaOportunidades, ResumenOportunidad } from "@/lib/oportunidades/fuentes";
 
 type Estado = { cargando: boolean; actualizando: boolean; datos: PanoramaOportunidades | null; fallo: boolean };
@@ -62,7 +63,7 @@ function Tarjeta({ o, ahora }: { o: ResumenOportunidad; ahora: number }) {
         <div><dt>Ganancia mensual estable*</dt><dd>{clp(o.gananciaMensual)}</dd></div>
         <div><dt>Recuperas en*</dt><dd>{o.mesesRecuperacion === null ? "Más de 2 años" : `${o.mesesRecuperacion} meses`}</dd></div>
       </dl>
-      <span className="btn inv-btn inv-btn-auto op-ver" aria-hidden="true">Ver fundamento y números</span>
+      <span className="btn inv-btn inv-btn-auto op-ver" aria-hidden="true">Ver fundamento y cómo empezar</span>
     </li>
   );
 }
@@ -78,6 +79,7 @@ export function ListaOportunidades() {
   const [presupuesto, setPresupuesto] = useState("");
   const [sinCapital, setSinCapital] = useState(false);
   const [habilidad, setHabilidad] = useState("");
+  const [fuerza, setFuerza] = useState<FuerzaSenal | "">("");
   const vivo = useRef(true);
   useEffect(() => {
     vivo.current = true;
@@ -109,16 +111,17 @@ export function ListaOportunidades() {
   const habilidades = useMemo(() => [...new Set(todas.flatMap((o) => o.habilidades))].sort(), [todas]);
   const numeroPresupuesto = Number(presupuesto);
   const presupuestoMax = presupuesto.trim() === "" || !Number.isFinite(numeroPresupuesto) ? null : numeroPresupuesto;
-  const visibles = filtrarOportunidades(todas, { categoria, presupuestoMax, sinCapital, habilidad });
+  const visibles = filtrarOportunidades(todas, { categoria, presupuestoMax, sinCapital, habilidad, fuerza });
   const conSenal = visibles.filter((o) => o.fuerza !== "ninguna");
   const sinSenal = visibles.filter((o) => o.fuerza === "ninguna");
   const sinFuente = !!estado.datos && estado.datos.conDatos === 0;
-  const filtrosActivos = !!categoria || !!presupuesto || sinCapital || !!habilidad;
+  const filtrosActivos = !!categoria || !!presupuesto || sinCapital || !!habilidad || !!fuerza;
   const limpiarFiltros = () => {
     setCategoria("");
     setPresupuesto("");
     setSinCapital(false);
     setHabilidad("");
+    setFuerza("");
   };
 
   return (
@@ -142,6 +145,15 @@ export function ListaOportunidades() {
                 {habilidades.map((h) => <option key={h} value={h}>{h}</option>)}
               </select>
             </label>
+            <label className="op-filtro">
+              <span>Fuerza de la señal</span>
+              <select value={fuerza} onChange={(e) => setFuerza(e.target.value as FuerzaSenal | "")}>
+                <option value="">Todas las señales</option>
+                <option value="alta">Señal fuerte</option>
+                <option value="media">Señal moderada</option>
+                <option value="baja">Señal débil</option>
+              </select>
+            </label>
             <button type="button" className="pan-chip op-sin-capital" aria-pressed={sinCapital} onClick={() => setSinCapital((v) => !v)}>Sin capital inicial</button>
           </div>
           {filtrosActivos ? <button type="button" className="pan-boton" onClick={limpiarFiltros}>Limpiar filtros</button> : null}
@@ -161,7 +173,7 @@ export function ListaOportunidades() {
       ) : null}
 
       {estado.datos && filtrosActivos && visibles.length === 0 ? (
-        <p className="pan-estado" role="status">No encontré oportunidades con esos filtros. Sube el presupuesto, cambia la habilidad, elimina “sin capital” o limpia los filtros.</p>
+        <p className="pan-estado" role="status">No encontré oportunidades con esos filtros. Sube el presupuesto, cambia la habilidad o señal, elimina “sin capital” o limpia los filtros.</p>
       ) : conSenal.length ? (
         <ul className="op-lista" aria-label="Oportunidades con señal reciente">{conSenal.map((o) => <Tarjeta key={o.id} o={o} ahora={ahora} />)}</ul>
       ) : estado.datos && !sinFuente && !estado.cargando ? (
