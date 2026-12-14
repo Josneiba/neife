@@ -104,13 +104,52 @@
 .ana-cabecera-tarjeta .ana-cifras > div:first-child { padding-left: 14px; border-left: 1px solid rgb(246 244 238 / 0.28); }
 .ana-cabecera-tarjeta .ana-cifra-rango { grid-column: auto; }
 .ana-cabecera-tarjeta .ana-mini-rango { width: 120px; }
+
+/* En móvil y tablet el panel se apila; en escritorio vuelve junto al gráfico. */
+.ana-terminal-cuerpo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.ana-terminal-chart { position: static; }
+.ana-terminal-tools { position: static; width: 100%; min-width: 0; height: auto; max-height: none; overflow: visible; grid-template-rows: none; }
+.ana-terminal-tools > .ana-tabs { display: flex; grid-template-columns: none !important; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.ana-terminal-tools > .ana-tabs button {
+  flex: 0 0 auto;
+  min-width: max-content;
+  padding-inline: 14px;
+  border-top: 0;
+  border-right: 1px solid var(--sb-linea);
+  white-space: nowrap;
+}
+.ana-terminal-tools > .ana-tabs button:nth-child(3n) { border-right: 1px solid var(--sb-linea); }
+.ana-terminal-tools > .ana-tabs button:last-child { border-right: 0; }
+.ana-terminal-tools > .ana-tab-panel { min-width: 0; max-height: none; min-height: 0; overflow: visible; scrollbar-gutter: auto; }
+
+@media (min-width: 961px) {
+  .ana-terminal-cuerpo { grid-template-columns: minmax(0, 2.5fr) minmax(280px, 1fr); gap: 20px; }
+  .ana-terminal-chart { position: sticky; top: 8px; }
+  .ana-terminal-tools { position: static; height: auto; max-height: none; display: grid; grid-template-rows: none; overflow: visible; }
+  .ana-terminal-tools > .ana-tabs { min-width: 0; }
+  .ana-terminal-tools > .ana-tab-panel { max-height: none; overflow: visible; overscroll-behavior: auto; scrollbar-gutter: auto; }
+}
+
+@media (min-width: 1200px) {
+  .ana-terminal-cuerpo { grid-template-columns: minmax(0, 2fr) minmax(360px, 0.95fr); gap: 20px; }
+}
+
+.ana-terminal-tools .res-veredicto { gap: 8px; padding: 10px; }
+.ana-terminal-tools .res-accion { font-size: 1.15rem; line-height: 1.2; }
+.ana-terminal-tools .res-chips { grid-template-columns: minmax(0, 1fr) !important; gap: 5px; }
+.ana-terminal-tools .res-chips li {
+  grid-template-columns: minmax(70px, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+.ana-terminal-tools .res-chips small { font-size: 0.62rem; letter-spacing: 0.06em; }
+.ana-terminal-tools .res-chips b { font-size: 0.8rem; line-height: 1.3; }
 .ana-cabecera-tarjeta .ana-cab-acciones { flex: 1 0 100%; padding-top: 4px; border-top: 1px solid rgb(246 244 238 / 0.2); }
 
 /* El gráfico y las herramientas caben en una sola pantalla */
 @media (min-width: 961px) {
   .ana-grafico-lienzo, .ana-esqueleto { height: clamp(380px, calc(100dvh - 330px), 900px); }
-  .ana-terminal-chart { position: sticky; top: 8px; }
-  .ana-terminal-tools { top: 8px; max-height: calc(100dvh - 16px); }
 }
 
 /* Teléfono: nombre y precio arriba, cifras en una fila que se desliza */
@@ -131,10 +170,6 @@
 }
 
 /* Ajustes para acercar la terminal al layout de referencia: gráfico dominante y ficha compacta. */
-@media (min-width: 961px) {
-  .ana-terminal-cuerpo { grid-template-columns: minmax(0, 2.5fr) minmax(280px, 1fr); }
-}
-
 .ana-tope { padding-top: 8px; padding-bottom: 8px; }
 .ana-tope .ana-barra input, .ana-tope .ana-boton { min-height: 44px; }
 .ana-horizontes a { min-height: 36px; padding: 6px 10px; font-size: 0.78rem; }
@@ -206,25 +241,47 @@
 }
 
 @media (max-width: 640px) {
+  .ana-terminal-tools { position: relative; }
+  .ana-horizontes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .ana-horizontes a {
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: clamp(0.6rem, 2.8vw, 0.68rem);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
   .ana-cabecera.ana-cabecera-tarjeta {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "id precio" "cifras cifras" "acciones acciones";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "id" "precio" "cifras" "acciones";
     gap: 4px 8px;
     padding: 8px 10px;
   }
-  .ana-cabecera-tarjeta .ana-id { gap: 8px; }
-  .ana-cabecera-tarjeta .ana-simbolo { padding-right: 8px; font-size: 1.15rem; }
+  .ana-cabecera-tarjeta .ana-id { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 4px; }
+  .ana-cabecera-tarjeta .ana-simbolo { justify-self: start; max-width: 100%; border-right: 0; border-bottom: 1px solid rgb(246 244 238 / 0.4); padding: 0 0 4px; font-size: 1.15rem; white-space: normal; overflow-wrap: anywhere; }
+  .ana-cabecera-tarjeta .ana-id-texto { width: 100%; }
   .ana-cabecera-tarjeta .ana-nombre { font-size: 0.92rem; }
   .ana-cabecera-tarjeta .ana-cotiza {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
     grid-area: precio;
     min-width: 0;
-    max-width: 100%;
-    flex: none;
-    justify-self: end;
-    justify-items: end;
-    gap: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-self: start;
+    justify-items: start;
+    gap: 4px 10px;
+    text-align: left;
   }
   .ana-cabecera-tarjeta .ana-precio-grande { font-size: 1.12rem; }
   .ana-cabecera-tarjeta .ana-cambio { font-size: 0.62rem; }

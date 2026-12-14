@@ -1,13 +1,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { esTema, traerNoticiasPanorama } from "../lib/inversion/panorama";
+import { esTema, traerNoticiasPanorama, traerPanorama, vaciarCachePanorama } from "../lib/inversion/panorama";
 import { GET } from "../app/api/inversion/noticias/route";
 
 test("el panorama acepta solo los temas disponibles", () => {
   assert.equal(esTema("tratados"), true);
   assert.equal(esTema("negocios"), true);
-  assert.equal(esTema("mercado"), false);
+  assert.equal(esTema("mercado"), true);
+  assert.equal(esTema("resultados"), true);
   assert.equal(esTema(null), false);
+});
+
+test("las noticias de mercado y resultados usan búsquedas recientes de Google Noticias", async () => {
+  const originalFetch = globalThis.fetch;
+  const consultas: string[] = [];
+  const modosCache: Array<RequestCache | undefined> = [];
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(String(input));
+    consultas.push(url.searchParams.get("q") ?? "");
+    modosCache.push(init?.cache);
+    return new Response(`<rss><channel><item><title>Mercado de prueba</title><link>https://news.example/1</link><source>Medio</source></item></channel></rss>`, { status: 200 });
+  };
+  try {
+    vaciarCachePanorama();
+    assert.equal((await traerNoticiasPanorama("mercado")).length, 1);
+    await traerNoticiasPanorama("resultados");
+    await traerPanorama("mercado", true);
+    assert.match(consultas[0]!, /when:3d/);
+    assert.match(consultas[0]!, /Wall Street/);
+    assert.match(consultas[1]!, /when:14d/);
+    assert.match(consultas[1]!, /earnings/);
+    assert.equal(consultas.length, 3);
+    assert.equal(modosCache[2], "no-store");
+  } finally {
+    globalThis.fetch = originalFetch;
+    vaciarCachePanorama();
+  }
 });
 
 test("las noticias del panorama usan RSS fijo, deduplican y descartan enlaces no HTTPS", async () => {

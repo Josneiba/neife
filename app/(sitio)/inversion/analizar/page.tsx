@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MercadoVivo } from "@/components/bolsa/MercadoVivo";
+import { PanoramaMercado } from "@/components/bolsa/PanoramaMercado";
 import { BarraEnlace } from "@/components/bolsa/BarraEnlace";
 import { ResultadoAutomatico } from "@/components/bolsa/ResultadoAutomatico";
 import { type Activo } from "@/lib/bolsa/enlace";
@@ -35,7 +36,8 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
           <p className="ana-kicker">Mercado</p>
           <h1>Analiza un activo</h1>
           <BarraEnlace grande enfocar />
-          <MercadoVivo />
+          <MercadoVivo cinta />
+          <PanoramaMercado />
           <p className="ana-privacidad">Neife no guarda lo que buscas. Los datos vienen de fuentes públicas y pueden tener retraso.</p>
         </div>
       </div>

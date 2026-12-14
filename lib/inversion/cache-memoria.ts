@@ -56,7 +56,12 @@ export function crearCacheMemoria<T>({ ttlMs, rancioMs, falloMs = 60_000, max = 
   };
 
   return {
-    async obtener(clave: string, cargar: () => Promise<T | null>): Promise<ResultadoCache<T>> {
+    async obtener(clave: string, cargar: () => Promise<T | null>, forzar = false): Promise<ResultadoCache<T>> {
+      if (forzar) {
+        await refrescar(clave, cargar);
+        const n = datos.get(clave);
+        return { valor: n?.valor ?? null, creado: n?.creado ?? Date.now(), estado: "nuevo" };
+      }
       const e = datos.get(clave);
       const ahora = Date.now();
       if (e && ahora < e.fresco) return { valor: e.valor, creado: e.creado, estado: "fresco" };

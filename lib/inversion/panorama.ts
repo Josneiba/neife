@@ -13,20 +13,24 @@ export { IDEAS, LEYES, type Idea } from "@/lib/inversion/ideas";
  *  - negocios:  noticias de emprendimiento, pymes y startups.
  *  - historias: casos y experiencias de negocios que crecieron (cómo lo hicieron).
  *  - eventos:   ferias, encuentros, talleres, rondas y convocatorias para emprendedores.
+ *  - mercado:   titulares recientes sobre índices, acciones, divisas y cripto.
+ *  - resultados: reportes y anuncios de resultados empresariales.
  *
  * Rendimiento: una caché en memoria hace que todas las visitas compartan una sola consulta a la fuente cada
  * 10 minutos (y se sirve el dato anterior mientras se actualiza de fondo), así la fuente externa no se satura y
  * la página responde al instante.
  */
-export type TemaNoticias = "tratados" | "negocios" | "historias" | "eventos";
+export type TemaNoticias = "tratados" | "negocios" | "historias" | "eventos" | "mercado" | "resultados";
 
-const TEMAS: readonly TemaNoticias[] = ["tratados", "negocios", "historias", "eventos"];
+const TEMAS: readonly TemaNoticias[] = ["tratados", "negocios", "historias", "eventos", "mercado", "resultados"];
 
 const CONSULTAS: Record<TemaNoticias, string> = {
   tratados: '("tratado de libre comercio" OR "acuerdo comercial" OR "acuerdo de asociación" OR aranceles) Chile when:30d',
   negocios: '(emprendimiento OR emprendedores OR pymes OR startups OR "nuevos negocios") Chile when:14d',
   historias: '(emprendedor OR emprendedora OR startup OR pyme OR "empresa familiar") ("cómo creció" OR "historia de éxito" OR "caso de éxito" OR "pasó de" OR "así logró" OR "cómo lo logró" OR "levantó capital") Chile when:60d',
   eventos: '(feria OR encuentro OR seminario OR taller OR "demo day" OR networking OR convocatoria OR "ronda de inversión" OR "semana del emprendimiento") (emprendimiento OR emprendedores OR startups OR pymes OR inversionistas) Chile when:30d',
+  mercado: '("mercados financieros" OR bolsa OR acciones OR "mercado bursátil" OR "Wall Street" OR Nasdaq OR "S&P 500" OR criptomonedas) when:3d',
+  resultados: '("resultados trimestrales" OR "resultados financieros" OR "presentó resultados" OR "reporte de resultados" OR earnings OR "earnings report" OR "after-hours") when:14d',
 };
 
 export const esTema = (x: unknown): x is TemaNoticias => typeof x === "string" && (TEMAS as readonly string[]).includes(x);
@@ -61,15 +65,16 @@ export function depurarNoticias(items: Noticia[], max = MAXIMO, porFuente = POR_
   return out;
 }
 
-async function consultar(tema: TemaNoticias): Promise<Noticia[] | null> {
+async function consultar(tema: TemaNoticias, forzar = false): Promise<Noticia[] | null> {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(CONSULTAS[tema])}&hl=es-419&gl=CL&ceid=CL:es-419`;
   const control = new AbortController();
   const timer = setTimeout(() => control.abort(), 6000);
   try {
+    const opcionesCacheFetch = forzar ? { cache: "no-store" as const } : { next: { revalidate: 600 } };
     const r = await fetch(url, {
       headers: { "user-agent": "Mozilla/5.0 (compatible; NeifeBot/1.0; herramienta educativa)", accept: "application/rss+xml, application/xml, text/xml" },
       signal: control.signal,
-      next: { revalidate: 600 },
+      ...opcionesCacheFetch,
     });
     if (!r.ok) return null;
     const xml = (await r.text()).slice(0, 600_000);
@@ -85,8 +90,8 @@ async function consultar(tema: TemaNoticias): Promise<Noticia[] | null> {
 export type Panorama = { noticias: Noticia[]; /** Cuándo se trajo de la fuente (ms desde 1970); null si no hay datos. */ actualizado: number | null };
 
 /** Noticias del tema con su hora de actualización, desde la caché si está vigente. Nunca lanza error. */
-export async function traerPanorama(tema: TemaNoticias): Promise<Panorama> {
-  const r = await cache.obtener(tema, () => consultar(tema));
+export async function traerPanorama(tema: TemaNoticias, forzar = false): Promise<Panorama> {
+  const r = await cache.obtener(tema, () => consultar(tema, forzar), forzar);
   return r.valor ? { noticias: r.valor, actualizado: r.creado } : { noticias: [], actualizado: null };
 }
 

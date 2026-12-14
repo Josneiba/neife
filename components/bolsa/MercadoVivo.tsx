@@ -8,6 +8,8 @@ import type { CategoriaMov, Movimiento } from "@/lib/bolsa/movimientos";
 const n = (x: number, d: number) => x.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const decs = (p: number) => (p < 1 ? 5 : p < 10 ? 3 : p < 1000 ? 2 : 0);
 const ROTA_MS = 6000;
+const ACTUALIZA_MS = 60_000;
+const ROTA_CINTA_MS = 30_000;
 
 function Mini({ serie, sube }: { serie: number[]; sube: boolean }) {
   const mn = Math.min(...serie), mx = Math.max(...serie), r = mx - mn || 1;
@@ -35,7 +37,10 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
   const [cats, setCats] = useState<CategoriaMov[] | null>(null);
   const [i, setI] = useState(0);
   const [ciclo, setCiclo] = useState(0);
+  const [cintaPagina, setCintaPagina] = useState(0);
   const [avances, setAvances] = useState<Record<string, number>>({});
+  const [actualizado, setActualizado] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [fija, setFija] = useState(false);
   const [encima, setEncima] = useState(false);
   const caja = useRef<HTMLElement>(null);
@@ -43,12 +48,48 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
 
   useEffect(() => {
     const c = new AbortController();
-    void fetch("/api/inversion/movimientos", { signal: c.signal })
-      .then((r) => r.json() as Promise<{ categorias?: CategoriaMov[] }>)
-      .then((j) => setCats(Array.isArray(j.categorias) ? j.categorias : []))
-      .catch((e: unknown) => { if (!(e instanceof Error && e.name === "AbortError")) setCats([]); });
-    return () => c.abort();
+    let vigente = true;
+    let enCurso = false;
+    const cargar = async () => {
+      if (enCurso || document.visibilityState !== "visible") return;
+      enCurso = true;
+      try {
+        const r = await fetch("/api/inversion/movimientos", { signal: c.signal, cache: "no-store" });
+        if (!r.ok) throw new Error(`No se pudieron actualizar las cotizaciones (HTTP ${r.status}).`);
+        const j = await r.json() as { categorias?: CategoriaMov[]; actualizado?: number };
+        if (!Array.isArray(j.categorias)) throw new Error("La respuesta de mercado no contiene categorías válidas.");
+        if (vigente) {
+          setCats(j.categorias);
+          setActualizado(typeof j.actualizado === "number" ? j.actualizado : Date.now());
+          setError(null);
+        }
+      } catch (e: unknown) {
+        if (vigente && !(e instanceof Error && e.name === "AbortError")) {
+          setError(e instanceof Error ? e.message : "No se pudieron actualizar las cotizaciones.");
+        }
+      } finally {
+        enCurso = false;
+      }
+    };
+    const alVolver = () => { if (document.visibilityState === "visible") void cargar(); };
+    void cargar();
+    const timer = setInterval(() => { void cargar(); }, ACTUALIZA_MS);
+    document.addEventListener("visibilitychange", alVolver);
+    return () => {
+      vigente = false;
+      c.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", alVolver);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!cinta || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") setCintaPagina((p) => p + 1);
+    }, ROTA_CINTA_MS);
+    return () => clearInterval(timer);
+  }, [cinta]);
 
   const hay = cats?.length ?? 0;
   useEffect(() => {
@@ -63,14 +104,15 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
     return () => clearInterval(id);
   }, [hay, fija, encima]);
 
-  if (cats === null) return <section className={`mv${embebido ? " mv-embebido" : ""}`} aria-busy="true" aria-label={titulo}><div className="mv-tit">{embebido ? null : <span>{titulo}</span>}</div><p className="mv-vacio" role="status">Consultando el mercado…</p></section>;
-  if (!cats.length) return null;
+  if (cats === null) return <section className={`mv${embebido ? " mv-embebido" : ""}`} aria-busy="true" aria-label={titulo}><div className="mv-tit">{embebido ? null : <span>{titulo}</span>}</div><p className="mv-vacio" role="status">{error ?? "Consultando el mercado…"}</p></section>;
+  if (!cats.length) return <section className={`mv${embebido ? " mv-embebido" : ""}`} aria-label={titulo}><div className="mv-tit">{embebido ? null : <span>{titulo}</span>}</div><p className="mv-vacio" role="status">{error ?? "La fuente no entregó cotizaciones. Se volverá a consultar automáticamente."}</p></section>;
   const cat = cats[Math.min(i, cats.length - 1)]!;
   const paginas = Math.max(1, Math.ceil(cat.items.length / ACTIVOS_POR_PAGINA));
   const pagina = ((ciclo + (avances[cat.id] ?? 0)) % paginas + paginas) % paginas;
   const items = paginaMovimientos(cat.items, pagina);
   const desde = pagina * ACTIVOS_POR_PAGINA;
-  const todas = [...new Map(cats.flatMap((c) => c.items.slice(0, 3)).map((m) => [m.q, m])).values()];
+  const todas = [...new Map(cats.flatMap((c) => paginaMovimientos(c.items, cintaPagina).slice(0, 3)).map((m) => [m.q, m])).values()];
+  const horaActualizacion = actualizado ? new Date(actualizado).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
     <>
@@ -98,7 +140,8 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
             </button>
           </div>
         ) : null}
-        <p className="mv-nota">Datos públicos con posible retraso. Toca un activo para analizarlo.</p>
+        <p className="mv-nota">Datos públicos con posible retraso. Toca un activo para analizarlo.{horaActualizacion ? ` Consulta: ${horaActualizacion}.` : ""}</p>
+        {error ? <p className="mv-nota" role="status">{error} Se conserva la última cotización recibida.</p> : null}
       </section>
     </>
   );

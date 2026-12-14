@@ -53,7 +53,7 @@ const POR_PAGINA = 6;
  * siguientes sin volver a pedir nada.
  */
 function ListaNoticias({ tema, vacio, pie }: { tema: TemaNoticias; vacio: string; pie: React.ReactNode }) {
-  const { cargando, actualizando, datos, actualizar } = useNoticias(tema);
+  const { cargando, actualizando, datos, error, actualizar } = useNoticias(tema);
   const ahora = useAhora();
   const [pagina, setPagina] = useState(0);
   const noticias = datos?.noticias ?? [];
@@ -67,6 +67,7 @@ function ListaNoticias({ tema, vacio, pie }: { tema: TemaNoticias; vacio: string
   return (
     <div className="pan-noticias">
       {cargando ? <p className="pan-estado" role="status">Buscando en la web…</p> : null}
+      {error ? <p className="pan-estado" role="status">{error}{noticias.length ? " Se conservan los datos anteriores." : ""}</p> : null}
       {!cargando && !noticias.length ? <p className="pan-estado" role="status">{vacio}</p> : null}
       {noticias.length ? (
         <>

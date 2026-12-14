@@ -51,8 +51,14 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
       </div>
 
       <div className="dt-acciones">
-        <button type="button" className="btn-sb" onClick={() => void analizar()} disabled={analizando || cargando}>
-          {analizando || (cargando && !datos) ? "Analizando…" : marca ? "Analizar de nuevo" : "Analizar estado actual"}
+        <button
+          type="button"
+          className="btn-sb"
+          aria-label={analizando || (cargando && !datos) ? "Analizando estado actual" : marca ? "Actualizar análisis de day trading" : "Analizar estado actual"}
+          onClick={() => void analizar()}
+          disabled={analizando || cargando}
+        >
+          {analizando || (cargando && !datos) ? "Analizando…" : marca ? "Actualizar" : "Analizar"}
         </button>
         <button type="button" className="btn-sb btn-sb-sec" aria-pressed={pausa} onClick={() => setPausa(!pausa)}>{pausa ? "Reanudar" : "Pausar"}</button>
       </div>
