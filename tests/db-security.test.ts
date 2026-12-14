@@ -29,3 +29,9 @@ test("el bypass de certificados requiere activación explícita", () => {
   const opciones = opcionesConexionSegura("postgres://user@db.example.test/neife", true);
   assert.deepEqual(opciones.ssl, { rejectUnauthorized: false });
 });
+
+test("usa la CA configurada sin desactivar la validación TLS", () => {
+  const ca = "-----BEGIN CERTIFICATE-----\ncertificado\n-----END CERTIFICATE-----";
+  const opciones = opcionesConexionSegura("postgres://user@db.example.test/neife", false, ca);
+  assert.deepEqual(opciones.ssl, { rejectUnauthorized: true, ca });
+});

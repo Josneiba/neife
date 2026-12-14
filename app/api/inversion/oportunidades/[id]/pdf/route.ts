@@ -1,7 +1,7 @@
 import { generarPlanEmprenderPdf } from "@/lib/oportunidades/plan-pdf";
 import { economiaDe } from "@/lib/oportunidades/economia";
-import { insumoPlanDe, planEmprender } from "@/lib/oportunidades/plan";
-import { plantillaPorId } from "@/lib/oportunidades/plantillas";
+import { CAMPOS_SUSTENTO, insumoPlanDe, planEmprender } from "@/lib/oportunidades/plan";
+import { resolverPlantilla } from "@/lib/descubrimiento/resolver";
 import { ipActual } from "@/lib/guards";
 import { permitir } from "@/lib/ratelimit";
 
@@ -15,7 +15,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     return new Response("Demasiadas descargas. Intenta en unos minutos.", { status: 429 });
   }
   const id = (await ctx.params).id;
-  const p = plantillaPorId(id);
+  const p = await resolverPlantilla(id);
   if (!p) return new Response("No encontrado", { status: 404 });
 
   const longitud = Number(req.headers.get("content-length") ?? 0);
@@ -31,7 +31,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const entrada = cuerpo as { marcas?: unknown; notas?: unknown };
   const plan = planEmprender(insumoPlanDe(p, economiaDe(p)));
   const acciones = new Set(plan.pasos.flatMap((paso) => paso.acciones.map((a) => a.id)));
-  const notasValidas = new Set(plan.pasos.flatMap((paso) => (paso.nota ? [paso.nota.id] : [])));
+  const notasValidas = new Set([...plan.pasos.flatMap((paso) => paso.notas.map((n) => n.id)), ...CAMPOS_SUSTENTO.map((c) => c.id)]);
   const marcas = Array.isArray(entrada.marcas)
     ? entrada.marcas.filter((x): x is string => typeof x === "string" && acciones.has(x))
     : [];

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { leerDayTrading, tamanoPosicion, type CondicionDia, type EstadoRevision, type LecturaDia } from "@/lib/bolsa/daytrading";
+import { leerSenalDia } from "@/lib/bolsa/senal-dia";
 import type { Mercado } from "@/lib/bolsa/tipos";
 import type { DatosDia } from "@/components/bolsa/useDayTrading";
 
@@ -22,6 +23,7 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
   const [analizando, setAnalizando] = useState(false);
   const [marca, setMarca] = useState<number | null>(null);
   const esc = lectura?.escenario ?? null;
+  const senal = useMemo(() => (datos && lectura ? leerSenalDia(datos.velas, datos.tfMs, mercado, lectura) : null), [datos, lectura, mercado]);
   const calc = useMemo(
     () => (esc ? tamanoPosicion(Number(capital.replace(",", ".")), Number(riesgo.replace(",", ".")), esc.entrada, esc.invalida) : null),
     [esc, capital, riesgo],
@@ -59,6 +61,26 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
       {error && datos ? <p className="dt-error" role="status">No se pudo actualizar ({error}). Se muestra la última lectura.</p> : null}
       {!datos && !error ? <p className="emp-estado" role="status">Cargando velas de 5 minutos de {simbolo}…</p> : null}
 
+      {lectura && senal ? (
+        <section className="dt-senal" data-sentido={senal.sentido} aria-live="polite" aria-label="Lectura técnica de la última vela">
+          <div className="dt-senal-cab">
+            <h3>{senal.titulo}</h3>
+            <span className="dt-senal-conf">{senal.sentido === "sin_datos" ? "Sin datos recientes" : `Coincidencia ${senal.concordancia}`}</span>
+          </div>
+          <p className="dt-senal-vela">
+            <b>{senal.patron.nombre}</b> · última vela cerrada a las {new Date(senal.cierreVela).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })} · cierre {n(datos?.velas[datos.velas.length - 1]?.c ?? lectura.precio, d)}
+          </p>
+          <p className="dt-senal-txt">{senal.resumen}</p>
+          <details className="dt-mas">
+            <summary>Factores de esta lectura <small>puntaje técnico {n(senal.puntaje, 1)}</small></summary>
+            <ul className="dt-motivos">
+              {senal.motivos.map((m, i) => <li key={`${i}-${m.texto}`} data-efecto={m.efecto}><span aria-hidden="true">{m.efecto === "a_favor" ? "+" : m.efecto === "en_contra" ? "−" : "·"}</span><span>{m.texto}</span></li>)}
+            </ul>
+          </details>
+          <p className="dt-nota">Lectura descriptiva de patrones pasados; no predice el precio ni recomienda operar.</p>
+        </section>
+      ) : null}
+
       {lectura ? (
         <>
           <section className="dt-cond" data-tono={tono} aria-live="polite" aria-label="Condiciones del momento">
@@ -72,8 +94,8 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
             <p className="dt-meta">Riesgo del momento: <b data-riesgo={lectura.riesgo}>{lectura.riesgo}</b>{marca ? <> · analizado {hora(marca)}</> : <> · lectura de {hora(instante)}</>}</p>
           </section>
 
-          <section aria-label="Qué mira el motor">
-            <h3 className="mot-tit">Qué mira el motor <small>{lectura.revisiones.length} revisiones</small></h3>
+          <details className="dt-mas">
+            <summary>Qué mira el motor <small>{lectura.revisiones.length} revisiones</small></summary>
             <ul className="dt-lista">
               {lectura.revisiones.map((r) => (
                 <li key={r.id} data-estado={r.estado}>
@@ -83,18 +105,18 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
 
-          <section aria-label="Niveles del día">
-            <h3 className="mot-tit">Niveles del día</h3>
+          <details className="dt-mas">
+            <summary>Niveles del día</summary>
             <dl className="dt-niveles">
               {([["VWAP", lectura.niveles.vwap], ["Apertura", lectura.niveles.aperturaDia], ["Máx. día", lectura.niveles.maxDia], ["Mín. día", lectura.niveles.minDia], ["Máx. previo", lectura.niveles.maxPrevio], ["Mín. previo", lectura.niveles.minPrevio]] as const)
                 .filter(([, v]) => v !== null).map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="num">{n(v as number, d)}</dd></div>)}
             </dl>
-          </section>
+          </details>
 
-          <section aria-label="Escenario de ejemplo">
-            <h3 className="mot-tit">Escenario de ejemplo <small>para medir riesgo</small></h3>
+          <details className="dt-mas">
+            <summary>Escenario de ejemplo <small>para medir riesgo, no es una señal</small></summary>
             {esc ? (
               <>
                 <dl className="dt-plan">
@@ -105,7 +127,7 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
                 <p className="dt-nota">Sesgo {esc.lado}. Riesgo por unidad: {n(esc.riesgoPct, 2)} % del precio ({n(esc.riesgoAtr, 1)} ATR). {esc.nota}</p>
               </>
             ) : <p className="dt-nota">Sin sesgo claro o mercado cerrado: el motor no arma un escenario. Esperar también es una decisión válida.</p>}
-          </section>
+          </details>
 
           {esc ? (
             <section aria-label="Calculadora de riesgo">
@@ -120,12 +142,12 @@ export function PanelDayTrading({ datos, cargando, error, pausa, setPausa, cuent
             </section>
           ) : null}
 
-          <section aria-label="Últimas velas">
-            <h3 className="mot-tit">Últimas velas de 5 min</h3>
+          <details className="dt-mas">
+            <summary>Últimas velas de 5 min</summary>
             <ol className="dt-velas">
               {lectura.ultimas.map((u) => <li key={u.t} data-dir={u.dir}><span className="num">{new Date(u.t).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}</span><b className="num">{n(u.c, d)}</b><span aria-hidden="true">{u.dir === "sube" ? "▲" : u.dir === "baja" ? "▼" : "■"}</span><span className="sr">{u.dir}</span></li>)}
             </ol>
-          </section>
+          </details>
         </>
       ) : null}
 

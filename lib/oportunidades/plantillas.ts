@@ -11,6 +11,8 @@
  * Los textos de los campos regex van SIN tildes ni ñ y en minúsculas (los titulares se normalizan igual antes de comparar).
  * Archivo sin dependencias de servidor: puede usarse también en el navegador.
  */
+import { NEGOCIOS_LOCALES } from "./plantillas-locales";
+
 export type CategoriaOportunidad =
   | "Minería e industria"
   | "Comercio exterior y logística"
@@ -24,9 +26,46 @@ export type CategoriaOportunidad =
   | "Financiamiento"
   | "Servicios profesionales"
   | "Producción y manufactura"
-  | "Exportación y mercados";
+  | "Exportación y mercados"
+  | "Negocio local y reparación"
+  | "Enseñanza e idiomas"
+  | "Traducción e interpretación"
+  | "Turismo y gastronomía"
+  | "Comercio y consumo"
+  | "Hogar y servicios locales"
+  | "Mascotas y bienestar animal"
+  | "Transporte y movilidad"
+  | "Alimentación y bebidas"
+  | "Bienestar y deporte"
+  | "Cultura y entretenimiento"
+  | "Seguridad y emergencias";
 
-export type ItemInversion = { item: string; bajo: number; tipico: number; alto: number; nota?: string };
+/**
+ * Para qué sirve cada gasto: aprender y probar con clientes, formalizar y cumplir, u operar (equipos, stock, local, vehículos).
+ * Si no se indica, se deduce del nombre del ítem (ver `etapaDe` en `economia.ts`).
+ */
+export type EtapaInversion = "prueba" | "formalizar" | "operar";
+export type ItemInversion = { item: string; bajo: number; tipico: number; alto: number; nota?: string; etapa?: EtapaInversion };
+
+/**
+ * Datos para comprobar en tu zona si ya hay demasiada oferta de este negocio. Son reglas prácticas para decidir qué
+ * mirar, NO estadísticas: los umbrales dependen de la comuna y hay que contrastarlos con lo que ves en el mapa.
+ */
+export type InfoLocal = {
+  /** Qué escribir en el buscador de mapas para contar a la competencia directa. */
+  buscarEn: string;
+  /** Radio caminable o de traslado razonable, en metros, para contar competidores. */
+  radioM: number;
+  /** Desde cuántos competidores el mercado deja de estar «abierto» (regla práctica). */
+  pocos: number;
+  /** Desde cuántos competidores el formato genérico suele estar saturado (regla práctica). */
+  muchos: number;
+  /** Ángulos que suelen dejar espacio aunque haya competencia: hay que comprobar que en TU zona nadie los cubra. */
+  huecos: string[];
+  /** Qué mirar en reseñas, horarios y precios de la competencia para detectar un hueco real. */
+  senalesDeHueco: string[];
+  advertencia?: string;
+};
 
 export type ModeloEconomico = {
   /** Qué se vende en cada operación (singular y plural). */
@@ -74,6 +113,10 @@ export type Plantilla = {
   fuentes: { texto: string; href: string }[];
   /** Texto que se le propone al estimador rápido como descripción (la persona lo puede cambiar). */
   idea: string;
+  /** Quién resuelve hoy este problema (competencia directa y sustitutos): lo que hay que revisar antes de entrar. */
+  competencia?: string[];
+  /** Si es un negocio de local o de zona: qué comprobar para no abrir otro igual a los que ya hay. */
+  local?: InfoLocal;
 };
 
 const SERVICIOS_SIN_CAPITAL: Plantilla[] = [
@@ -166,7 +209,7 @@ const SERVICIOS_SIN_CAPITAL: Plantilla[] = [
   },
   {
     id: "traduccion-subtitulado",
-    categoria: "Servicios profesionales",
+    categoria: "Traducción e interpretación",
     nombre: "Traducción y subtitulación para empresas",
     resumen: "Traducir documentos y subtitular contenido para empresas con clientes internacionales.",
     queHacer: "Traducir textos simples, subtitular videos y adaptar mensajes para empresas que exportan o atienden clientes extranjeros.",
@@ -985,6 +1028,7 @@ export const PLANTILLAS: Plantilla[] = [
   },
   ...SERVICIOS_SIN_CAPITAL,
   ...PRODUCCION_EXPORTACION,
+  ...NEGOCIOS_LOCALES,
 ];
 
 export const plantillaPorId = (id: unknown): Plantilla | null => PLANTILLAS.find((p) => p.id === id) ?? null;

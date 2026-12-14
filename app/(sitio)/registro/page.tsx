@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FormRegistroAbogado, FormRegistroCliente } from "@/components/formularios";
 import { usuarioActual } from "@/lib/auth";
+import { esArea, NOMBRE_AREA } from "@/lib/cuenta/areas";
+import { registroAbierto } from "@/lib/cuenta/registro";
 
 export const metadata: Metadata = { title: "Crear cuenta" };
 export const dynamic = "force-dynamic";
@@ -15,7 +17,19 @@ export default async function Registro({
   const sp = await searchParams;
   const u = await usuarioActual();
   if (u) redirect(u.rol === "admin" ? "/admin" : u.rol === "abogado" ? "/panel" : "/cuenta");
-
+  if (!registroAbierto()) {
+    return (
+      <div className="contenedor pagina-estrecha">
+        <h1>Crear cuenta</h1>
+        <p>La creación de cuentas aún no está habilitada: estamos terminando de formalizar el sitio. Las herramientas abiertas de Neife siguen funcionando sin cuenta.</p>
+        <p className="ayuda" style={{ marginTop: 16 }}>
+          ¿Ya tienes una? <Link href="/ingresar">Ingresa</Link> · <Link href="/inversion">Volver a Inversión</Link>
+        </p>
+      </div>
+    );
+  }
+  const areaSolicitada = Array.isArray(sp.area) ? sp.area[0] : sp.area;
+  const area = esArea(areaSolicitada) ? areaSolicitada : undefined;
   const tipo = (Array.isArray(sp.tipo) ? sp.tipo[0] : sp.tipo) === "asesor" ? "asesor" : "cliente";
 
   return (
@@ -40,7 +54,8 @@ export default async function Registro({
           <p className="ayuda" style={{ marginTop: 16 }}>
             Para pedir asesoría y consultar tus solicitudes. La cuenta es opcional: también puedes pedir asesoría sin crearla.
           </p>
-          <FormRegistroCliente />
+          {area ? <p className="ayuda">Esta cuenta quedará con acceso a <b>{NOMBRE_AREA[area].titulo}</b>. Más adelante puedes activar las otras áreas con un clic.</p> : null}
+          <FormRegistroCliente area={area} />
         </>
       ) : (
         <>

@@ -18,6 +18,10 @@
       "schedule": "30 7 * * *"
     },
     {
+      "path": "/api/cron/descubrimiento",
+      "schedule": "15 9 * * *"
+    },
+    {
       "path": "/api/cron/limpiar",
       "schedule": "0 8 1 * *"
     }

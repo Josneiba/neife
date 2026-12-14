@@ -1,40 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { Empresa } from "@/lib/bolsa/empresa";
-import type { Mercado } from "@/lib/bolsa/tipos";
-
-type Estado = { clave: string; empresa: Empresa | null; error: string | null };
+import type { EstadoEmpresa } from "@/components/bolsa/useEmpresa";
 
 const fechaCorta = (t: number | null) => (t ? new Date(t).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "");
 
-/** Panel «Empresa»: descripción (Wikipedia / Yahoo) y noticias recientes (Google Noticias). Se pide solo al abrir la pestaña. */
-export function PanelEmpresa({ simbolo, mercado, nombre, nota, tv }: { simbolo: string; mercado: Mercado; nombre?: string; nota?: string; tv?: string }) {
-  const clave = `${simbolo}|${mercado}`;
-  const [estado, setEstado] = useState<Estado | null>(null);
-  const actual = estado?.clave === clave ? estado : null;
-
-  useEffect(() => {
-    const c = new AbortController();
-    const p = new URLSearchParams({ simbolo, mercado });
-    if (nombre) p.set("nombre", nombre);
-    if (nota) p.set("nota", nota);
-    if (tv) p.set("tv", tv);
-    void fetch(`/api/inversion/empresa?${p}`, { signal: c.signal })
-      .then(async (r) => {
-        const j = (await r.json()) as { ok?: boolean; empresa?: Empresa; error?: string };
-        if (!j.ok || !j.empresa) throw new Error(j.error ?? "No se pudo cargar la ficha.");
-        setEstado({ clave, empresa: j.empresa, error: null });
-      })
-      .catch((e: unknown) => {
-        if (e instanceof Error && e.name === "AbortError") return;
-        setEstado({ clave, empresa: null, error: e instanceof Error ? e.message : "No se pudo cargar la ficha." });
-      });
-    return () => c.abort();
-  }, [clave, simbolo, mercado, nombre, nota, tv]);
+/** Panel «Empresa»: descripción (Wikipedia / Yahoo) y noticias recientes (Google Noticias). */
+export function PanelEmpresa({ simbolo, nombre, estado }: { simbolo: string; nombre?: string; estado: EstadoEmpresa }) {
+  const actual = estado.cargando ? null : estado;
 
   if (!actual) return <p className="emp-estado" role="status">Buscando descripción y noticias…</p>;
-  if (actual.error || !actual.empresa) return <p className="emp-estado" role="status">{actual.error}</p>;
+  if (actual.error || !actual.empresa) return <p className="emp-estado" role="status">{actual.error ?? "No se pudo cargar la ficha."}</p>;
   const { perfil, noticias, enlaces, avisos } = actual.empresa;
   const datos = [perfil.sector, perfil.industria, perfil.bolsa].filter(Boolean);
 
@@ -63,7 +38,7 @@ export function PanelEmpresa({ simbolo, mercado, nombre, nota, tv }: { simbolo: 
             ))}
           </ul>
         ) : <p className="emp-desc emp-vacio">Sin noticias disponibles en este momento.</p>}
-        <p className="emp-fuente">Titulares tomados de Google Noticias; cada enlace abre el medio original. Neife no los edita ni los valora.</p>
+        <p className="emp-fuente">Titulares de Google Noticias y Yahoo Finance; cada enlace abre el medio original. Neife no los edita ni los valora.</p>
       </section>
 
       {enlaces.length ? (

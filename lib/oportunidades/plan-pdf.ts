@@ -1,5 +1,5 @@
 import PDFDocument from "pdfkit";
-import type { PlanEmprender } from "./plan";
+import { CAMPOS_SUSTENTO, type PlanEmprender } from "./plan";
 
 const M = 56;
 const W = 595.28;
@@ -71,6 +71,9 @@ export function generarPlanEmprenderPdf(datos: DatosPlanPdf): Promise<Buffer> {
       parrafo(paso.texto);
       parrafo("Qué debes lograr", { bold: true, size: 10.5, color: "#74483f" });
       parrafo(paso.criterio);
+      parrafo(`Meta: ${paso.meta}`);
+      parrafo("Cómo hacerlo", { bold: true, size: 10.5, color: "#74483f" });
+      paso.como.forEach((c, k) => parrafo(`${k + 1}. ${c}`));
       parrafo("Acciones", { bold: true, size: 10.5, color: "#74483f" });
       for (const accion of paso.acciones) {
         espacio(42);
@@ -78,13 +81,23 @@ export function generarPlanEmprenderPdf(datos: DatosPlanPdf): Promise<Buffer> {
           .text(`${hechas.has(accion.id) ? "[x]" : "[ ]"}  ${limpio(accion.texto)}`, M + 4, doc.y, { width: ANCHO - 4, lineGap: 2.5 });
         doc.moveDown(0.25);
       }
-      if (paso.nota) {
-        const nota = datos.notas[paso.nota.id]?.trim();
-        parrafo(paso.nota.etiqueta, { bold: true, size: 10.5, color: "#74483f" });
+      if (paso.herramienta === "sustento") {
+        parrafo("Mis cifras para vivir del negocio", { bold: true, size: 10.5, color: "#74483f" });
+        for (const c of CAMPOS_SUSTENTO) parrafo(`${c.etiqueta}: ${datos.notas[c.id]?.trim() || "Sin registro."}`);
+      }
+      for (const n of paso.notas) {
+        const nota = datos.notas[n.id]?.trim();
+        parrafo(n.etiqueta, { bold: true, size: 10.5, color: "#74483f" });
         parrafo(nota || "Sin registro.", { color: nota ? "#263033" : "#5b6767" });
       }
+      parrafo("Cuándo detenerte o cambiar de idea", { bold: true, size: 10.5, color: "#74483f" });
+      parrafo(paso.detener);
       parrafo("Decisión de avance", { bold: true, size: 10.5, color: "#74483f" });
       parrafo(paso.decision);
+      if (paso.enlaces.length) {
+        parrafo("Enlaces útiles", { bold: true, size: 10.5, color: "#74483f" });
+        for (const e of paso.enlaces) parrafo(`${e.texto}: ${e.externo ? e.href : `en Neife: ${e.href}`}`, { size: 9 });
+      }
     });
 
     doc.moveDown(0.8);

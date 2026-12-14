@@ -127,7 +127,8 @@ test("tamanoPosicion respeta la pérdida máxima y avisa del apalancamiento", ()
   assert.equal(tamanoPosicion(1000, NaN, 10, 9), null);
 });
 
-import { resumirMovimiento } from "../lib/bolsa/movimientos";
+import { paginaMovimientos } from "../lib/bolsa/paginacion-movimientos";
+import { resumirMovimiento, type Movimiento } from "../lib/bolsa/movimientos";
 test("resumirMovimiento: precio vivo, variación y serie; devuelve null con datos rotos", () => {
   const t0 = 1_700_000_000;
   const cierres = [100, 101, 102, 101, 103];
@@ -139,4 +140,19 @@ test("resumirMovimiento: precio vivo, variación y serie; devuelve null con dato
   assert.equal(r.serie[r.serie.length - 1], 105);
   assert.equal(resumirMovimiento({ chart: { result: null } }), null);
   assert.equal(resumirMovimiento(null), null);
+});
+
+test("página de mercado cambia de activos y vuelve al inicio al recorrer la lista", () => {
+  const items: Movimiento[] = Array.from({ length: 8 }, (_, i) => ({
+    q: `ACTIVO${i}`, simbolo: `ACTIVO${i}`, nombre: `Activo ${i}`, mercado: "accion",
+    precio: i + 1, cambioPct: 0, serie: [i + 1, i + 2, i + 3], moneda: "USD",
+  }));
+  const primera = paginaMovimientos(items, 0);
+  const segunda = paginaMovimientos(items, 1);
+
+  assert.equal(primera.length, 6);
+  assert.equal(segunda.length, 2);
+  assert.equal(new Set([...primera, ...segunda].map((x) => x.q)).size, items.length);
+  assert.deepEqual(paginaMovimientos(items, 2), primera);
+  assert.deepEqual(paginaMovimientos([], 0), []);
 });

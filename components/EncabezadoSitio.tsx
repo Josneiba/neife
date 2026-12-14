@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { registroAbierto } from "@/lib/cuenta/registro";
 import { usuarioActual } from "@/lib/auth";
 import { salir } from "@/lib/acciones/auth";
 import { Logo } from "./Logo";
-import { NavSitio } from "./NavEnlaces";
+import { EnlaceCuenta, NavSitio } from "./NavEnlaces";
 import { Icono } from "./Iconos";
 import { AccionLanding } from "./AccionLanding";
 
@@ -28,10 +29,12 @@ export async function EncabezadoSitio() {
           <span className="nav-sep" aria-hidden="true" />
           {usuario ? (
             <>
-              <Link href={destino} aria-label={usuario.rol === "cliente" ? "Mi cuenta" : "Mi panel"} title={usuario.rol === "cliente" ? "Mi cuenta" : "Mi panel"} className="nav-icono">
-                <Icono nombre="usuario" tam={20} className="solo-movil" />
-                <span className="txt-escritorio">{usuario.rol === "cliente" ? "Mi cuenta" : "Mi panel"}</span>
-              </Link>
+              <EnlaceCuenta
+                href={destino}
+                hrefInversion={usuario.rol === "cliente" ? "/inversion/cuenta" : destino}
+                texto={usuario.rol === "cliente" ? "Mi cuenta" : "Mi panel"}
+                textoInversion={usuario.rol === "cliente" ? "Mi espacio" : "Mi panel"}
+              />
               <form action={salir}>
                 <button type="submit" className="nav-boton nav-icono" aria-label="Salir" title="Salir">
                   <Icono nombre="salir" tam={20} className="solo-movil" />
@@ -41,13 +44,17 @@ export async function EncabezadoSitio() {
             </>
           ) : (
             <>
-              <Link href="/ingresar" aria-label="Ingresar" title="Ingresar" className="nav-icono">
-                <Icono nombre="usuario" tam={20} className="solo-movil" />
-                <span className="txt-escritorio">Ingresar</span>
-              </Link>
-              <Link href="/registro" className="btn btn-secundario btn-chico nav-opcional">
-                Crear cuenta
-              </Link>
+              <EnlaceCuenta
+                href="/ingresar"
+                hrefInversion="/ingresar?siguiente=%2Finversion%2Fcuenta"
+                texto="Ingresar"
+                textoInversion="Ingresar"
+              />
+              {registroAbierto() ? (
+                <Link href="/registro" className="btn btn-secundario btn-chico nav-opcional">
+                  Crear cuenta
+                </Link>
+              ) : null}
               <AccionLanding ubicacion="encabezado" />
             </>
           )}

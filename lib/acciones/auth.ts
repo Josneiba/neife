@@ -9,6 +9,8 @@ import { permitir, reiniciar } from "../ratelimit";
 import { slugLibre } from "../datos";
 import { enviarVerificacionCorreo } from "../verificacion-correo";
 import { huellaCorreo } from "../huella-correo";
+import { activarArea, esArea } from "../cuenta/areas";
+import { MENSAJE_REGISTRO_CERRADO, registroAbierto } from "../cuenta/registro";
 import {
   datosDeForm,
   erroresPorCampo,
@@ -57,6 +59,7 @@ async function ingresarInterna(_prev: EstadoForm, fd: FormData): Promise<EstadoF
 async function registrarClienteInterna(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
   const datos = datosDeForm(fd);
   const valores = { nombre: datos.nombre ?? "", email: datos.email ?? "" };
+  if (!registroAbierto()) return { error: MENSAJE_REGISTRO_CERRADO, valores };
   const parsed = esquemaRegistroCliente.safeParse(datos);
   if (!parsed.success) return { errores: erroresPorCampo(parsed.error), valores };
 
@@ -84,6 +87,7 @@ async function registrarClienteInterna(_prev: EstadoForm, fd: FormData): Promise
     args: [parsed.data.email, hash, parsed.data.nombre],
   });
   const id = Number(r.lastInsertRowid);
+  await activarArea(id, esArea(datos.area) ? datos.area : "casos", "registro");
   await auditar(id, "registro_cliente", "usuario", id);
   if (!(await enviarVerificacionCorreo(id, parsed.data.email))) {
     return { error: "Creamos tu cuenta, pero no pudimos enviar el enlace de verificación. Solicita otro desde el acceso por código.", valores };
@@ -99,6 +103,7 @@ async function registrarAbogadoInterna(_prev: EstadoForm, fd: FormData): Promise
     titulo: datos.titulo ?? "",
     registro: datos.registro ?? "",
   };
+  if (!registroAbierto()) return { error: MENSAJE_REGISTRO_CERRADO, valores };
   const parsed = esquemaRegistroAbogado.safeParse(datos);
   if (!parsed.success) return { errores: erroresPorCampo(parsed.error), valores };
 
@@ -131,6 +136,7 @@ async function registrarAbogadoInterna(_prev: EstadoForm, fd: FormData): Promise
     sql: "INSERT INTO perfiles (usuario_id, slug, titulo, registro, publicado) VALUES (?, ?, ?, ?, 1)",
     args: [id, slug, parsed.data.titulo, parsed.data.registro],
   });
+  await activarArea(id, "casos", "registro");
   await auditar(id, "registro_abogado", "usuario", id);
   if (!(await enviarVerificacionCorreo(id, parsed.data.email))) {
     return { error: "Creamos tu cuenta, pero no pudimos enviar el enlace de verificación. Solicita otro desde el acceso por código.", valores };

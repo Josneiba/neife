@@ -1,5 +1,5 @@
 import { Pool, type PoolClient } from "pg";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 /**
@@ -47,7 +47,7 @@ export type Db = {
 type Global = typeof globalThis & { __neifePool?: Pool; __neifeListo?: Promise<void> };
 const g = globalThis as Global;
 
-export function opcionesConexionSegura(url: string, permitirNoValidado = false) {
+export function opcionesConexionSegura(url: string, permitirNoValidado = false, ca?: string) {
   const normalizada = url.replace(/^(postgres(?:ql)?:\/\/[^/?#]*@)(?=\/)/i, "$1localhost");
   const connection = new URL(normalizada);
   const hosts = (connection.searchParams.get("host") ?? connection.hostname)
@@ -64,7 +64,7 @@ export function opcionesConexionSegura(url: string, permitirNoValidado = false) 
   }
   return {
     connectionString: connection.toString(),
-    ssl: local ? false : { rejectUnauthorized: !permitirNoValidado },
+    ssl: local ? false : { rejectUnauthorized: !permitirNoValidado, ...(ca ? { ca } : {}) },
   };
 }
 
@@ -73,8 +73,10 @@ function crearPool(): Pool {
   if (!url) {
     throw new Error("Falta DATABASE_URL (la cadena de conexión de Supabase o de tu Postgres). Mira .env.example.");
   }
+  const caFile = process.env.DB_TLS_CA_FILE?.trim();
+  const ca = caFile ? readFileSync(caFile, "utf8") : undefined;
   return new Pool({
-    ...opcionesConexionSegura(url, process.env.DB_TLS_PERMITIR_NO_VALIDO === "1"),
+    ...opcionesConexionSegura(url, process.env.DB_TLS_PERMITIR_NO_VALIDO === "1", ca),
     // En Vercel cada instancia usa pocas conexiones; Supabase las agrupa en su pooler.
     max: process.env.VERCEL ? 3 : 10,
     idleTimeoutMillis: 20_000,

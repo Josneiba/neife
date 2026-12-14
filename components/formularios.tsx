@@ -340,7 +340,7 @@ function Asistente({
   );
 }
 
-export function FormRegistroCliente() {
+export function FormRegistroCliente({ area }: { area?: string }) {
   const { estado, onSubmit, pendiente } = useAccionForm(registrarCliente);
   return (
     <Asistente
@@ -349,6 +349,7 @@ export function FormRegistroCliente() {
       pendiente={pendiente}
       textoFinal="Crear cuenta"
       enviando="Creando cuenta…"
+      extra={area ? <input type="hidden" name="area" value={area} /> : null}
       pasos={[
         {
           titulo: "Tus datos",

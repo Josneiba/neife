@@ -4,6 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { PanelMotores } from "@/components/bolsa/PanelMotores";
 import { PanelIndicadores } from "@/components/bolsa/PanelIndicadores";
 import { PanelEmpresa } from "@/components/bolsa/PanelEmpresa";
+import { PanelResumen } from "@/components/bolsa/PanelResumen";
+import { useEmpresa } from "@/components/bolsa/useEmpresa";
+import { useValoracion } from "@/components/bolsa/useValoracion";
+import { resumirMercado } from "@/lib/bolsa/resumen";
 import { PanelDayTrading } from "@/components/bolsa/PanelDayTrading";
 import { useDayTrading } from "@/components/bolsa/useDayTrading";
 import { leerDayTrading } from "@/lib/bolsa/daytrading";
@@ -32,7 +36,7 @@ type Datos = {
 type Carga = Datos & { clave: string };
 type EstadoAvisos = { clave: string; mensajes: string[] };
 type EstadoCarga = { clave: string; cargando: boolean };
-type Pestana = "motores" | "day" | "indicadores" | "empresa" | "fundamentos" | "datos";
+type Pestana = "resumen" | "motores" | "day" | "indicadores" | "empresa" | "fundamentos" | "datos";
 const INTERVALO: Record<Horizonte, string> = { intradia: "15", swing: "D", largo: "W" };
 const NOMBRE_MERCADO: Record<Mercado, string> = { accion: "Acción", etf: "ETF", cripto: "Criptomoneda", divisa: "Par de divisas", materia: "Materia prima", indice: "Índice" };
 const esNumero = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
@@ -70,7 +74,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
   abrirEn: { texto: string; href: string } | null;
 }) {
   const [carga, setCarga] = useState<Carga | null>(null);
-  const [pestana, setPestana] = useState<Pestana>("motores");
+  const [pestana, setPestana] = useState<Pestana>("resumen");
   const [estadoAvisos, setEstadoAvisos] = useState<EstadoAvisos | null>(null);
   const [estadoCarga, setEstadoCarga] = useState<EstadoCarga | null>(null);
   const clave = demo
@@ -190,15 +194,20 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
   const nombre = activo?.nombre ?? meta?.nombre ?? undefined;
   const esAccion = activo?.mercado === "accion" && !demo;
   const puedeDia = !demo && Boolean(activo?.datos) && activo?.datos?.fuente !== "stooq";
+  const ult = ultimo;
+  const precioResumen = cot?.precio ?? ult?.c ?? null;
   const pestanas: { id: Pestana; texto: string }[] = [
-    { id: "motores", texto: "Motores" },
+    { id: "resumen", texto: "Resumen" },
+    { id: "motores", texto: "Detalle" },
     ...(puedeDia ? [{ id: "day" as const, texto: "Day trading" }] : []),
     { id: "indicadores", texto: "Indicadores" },
     ...(!demo && activo ? [{ id: "empresa" as const, texto: "Empresa" }] : []),
     ...(esAccion ? [{ id: "fundamentos" as const, texto: "Fundamentos" }] : []),
     { id: "datos", texto: "Datos" },
   ];
-  const pestanaActiva = pestanas.some((p) => p.id === pestana) ? pestana : "motores";
+  const pestanaActiva = pestanas.some((p) => p.id === pestana) ? pestana : "resumen";
+  const empresa = useEmpresa(!demo && Boolean(activo) && (pestanaActiva === "resumen" || pestanaActiva === "empresa"), activo?.datos?.simbolo ?? activo?.simbolo ?? "", activo?.mercado ?? "accion", nombre, activo?.nota, tv ?? undefined);
+  const valoracion = useValoracion(esAccion && horizonte !== "intradia" && pestanaActiva === "resumen", activo?.simbolo ?? "", precioResumen);
   const dia = useDayTrading(pestanaActiva === "day" && puedeDia, activo?.datos ?? null, activo?.mercado ?? "accion");
   const lecturaDia = useMemo(
     () => (activo && dia.datos ? leerDayTrading(dia.datos.velas, dia.datos.tfMs, activo.mercado, dia.datos.ahora, dia.datos.meta?.precio, dia.datos.meta?.precioT) : null),
@@ -213,8 +222,17 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
     if (lecturaDia.escenario) { x.push({ etiqueta: "Invalida", precio: lecturaDia.escenario.invalida, tipo: "invalidacion" }); x.push({ etiqueta: "Objetivo 2 R", precio: lecturaDia.escenario.objetivo, tipo: "interes" }); }
     return x;
   }, [lecturaDia]);
+  const nivelesResumen = useMemo<Nivel[] | null>(() => {
+    if (pestanaActiva !== "resumen" || !cargaActual || !activo || !resultado) return null;
+    const r = resumirMercado({ velas: cargaActual.velas, horizonte, mercado: activo.mercado, precio: precioResumen ?? undefined, corto: resultado.corto, largo: resultado.largo, fund: valoracion.fund });
+    if (!r?.entrada.zona) return null;
+    const x: Nivel[] = [{ etiqueta: "Zona técnica", precio: r.entrada.zona.ideal, tipo: "interes" }];
+    if (r.entrada.invalida !== null) x.push({ etiqueta: "Cambio de lectura", precio: r.entrada.invalida, tipo: "invalidacion" });
+    r.entrada.objetivos.forEach((o, i) => x.push({ etiqueta: `Resistencia ${i + 1}`, precio: o.precio, tipo: "referencia" }));
+    for (const m of resultado.niveles) if (m.tipo === "media") x.push(m);
+    return x;
+  }, [pestanaActiva, cargaActual, activo, resultado, horizonte, precioResumen, valoracion.fund]);
   const verDia = pestanaActiva === "day" && dia.datos !== null;
-  const ult = cargaActual?.velas[cargaActual.velas.length - 1];
   const zonas = resultado?.corto?.zonas ?? [];
   const href = tv ? `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tv)}` : abrirEn?.href;
   const simboloTxt = activo?.simbolo ?? "Activo";
@@ -275,7 +293,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
             simbolo={simboloTxt}
             intervalo={verDia ? "5" : INTERVALO[horizonte]}
             velas={verDia ? dia.datos!.velas : cargaActual?.velas ?? null}
-            niveles={verDia ? nivelesDia : resultado?.niveles ?? []}
+            niveles={verDia ? nivelesDia : nivelesResumen ?? resultado?.niveles ?? []}
             zonas={verDia ? [] : zonas}
             moneda={meta?.moneda}
             cargando={cargando}
@@ -290,6 +308,15 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
                 ))}
               </div>
               <div className="ana-tab-panel" role="tabpanel" id={`panel-${pestanaActiva}`} aria-labelledby={`tab-${pestanaActiva}`}>
+                {pestanaActiva === "resumen" ? (
+                  resultado && ult && cargaActual ? (
+                    <PanelResumen
+                      simbolo={simboloTxt} mercado={activo.mercado} horizonte={horizonte} velas={cargaActual.velas} precio={precioResumen ?? ult.c}
+                      corto={resultado.corto} largo={resultado.largo} valoracion={valoracion} empresa={empresa} demo={demo}
+                      irA={(p) => setPestana(p)}
+                    />
+                  ) : <p className="emp-estado" role="status">{cargando ? "El resumen aparece cuando llegan las velas…" : "Sin velas, no hay nada que resumir."}</p>
+                ) : null}
                 {pestanaActiva === "motores" ? (
                   resultado && ult ? (
                     <PanelMotores
@@ -308,7 +335,7 @@ export function ResultadoAutomatico({ activo, demo, horizonte, dividendo, q, avi
                 {pestanaActiva === "indicadores" ? (
                   cargaActual ? <PanelIndicadores velas={cargaActual.velas} meta={meta} intradia={horizonte === "intradia"} /> : <p className="emp-estado">Disponible cuando haya velas.</p>
                 ) : null}
-                {pestanaActiva === "empresa" ? <PanelEmpresa simbolo={activo.datos?.simbolo ?? activo.simbolo} mercado={activo.mercado} nombre={nombre} nota={activo.nota} tv={tv ?? undefined} /> : null}
+                {pestanaActiva === "empresa" ? <PanelEmpresa simbolo={activo.datos?.simbolo ?? activo.simbolo} nombre={nombre} estado={empresa} /> : null}
                 {pestanaActiva === "fundamentos" && ult ? (
                   <PanelFundamentosMercado simbolo={activo.simbolo} precio={ult.c} fecha={new Date(ult.t).toISOString().slice(0, 10)} />
                 ) : null}

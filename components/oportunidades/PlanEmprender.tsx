@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { planEmprender, type InsumoPlan } from "@/lib/oportunidades/plan";
+import { clp, numero } from "@/lib/motor/formato";
+import { calcularSustento, CAMPOS_SUSTENTO, planEmprender, type InsumoPlan } from "@/lib/oportunidades/plan";
 
 const CLAVE = (id: string) => `neife-emprender:${id}`;
 const TOPE_NOTA = 2000;
@@ -41,7 +42,7 @@ function guardar(id: string, datos: Guardado): boolean {
 export function PlanEmprender({ insumo }: { insumo: InsumoPlan }) {
   const plan = useMemo(() => planEmprender(insumo), [insumo]);
   const acciones = useMemo(() => new Set(plan.pasos.flatMap((p) => p.acciones.map((a) => a.id))), [plan]);
-  const notasValidas = useMemo(() => new Set(plan.pasos.flatMap((p) => (p.nota ? [p.nota.id] : []))), [plan]);
+  const notasValidas = useMemo(() => new Set([...plan.pasos.flatMap((p) => p.notas.map((n) => n.id)), ...CAMPOS_SUSTENTO.map((c) => c.id)]), [plan]);
   const [datos, setDatos] = useState<Guardado>({ marcas: [], notas: {} });
   const [persistencia, setPersistencia] = useState<EstadoPersistencia>("cargando");
   const [descargando, setDescargando] = useState(false);
@@ -57,6 +58,7 @@ export function PlanEmprender({ insumo }: { insumo: InsumoPlan }) {
   const total = acciones.size;
   const porcentaje = total ? Math.round((hechas.size / total) * 100) : 0;
   const pasosListos = plan.pasos.filter((p) => p.acciones.every((a) => hechas.has(a.id))).length;
+  const siguiente = plan.pasos.find((p) => !p.acciones.every((a) => hechas.has(a.id)));
   const aplicar = (siguiente: Guardado) => {
     setDatos(siguiente);
     setPersistencia(guardar(insumo.id, siguiente) ? "ok" : "error");
@@ -119,6 +121,12 @@ export function PlanEmprender({ insumo }: { insumo: InsumoPlan }) {
       </div>
       {errorPdf ? <p className="op-emprender-aviso op-emprender-aviso-error" role="alert">{errorPdf}</p> : null}
 
+      {siguiente ? (
+        <p className="op-emprender-siguiente"><b>Tu siguiente paso:</b> <a href={`#paso-${siguiente.id}`}>{siguiente.titulo}</a></p>
+      ) : (
+        <p className="op-emprender-siguiente"><b>Completaste los 5 pasos.</b> Revisa tu plan a los 90 días y decide si sigues, ajustas o cierras.</p>
+      )}
+
       <nav className="op-emprender-nav" aria-label="Pasos del plan">
         {plan.pasos.map((paso, indice) => {
           const listo = paso.acciones.every((a) => hechas.has(a.id));
@@ -148,7 +156,21 @@ export function PlanEmprender({ insumo }: { insumo: InsumoPlan }) {
               <div className="op-emprender-criterio">
                 <b>Qué debes lograr</b>
                 <p>{paso.criterio}</p>
+                <p><b>Meta:</b> {paso.meta}</p>
               </div>
+              <div>
+                <b>Cómo hacerlo</b>
+                <ol className="mt-vineta op-emprender-como">{paso.como.map((c) => <li key={c}>{c}</li>)}</ol>
+              </div>
+              {paso.guion ? (
+                <details className="mt-avanzado">
+                  <summary>Guion de la conversación (7 preguntas)</summary>
+                  <ol className="mt-vineta">{paso.guion.preguntas.map((q) => <li key={q}>{q}</li>)}</ol>
+                  <h4 className="mt-subtitulo">Qué evitar</h4>
+                  <ul className="mt-vineta">{paso.guion.evitar.map((q) => <li key={q}>{q}</li>)}</ul>
+                </details>
+              ) : null}
+              {paso.herramienta === "sustento" ? <CalculoSustento insumo={insumo} datos={datos} aplicar={aplicar} /> : null}
               <ul className="op-emprender-acciones">
                 {paso.acciones.map((a) => (
                   <li key={a.id}>
@@ -166,36 +188,76 @@ export function PlanEmprender({ insumo }: { insumo: InsumoPlan }) {
                   </li>
                 ))}
               </ul>
-              {paso.nota ? (
-                <label className="op-emprender-nota">
-                  <span>{paso.nota.etiqueta}</span>
+              {paso.notas.map((nota) => (
+                <label className="op-emprender-nota" key={nota.id}>
+                  <span>{nota.etiqueta}</span>
                   <textarea
-                    value={datos.notas[paso.nota.id] ?? ""}
+                    value={datos.notas[nota.id] ?? ""}
                     maxLength={TOPE_NOTA}
-                    placeholder={paso.nota.placeholder}
+                    placeholder={nota.placeholder}
                     onChange={(e) => aplicar({
                       marcas: datos.marcas,
-                      notas: { ...datos.notas, [paso.nota!.id]: e.target.value.slice(0, TOPE_NOTA) },
+                      notas: { ...datos.notas, [nota.id]: e.target.value.slice(0, TOPE_NOTA) },
                     })}
                   />
                   <small>Solo en este navegador. Se incluye cuando descargues el PDF.</small>
                 </label>
-              ) : null}
+              ))}
+              <div className="op-emprender-detener">
+                <b>Cuándo detenerte o cambiar de idea</b>
+                <p>{paso.detener}</p>
+              </div>
               <div className="op-emprender-decision">
                 <b>Decisión de avance</b>
                 <p>{paso.decision}</p>
               </div>
-              {paso.enlace ? (
-                paso.enlace.externo ? (
-                  <a className="btn inv-btn inv-btn-auto" href={paso.enlace.href} target="_blank" rel="noopener noreferrer">{paso.enlace.texto}</a>
-                ) : (
-                  <Link className="btn inv-btn inv-btn-auto" href={paso.enlace.href}>{paso.enlace.texto}</Link>
-                )
+              {paso.enlaces.length ? (
+                <ul className="op-emprender-enlaces" aria-label="Enlaces útiles">
+                  {paso.enlaces.map((e) => (
+                    <li key={e.href}>
+                      {e.externo ? <a href={e.href} target="_blank" rel="noopener noreferrer">{e.texto}</a> : <Link href={e.href}>{e.texto}</Link>}
+                    </li>
+                  ))}
+                </ul>
               ) : null}
             </article>
           );
         })}
       </div>
+    </div>
+  );
+}
+
+const aNum = (t: string | undefined): number => (t === undefined || t.trim() === "" ? Number.NaN : Number(t.replace(/[.\s$]/g, "").replace(",", ".")));
+
+/** ¿Lo que queda alcanza para vivir? Aritmética simple con lo que te confirmaron: antes de impuestos y sin garantía. */
+function CalculoSustento({ insumo, datos, aplicar }: { insumo: InsumoPlan; datos: Guardado; aplicar: (g: Guardado) => void }) {
+  const poner = (id: string, v: string) => aplicar({ marcas: datos.marcas, notas: { ...datos.notas, [id]: v.slice(0, 20) } });
+  const precio = aNum(datos.notas["calc-precio"]);
+  const unidades = aNum(datos.notas["calc-unidades"]);
+  const sueldo = aNum(datos.notas["calc-sueldo"]);
+  const r = [precio, unidades, sueldo].every(Number.isFinite) ? calcularSustento(insumo, precio, unidades, sueldo) : null;
+  return (
+    <div className="op-sustento">
+      <b>¿Alcanza para vivir? Con tus cifras</b>
+      <div className="op-sustento-campos">
+        {CAMPOS_SUSTENTO.map((c) => (
+          <label className="op-filtro" key={c.id}>
+            <span>{c.etiqueta}{c.id === "calc-unidades" ? ` (${insumo.unidadPlural})` : " (CLP)"}</span>
+            <input type="text" inputMode="numeric" value={datos.notas[c.id] ?? ""} onChange={(e) => poner(c.id, e.target.value)} placeholder={c.id === "calc-precio" ? String(insumo.precio) : ""} />
+          </label>
+        ))}
+      </div>
+      {r ? (
+        <ul className="op-sustento-resultado">
+          <li>Margen por {insumo.unidad}: <b>{clp(r.margenUnidad)}</b> (con costo variable de referencia de {insumo.costoVariablePct} %).</li>
+          <li>Gastos fijos de referencia: <b>{clp(insumo.costosFijos)}</b> al mes.</li>
+          <li>Te queda al mes, antes de impuestos: <b className={r.gananciaMes < 0 ? "mt-falta" : undefined}>{clp(r.gananciaMes)}</b>. {sueldo > 0 ? (r.cubreSueldo ? "Cubre lo que necesitas para vivir." : "No cubre lo que necesitas para vivir.") : ""}</li>
+          {r.unidadesNecesarias !== null ? <li>Para pagar los gastos fijos y lo que necesitas para vivir tendrías que vender <b>{numero(r.unidadesNecesarias)} {insumo.unidadPlural}</b> al mes; tú estimas {numero(unidades)}.</li> : <li>Con ese precio el margen por unidad no es positivo: sube el precio o baja el costo.</li>}
+          <li>Si vendes 30 % menos de lo que estimas, te quedaría <b className={r.gananciaConMenos < 0 ? "mt-falta" : undefined}>{clp(r.gananciaConMenos)}</b> al mes.</li>
+        </ul>
+      ) : <p className="mt-ayuda">Completa las tres cifras para ver si alcanza. Los gastos fijos y el costo variable son de referencia: reemplázalos con tus cotizaciones en el estimador.</p>}
+      <p className="mt-ayuda">No incluye impuestos ni IVA y supone que las ventas ya llegaron a ese ritmo; en los primeros meses serán menores. Pide a un contador que revise tus cifras.</p>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { getDb, auditar } from "./db";
+import { activarArea } from "./cuenta/areas";
+import { registroAbierto } from "./cuenta/registro";
 import { hashClave, iniciarSesion } from "./auth";
 import { urlSitio } from "./sitio";
 
@@ -86,11 +88,13 @@ export async function iniciarConGoogle(p: PerfilGoogle): Promise<{ id: number; r
   if (!fila) {
     fila = (await d.execute({ sql: "SELECT id, rol, estado FROM usuarios WHERE email = ?", args: [p.email] })).rows[0];
     if (!fila) {
+      if (!registroAbierto()) return null;
       const r = await d.execute({
         sql: "INSERT INTO usuarios (email, password_hash, rol, nombre, estado) VALUES (?, ?, 'cliente', ?, 'activo')",
         args: [p.email, await hashClave(randomBytes(24).toString("base64url")), p.nombre.slice(0, 120)],
       });
       fila = { id: r.lastInsertRowid, rol: "cliente", estado: "activo" };
+      await activarArea(Number(r.lastInsertRowid), "casos", "registro");
     }
     await d.execute({
       sql: "INSERT INTO identidades (proveedor, sub, usuario_id) VALUES ('google', ?, ?) ON CONFLICT DO NOTHING",

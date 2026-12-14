@@ -5,6 +5,7 @@ import { FormIngresar } from "@/components/formularios";
 import { usuarioActual } from "@/lib/auth";
 import { rutaSegura } from "@/lib/guards";
 import { googleActivo } from "@/lib/oauth";
+import { registroAbierto } from "@/lib/cuenta/registro";
 
 export const metadata: Metadata = { title: "Ingresar" };
 export const dynamic = "force-dynamic";
@@ -24,16 +25,21 @@ export default async function Ingresar({
   const sp = await searchParams;
   const uno = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const siguiente = rutaSegura(uno(sp.siguiente), "");
+  const accesoInversion = /^\/inversion\/cuenta(?:\/|\?|$)/.test(siguiente);
+  const hrefRegistro = accesoInversion ? "/registro?area=inversion" : "/registro";
   const u = await usuarioActual();
   if (u) redirect(siguiente || (u.rol === "admin" ? "/admin" : u.rol === "abogado" ? "/panel" : "/cuenta"));
   const aviso = (uno(sp.clave) && AVISOS[`clave:${uno(sp.clave)}`]) || (uno(sp.error) && AVISOS[`error:${uno(sp.error)}`]) || null;
 
   return (
     <div className="contenedor pagina-estrecha">
-      <h1>Ingresar</h1>
-      <p>
-        ¿No tienes cuenta? <Link href="/registro">Crea una</Link>.
-      </p>
+      <h1>{accesoInversion ? "Ingresar a Mi espacio de Inversión" : "Ingresar"}</h1>
+      {accesoInversion ? <p>Tu cuenta comienza con acceso a Inversión. Puedes vincular Casos legales o Propiedades después, si lo autorizas.</p> : null}
+      {registroAbierto() ? (
+        <p>¿No tienes cuenta? <Link href={hrefRegistro}>Crea una</Link>.</p>
+      ) : (
+        <p>Las cuentas nuevas aún no están habilitadas.</p>
+      )}
       {aviso ? (
         <div className={`aviso ${aviso.clase}`} role="status">
           {aviso.texto}

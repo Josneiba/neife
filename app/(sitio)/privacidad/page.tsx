@@ -52,7 +52,10 @@ export default async function Privacidad({ searchParams }: { searchParams: Promi
           persona lo autoriza. Proveedores de infraestructura, base de datos, correo electrónico o autenticación pueden tratar
           datos por cuenta del servicio, según las funciones habilitadas. La puesta en producción debe identificar los proveedores
           y las ubicaciones de tratamiento efectivamente configurados; entre las integraciones opcionales previstas están
-          Supabase/PostgreSQL, Vercel, Resend y Google OAuth. No vendemos datos personales.
+          Supabase/PostgreSQL, Vercel, Resend y Google OAuth. Si usas el verificador de negocios locales, la zona que escribes
+          se consulta en Nominatim y las coordenadas aproximadas se usan para consultar datos públicos de OpenStreetMap mediante
+          Overpass. El texto de la idea de negocio no se envía a esos proveedores. No ingreses una dirección residencial ni
+          información sensible en esa búsqueda. No vendemos datos personales.
         </p>
 
         <h2>Protección y conservación</h2>

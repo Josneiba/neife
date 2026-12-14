@@ -3,8 +3,8 @@ import Link from "next/link";
 import { AvisoCorto } from "@/components/inversion/AvisoInversion";
 import { EstimadorRapido } from "@/components/motor/EstimadorRapido";
 import { cargarContextoSii } from "@/lib/motor/estadisticas";
+import { resolverPlantilla } from "@/lib/descubrimiento/resolver";
 import { economiaDe } from "@/lib/oportunidades/economia";
-import { plantillaPorId } from "@/lib/oportunidades/plantillas";
 
 export const metadata: Metadata = {
   title: "Estimación rápida de un negocio",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaRapido({ searchParams }: { searchParams: Promise<{ oportunidad?: string }> }) {
-  const p = plantillaPorId((await searchParams).oportunidad);
+  const p = await resolverPlantilla((await searchParams).oportunidad);
   const oportunidad = p ? { id: p.id, nombre: p.nombre, idea: p.idea, sugerencias: economiaDe(p).sugerencias } : undefined;
   const contextoSii = cargarContextoSii();
   return (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ACTIVOS_POR_PAGINA, paginaMovimientos } from "@/lib/bolsa/paginacion-movimientos";
 import type { CategoriaMov, Movimiento } from "@/lib/bolsa/movimientos";
 
 const n = (x: number, d: number) => x.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -27,15 +28,18 @@ function Fila({ m }: { m: Movimiento }) {
 }
 
 /**
- * «Mercado ahora»: pestañas por tema que rotan solas cada 6 s (se detienen al pasar el mouse, al enfocar o si la
- * persona elige una). Con `cinta`, agrega arriba una cinta de cotizaciones que corre despacio. Sin datos: no muestra nada.
+ * «Mercado ahora»: pestañas por tema que rotan solas cada 6 s y páginas de activos que avanzan en cada vuelta. La
+ * rotación se detiene al pasar el mouse, al enfocar o si la persona elige una pestaña. Sin datos: no muestra nada.
  */
 export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido = false }: { cinta?: boolean; titulo?: string; embebido?: boolean }) {
   const [cats, setCats] = useState<CategoriaMov[] | null>(null);
   const [i, setI] = useState(0);
+  const [ciclo, setCiclo] = useState(0);
+  const [avances, setAvances] = useState<Record<string, number>>({});
   const [fija, setFija] = useState(false);
   const [encima, setEncima] = useState(false);
   const caja = useRef<HTMLElement>(null);
+  const vueltas = useRef(0);
 
   useEffect(() => {
     const c = new AbortController();
@@ -50,13 +54,22 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
   useEffect(() => {
     if (hay < 2 || fija || encima) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => { if (document.visibilityState === "visible") setI((x) => (x + 1) % hay); }, ROTA_MS);
+    const id = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      setI((x) => (x + 1) % hay);
+      vueltas.current++;
+      if (vueltas.current % hay === 0) setCiclo((x) => x + 1);
+    }, ROTA_MS);
     return () => clearInterval(id);
   }, [hay, fija, encima]);
 
   if (cats === null) return <section className={`mv${embebido ? " mv-embebido" : ""}`} aria-busy="true" aria-label={titulo}><div className="mv-tit">{embebido ? null : <span>{titulo}</span>}</div><p className="mv-vacio" role="status">Consultando el mercado…</p></section>;
   if (!cats.length) return null;
   const cat = cats[Math.min(i, cats.length - 1)]!;
+  const paginas = Math.max(1, Math.ceil(cat.items.length / ACTIVOS_POR_PAGINA));
+  const pagina = ((ciclo + (avances[cat.id] ?? 0)) % paginas + paginas) % paginas;
+  const items = paginaMovimientos(cat.items, pagina);
+  const desde = pagina * ACTIVOS_POR_PAGINA;
   const todas = [...new Map(cats.flatMap((c) => c.items.slice(0, 3)).map((m) => [m.q, m])).values()];
 
   return (
@@ -76,7 +89,15 @@ export function MercadoVivo({ cinta = false, titulo = "Mercado ahora", embebido 
           </div>
         </div>
         <div className="mv-barra" aria-hidden="true">{!fija && !encima && hay > 1 ? <i key={`${cat.id}`} /> : null}</div>
-        <div className="mv-filas" key={cat.id} role="tabpanel">{cat.items.map((m) => <Fila key={m.q} m={m} />)}</div>
+        <div className="mv-filas" key={`${cat.id}-${pagina}`} role="tabpanel">{items.map((m) => <Fila key={m.q} m={m} />)}</div>
+        {paginas > 1 ? (
+          <div className="mv-paginacion">
+            <span aria-live="polite">Activos {desde + 1}–{Math.min(desde + ACTIVOS_POR_PAGINA, cat.items.length)} de {cat.items.length} · página {pagina + 1} de {paginas}</span>
+            <button type="button" onClick={() => setAvances((actuales) => ({ ...actuales, [cat.id]: (actuales[cat.id] ?? 0) + 1 }))}>
+              Ver otros activos
+            </button>
+          </div>
+        ) : null}
         <p className="mv-nota">Datos públicos con posible retraso. Toca un activo para analizarlo.</p>
       </section>
     </>

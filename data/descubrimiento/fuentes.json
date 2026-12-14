@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "nota": "Páginas públicas que el motor revisa directamente (además de Google Noticias). Las direcciones NO están verificadas: si una falla 3 veces seguidas el motor la pausa un día. Agrega o quita entradas libremente. formato: html (listado de titulares) o rss. tipo: oficial, informe o noticia.",
+  "fuentes": [
+    { "id": "gobcl", "nombre": "Gob.cl", "url": "https://www.gob.cl/noticias/", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "sercotec", "nombre": "Sercotec", "url": "https://www.sercotec.cl/noticias/", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "corfo", "nombre": "Corfo", "url": "https://www.corfo.cl/sites/cpp/noticias", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "indap", "nombre": "INDAP", "url": "https://www.indap.gob.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "odepa", "nombre": "Odepa", "url": "https://www.odepa.gob.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "ine", "nombre": "INE", "url": "https://www.ine.gob.cl/prensa/noticias", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "cochilco", "nombre": "Cochilco", "url": "https://www.cochilco.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true }
+  ]
+}

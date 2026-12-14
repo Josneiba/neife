@@ -18,6 +18,7 @@ import "./bolsa.css";
 import "./hub.css";
 import "./analizar.css";
 import "./sala.css";
+import "./resumen.css";
 import "./portada.css";
 import "./ajustes-ui.css";
 import "./panorama-dinamico.css";

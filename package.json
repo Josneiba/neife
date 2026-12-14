@@ -18,7 +18,8 @@
     "cambiar-clave": "tsx scripts/cambiar-clave.ts",
     "limpiar": "tsx scripts/limpiar.ts",
     "biblioteca": "tsx scripts/biblioteca.ts",
-    "demo:crm": "tsx scripts/demo-crm.ts"
+    "demo:crm": "tsx scripts/demo-crm.ts",
+    "descubrir": "tsx scripts/descubrir.ts"
   },
   "engines": {
     "node": ">=20.19 <25"

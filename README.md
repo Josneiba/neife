@@ -46,8 +46,8 @@ La app todavía usa `pg` y SQL directo en sus consultas; la incorporación de Pr
 
 | Rol | Cómo se crea | Qué ve |
 |---|---|---|
-| Persona que pide asesoría | Sin cuenta (solo formulario), o con cuenta en `/registro` sin verificación | `/cuenta` y el enlace de seguimiento de cada solicitud |
-| Abogado o asesor | `/registro?tipo=asesor`. Queda **en verificación** hasta que el administrador lo aprueba | `/panel`: solicitudes, informes, biblioteca (solo lectura), perfil |
+| Persona que pide asesoría o usa Mi espacio | Sin cuenta (solo formulario), o con cuenta verificada si el registro está abierto (`NEIFE_REGISTRO_ABIERTO=1`) | `/cuenta` y `/inversion/cuenta` |
+| Abogado o asesor | `/registro?tipo=asesor`, si el registro está abierto. Queda **en verificación** hasta que el administrador lo aprueba | `/panel`: solicitudes, informes, biblioteca (solo lectura), perfil |
 | Administrador (tú) | `npm run crear-admin` | `/admin`: resumen, biblioteca legal, asesores y actividad. No ve los casos de las personas, solo cantidades |
 
 ## Recorrido

@@ -41,6 +41,28 @@ export function NavSitio({ enlaces }: { enlaces: Enlace[] }) {
   );
 }
 
+export function EnlaceCuenta({
+  href,
+  hrefInversion,
+  texto,
+  textoInversion,
+}: {
+  href: string;
+  hrefInversion: string;
+  texto: string;
+  textoInversion: string;
+}) {
+  const pathname = usePathname();
+  const enInversion = pathname === "/inversion" || pathname.startsWith("/inversion/");
+  const etiqueta = enInversion ? textoInversion : texto;
+  return (
+    <Link href={enInversion ? hrefInversion : href} aria-label={etiqueta} title={etiqueta} className="nav-icono">
+      <Icono nombre="usuario" tam={20} className="solo-movil" />
+      <span className="txt-escritorio">{etiqueta}</span>
+    </Link>
+  );
+}
+
 export function NavLateral({ enlaces, raiz }: { enlaces: Enlace[]; raiz: string }) {
   const pathname = usePathname();
   return (

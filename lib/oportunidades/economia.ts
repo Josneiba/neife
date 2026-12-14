@@ -1,6 +1,6 @@
 import { calcularRapido, entradaVacia, type EntradaRapida } from "../motor/rapido";
 import type { ResultadoEstudio, SupuestosEstudio } from "../motor/tipos";
-import type { Plantilla } from "./plantillas";
+import type { EtapaInversion, ItemInversion, Plantilla } from "./plantillas";
 
 /**
  * Economía de una oportunidad: toma las cifras de REFERENCIA de la plantilla y las pasa por el MISMO motor del estudio
@@ -11,6 +11,28 @@ export type RangoInversion = { bajo: number; tipico: number; alto: number };
 
 export const rangoInversion = (p: Plantilla): RangoInversion =>
   p.inversion.reduce((a, i) => ({ bajo: a.bajo + i.bajo, tipico: a.tipico + i.tipico, alto: a.alto + i.alto }), { bajo: 0, tipico: 0, alto: 0 });
+
+/**
+ * Para qué sirve cada gasto. Si la plantilla no lo indica, se deduce del nombre: trámites, permisos y registros son
+ * «formalizar»; capacitación, portafolio, avisos y primeros contactos son «prueba» (aprender y buscar clientes);
+ * el resto (equipos, stock, local, vehículos) es «operar».
+ */
+export function etapaDe(i: ItemInversion): EtapaInversion {
+  if (i.etapa) return i.etapa;
+  const t = i.item.toLowerCase();
+  if (/constituci|inicio de actividades|registro|inscripci|permiso|patente|tr[aá]mite|sanitari|licencia|certificaci[oó]n de producto|habilitaci[oó]n sanitaria/.test(t)) return "formalizar";
+  if (/capacitaci|curso|formaci[oó]n|portafolio|prototipo|muestra|piloto|marketing|primeros contactos|avisos|visitas a|prospecci/.test(t)) return "prueba";
+  return "operar";
+}
+
+export type DesgloseEtapas = Record<EtapaInversion, number>;
+
+/** Inversión inicial típica separada por para qué sirve cada gasto. La suma es igual a la inversión típica. */
+export function desgloseEtapas(p: Plantilla): DesgloseEtapas {
+  const r: DesgloseEtapas = { prueba: 0, formalizar: 0, operar: 0 };
+  for (const i of p.inversion) r[etapaDe(i)] += i.tipico;
+  return r;
+}
 
 export const redondearArriba = (n: number, paso = 500_000): number => Math.ceil(n / paso) * paso;
 

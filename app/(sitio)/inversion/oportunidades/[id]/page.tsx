@@ -4,19 +4,23 @@ import { notFound } from "next/navigation";
 import { AvisoCorto } from "@/components/inversion/AvisoInversion";
 import { Etiq } from "@/components/motor/Etiq";
 import { HaceTiempo } from "@/components/oportunidades/HaceTiempo";
+import { VerificadorLocal } from "@/components/oportunidades/VerificadorLocal";
+import { resolverPlantilla } from "@/lib/descubrimiento/resolver";
+import { ipActual } from "@/lib/guards";
+import { permitir } from "@/lib/ratelimit";
 import { ESTADOS, NOTA_ESTADOS } from "@/lib/motor/contenido";
 import { clp, numero } from "@/lib/motor/formato";
-import { canalesCaptacion, clientesObjetivo } from "@/lib/oportunidades/captacion";
+import { canalesCaptacion, clientesObjetivo, formulaOfertaMinima, guionEntrevista } from "@/lib/oportunidades/captacion";
 import { economiaDe } from "@/lib/oportunidades/economia";
-import { senalDe } from "@/lib/oportunidades/fuentes";
+import { senalDe, senalLocalDe } from "@/lib/oportunidades/fuentes";
 import { insumoPlanDe, textoUmbral } from "@/lib/oportunidades/plan";
-import { PLANTILLAS, plantillaPorId } from "@/lib/oportunidades/plantillas";
-import { NOMBRE_FUERZA } from "@/lib/oportunidades/senales";
+import { PLANTILLAS } from "@/lib/oportunidades/plantillas";
+import { NOMBRE_FUERZA, normalizarLocalidad } from "@/lib/oportunidades/senales";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const p = plantillaPorId((await params).id);
+  const p = await resolverPlantilla((await params).id);
   return p ? { title: `${p.nombre} · Oportunidades`, description: p.resumen } : { title: "Oportunidad no encontrada" };
 }
 
@@ -33,9 +37,19 @@ const ESC = [
 const meses = (n: number | null, h: number) => (n === null ? `No en ${h} meses` : n === 0 ? "—" : `${n} meses`);
 const SERVICIOS_GRATUITOS = [
   {
-    nombre: "Mi Empresa en un Día / portal emprendedor SII",
-    texto: "Orientación gratuita para formalizar, iniciar actividades y conocer obligaciones. Revisa qué trámites tienen costo.",
+    nombre: "Portal emprendedor del SII",
+    texto: "Orientación para iniciar actividades y conocer obligaciones tributarias. El inicio de actividades no tiene costo; otros trámites sí pueden tenerlo.",
     href: "https://www.sii.cl/portales/emprendedor/",
+  },
+  {
+    nombre: "Tu Empresa en un Día",
+    texto: "Constitución de sociedades en línea y sin costo, si decides no operar como persona natural. Consulta antes con un contador qué te conviene.",
+    href: "https://www.tuempresaenundia.cl",
+  },
+  {
+    nombre: "Sercotec (Centros de Negocios)",
+    texto: "Orientación y fondos para emprendedores. Los requisitos, cupos y convocatorias cambian: revisa la vigencia en la fuente oficial.",
+    href: "https://www.sercotec.cl",
   },
   {
     nombre: "SENCE",
@@ -44,10 +58,18 @@ const SERVICIOS_GRATUITOS = [
   },
 ] as const;
 
-export default async function PaginaOportunidad({ params }: { params: Promise<{ id: string }> }) {
-  const p = plantillaPorId((await params).id);
+export default async function PaginaOportunidad({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ comuna?: string }> }) {
+  const p = await resolverPlantilla((await params).id);
   if (!p) notFound();
   const [{ senal, actualizado, fuenteDisponible }, e] = [await senalDe(p), economiaDe(p)];
+  const comunaPedida = (await searchParams).comuna;
+  const comuna = normalizarLocalidad(comunaPedida);
+  const comunaInvalida = !!comunaPedida && !comuna;
+  const limitado = !!comuna && !(await permitir(`oportunidad-local:${await ipActual()}`, 20, 600_000));
+  const local = comuna && !limitado ? await senalLocalDe(p, comuna) : null;
+  // Sin noticias que la respalden (ni nacionales ni de la comuna) no hay una necesidad demostrada: no se invita a emprender.
+  const sinRespaldo = senal.fuerza === "ninguna" && !local?.senal.noticias.length;
+  const guion = guionEntrevista(clp(p.modelo.precio), p.modelo.unidad);
   const r = e.resultado;
   const s = e.supuestos;
   const central = r.escenarios.central.resumen;
@@ -58,6 +80,7 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
   const canales = canalesCaptacion(p);
   const equilibrio = central.beUnidades === null ? null : Math.ceil(central.beUnidades);
   const insumo = insumoPlanDe(p, e);
+  const etapas = insumo.etapas;
   const emprender = `/inversion/oportunidades/${p.id}/emprender`;
 
   return (
@@ -71,12 +94,15 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
       </header>
 
       <div className="contenedor inv-land-cuerpo op-detalle">
-        <div className="op-emprender-inicio">
-          <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>
-          <p className="mt-ayuda">Abre una página separada con cinco decisiones, seguimiento y descarga PDF.</p>
-        </div>
+        {sinRespaldo ? null : (
+          <div className="op-emprender-inicio">
+            <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>
+            <p className="mt-ayuda">Abre una página con cinco pasos para comprobar si tendrías clientes y si puedes cumplir la necesidad, con seguimiento y descarga PDF.</p>
+          </div>
+        )}
         <section className="mt-tarjeta" aria-labelledby="op-1">
           <h2 id="op-1">1 · Por qué se necesita ahora <span className={`op-fuerza op-fuerza-${senal.fuerza}`}>{NOMBRE_FUERZA[senal.fuerza]}</span></h2>
+          {sinRespaldo ? <p className="mt-aviso"><b>Sin respaldo hoy.</b> No hay noticias recientes que muestren que esto se necesita. Sin evidencia de una deficiencia no hay una necesidad demostrada, así que no se recomienda avanzar. Puedes revisar las noticias de tu comuna más abajo.</p> : null}
           {senal.noticias.length ? (
             <>
               <p><Etiq e="OBSERVED" /> {senal.noticias.length} {senal.noticias.length === 1 ? "noticia reciente" : "noticias recientes"} de {senal.nMedios} {senal.nMedios === 1 ? "medio" : "medios"} apuntan en esta dirección:</p>
@@ -92,9 +118,48 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
               </ul>
             </>
           ) : (
-            <p className="mt-aviso">{fuenteDisponible ? "No encontré noticias recientes que apunten a esta necesidad. Aparece como idea de referencia, sin señal actual: antes de avanzar, verifica por tu cuenta si hoy existe la demanda." : "No pude consultar las noticias ahora, así que no sé si hoy hay señal. Aparece como idea de referencia; vuelve a intentar en unos minutos."}</p>
+            <p className="mt-aviso">{fuenteDisponible ? "No encontré noticias recientes que apunten a esta necesidad. Sin respaldo no la presentamos como una necesidad: antes de avanzar, necesitarías una evidencia propia y verificable de que existe." : "No pude consultar las noticias ahora, así que no sé si hoy hay señal. Aparece como idea de referencia; vuelve a intentar en unos minutos."}</p>
           )}
           <p><Etiq e="DERIVED" /> <b>Cómo se conecta con una necesidad:</b> {p.porQue}</p>
+          <div className="op-competencia">
+            <h3 className="mt-subtitulo">Quién lo resuelve hoy <Etiq e="ASSUMPTION" /></h3>
+            {p.competencia?.length ? <ul className="mt-vineta">{p.competencia.map((c) => <li key={c}>{c}</li>)}</ul> : <p>Busca quién ya ofrece algo parecido: cuántos son, qué cobran y qué reclaman sus clientes. Si no encuentras a nadie, puede ser un hueco o falta de demanda.</p>}
+            <p className="mt-ayuda">Es una lista de partida, no un estudio de tu zona: confírmala con tu propia búsqueda.</p>
+          </div>
+          <form method="get" className="op-comuna" action={`/inversion/oportunidades/${p.id}`}>
+            <label className="op-filtro">
+              <span>Ver noticias de mi comuna o ciudad</span>
+              <input type="text" name="comuna" defaultValue={comuna ?? ""} maxLength={40} placeholder="Ej. Temuco" autoComplete="off" />
+            </label>
+            <button type="submit" className="pan-boton">Buscar noticias locales</button>
+          </form>
+          {comunaInvalida ? <p className="mt-aviso">Escribe solo el nombre de la comuna o ciudad (3 a 40 letras).</p> : null}
+          {limitado ? <p className="mt-aviso">Hiciste muchas búsquedas seguidas. Espera unos minutos e inténtalo otra vez.</p> : null}
+          {local ? (
+            local.senal.noticias.length ? (
+              <>
+                <p><Etiq e="OBSERVED" /> Noticias que mencionan {local.localidad}:</p>
+                <ul className="pan-lista op-noticias">
+                  {local.senal.noticias.map((n) => (
+                    <li key={n.url}>
+                      <a href={n.url} target="_blank" rel="noopener noreferrer">
+                        <span className="pan-titulo">{n.titulo}</span>
+                        <small>{n.fuente}{n.fecha ? <> · <HaceTiempo desde={n.fecha} /></> : null}</small>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="mt-ayuda">{local.fuenteDisponible ? `No encontré noticias recientes de ${local.localidad} sobre esto. No significa que no haya demanda: las comunas pequeñas rara vez salen en las noticias. Compruébalo con vecinos y con el análisis de tu zona.` : "No pude consultar las noticias ahora; vuelve a intentar en unos minutos."}</p>
+            )
+          ) : null}
+          {p.local ? (
+            <details className="mt-avanzado" open>
+              <summary>¿Está saturada tu zona? Verificador para {p.nombre.toLowerCase()}</summary>
+              <VerificadorLocal info={p.local} nombre={p.idea} />
+            </details>
+          ) : null}
           <p className="mt-ayuda">Las noticias muestran qué está pasando. La conexión con una oportunidad es una inferencia para comprobar con personas reales, en el plan de emprender. Los titulares los encuentra una regla automática; léelos completos antes de decidir.{actualizado ? <> Noticias consultadas <HaceTiempo desde={actualizado} />.</> : null}</p>
         </section>
 
@@ -112,6 +177,11 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
           ) : (
             <p className="mt-ayuda">No encontré una noticia reciente que identifique al cliente: esta lista es una estimación basada en el tipo de negocio. Valida por tu cuenta antes de contactar.</p>
           )}
+          <details className="mt-avanzado op-plan-detalle">
+            <summary>Cómo preguntarles (guion de 7 preguntas)</summary>
+            <ol className="mt-vineta">{guion.preguntas.map((q) => <li key={q}>{q}</li>)}</ol>
+            <p className="mt-ayuda">Pregunta por lo que ya hicieron y pagaron, no por lo que «les gustaría». Evita: {guion.evitar.join(" ")}</p>
+          </details>
           <details className="mt-avanzado op-plan-detalle">
             <summary>Ver dónde buscar, cómo contactar y validar</summary>
             <div className="op-plan-captacion">
@@ -140,6 +210,9 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
           <h2 id="op-3">3 · Qué le ofrecerías</h2>
           <p>{p.queHacer}</p>
           <p className="mt-ayuda">Esta es la primera oferta, la que puedes probar con un cliente. La empresa completa viene después, si alguien la quiere y los números cierran.</p>
+          <h3 className="mt-subtitulo">Tu oferta mínima, en una frase <Etiq e="ASSUMPTION" /></h3>
+          <p className="op-oferta">{formulaOfertaMinima(objetivos[0] ?? "tu cliente", clp(p.modelo.precio), p.modelo.unidad)}</p>
+          <p className="mt-ayuda">Completa los corchetes con lo que te confirmen los clientes. Si no puedes llenarlos, todavía no tienes una oferta que probar.</p>
           <h3 className="mt-subtitulo">Habilidades que necesitas</h3>
           <ul className="mt-vineta">{p.habilidades.map((h) => <li key={h}>{h}</li>)}</ul>
           {p.inicioSinCapital ? <p className="mt-ayuda"><b>Inicio sin capital:</b> puedes empezar usando herramientas propias; todavía hay costos de constitución, permisos, formación o materiales.</p> : null}
@@ -168,6 +241,12 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
             <li><small>Para sostener los primeros meses <Etiq e="DERIVED" /></small><b>{clp(extra)}</b></li>
             <li><small>Dinero total necesario</small><b>{clp(e.capitalTotal)}</b></li>
           </ul>
+          <ul className="mt-fichas" aria-label="Para qué sirve la inversión típica">
+            <li><small>Para aprender y probar con clientes</small><b>{clp(etapas.prueba)}</b></li>
+            <li><small>Para formalizar y cumplir</small><b>{clp(etapas.formalizar)}</b></li>
+            <li><small>Para operar (equipos, stock, local, vehículos)</small><b>{clp(etapas.operar)}</b></li>
+          </ul>
+          <p className="mt-ayuda">Intenta probar la demanda con la menor parte posible (preventa, muestra, arriendo del equipo, subcontratar) antes de comprar lo que sirve para operar. Ninguna de estas cifras incluye un sueldo para ti.</p>
           <p className="mt-ayuda">«Para sostener los primeros meses» lo calcula el motor: gastos fijos, cobros y pagos a crédito y un arranque gradual de las ventas, hasta que el negocio se sostiene solo.</p>
           <details className="mt-avanzado">
             <summary>Qué necesitas para operar</summary>
@@ -201,14 +280,16 @@ export default async function PaginaOportunidad({ params }: { params: Promise<{ 
           <h2 id="op-5">5 · ¿Es rentable para ti?</h2>
           <p>La noticia no decide la rentabilidad. Estos números sirven para decidir si sigues, cuando los compares con lo que te digan los clientes del paso 2.</p>
           <p><Etiq e="ASSUMPTION" /> {textoUmbral(insumo)} {equilibrio === null ? "Mientras tus costos reales no dejen margen para los gastos fijos, constituir la empresa puede esperar." : "Si en las conversaciones nadie pagaría cerca de ese precio, o no aparece ese volumen, los números no cierran y constituir la empresa puede esperar."}</p>
+          <p className="mt-ayuda">El modelo no descuenta un sueldo para ti: lo que queda como ganancia es lo que te pagas tú más la utilidad, antes de impuestos. En el plan de emprender puedes comprobar si alcanza para vivir.</p>
           <ul className="op-cta-resumen">
             <li><small>Ganancia mensual de referencia</small><b>{clp(e.gananciaMensual)}</b></li>
             <li><small>Dinero total necesario</small><b>{clp(e.capitalTotal)}</b></li>
             <li><small>Recuperas la inversión</small><b>{meses(e.mesesRecuperacion, s.horizonteMeses)}</b></li>
           </ul>
           <div className="op-emprender-acciones">
-            <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>
+            {sinRespaldo ? null : <Link className="btn inv-btn inv-btn-auto op-emprender-btn" href={emprender}>Voy a emprender con este negocio</Link>}
             <Link className="btn inv-btn inv-btn-auto" href={idea}>Evaluar mi rentabilidad con mis números</Link>
+            {sinRespaldo ? null : <Link className="btn inv-btn inv-btn-sec inv-btn-auto" href={`/inversion/cuenta/ruta/nueva?oportunidad=${p.id}`}>Crear mi ruta con esta oportunidad</Link>}
           </div>
           <details className="mt-avanzado">
             <summary>Ver los fundamentos de estos números <Etiq e="FORECAST" /></summary>

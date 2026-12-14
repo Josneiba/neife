@@ -75,8 +75,8 @@ export function PanelMotores({ mesa, corto, largo, datosDemo, dividendoVista, ac
         </ul>
       </section>
 
-      <section aria-label="Miradas de riesgo">
-        <h3 className="mot-tit">Tres miradas de riesgo</h3>
+      <details className="mot-mas" aria-label="Miradas de riesgo">
+        <summary>Tres miradas de riesgo</summary>
         <ul className="mot-lentes">
           {mesa.riesgo.map((m) => (
             <li key={m.agente} data-veredicto={m.veredicto}>
@@ -86,7 +86,7 @@ export function PanelMotores({ mesa, corto, largo, datosDemo, dividendoVista, ac
             </li>
           ))}
         </ul>
-      </section>
+      </details>
 
       {s.cambiaria.length ? (
         <section aria-label="Qué cambiaría la lectura">
@@ -95,7 +95,7 @@ export function PanelMotores({ mesa, corto, largo, datosDemo, dividendoVista, ac
         </section>
       ) : null}
 
-      <details className="mot-mas" open>
+      <details className="mot-mas">
         <summary>Movimiento de velas</summary>
         <MovimientoVelas corto={corto} largo={largo} claridad={s.claridad} datosDemo={datosDemo} dividendoVista={dividendoVista} accionDividendo={accionDividendo} />
       </details>

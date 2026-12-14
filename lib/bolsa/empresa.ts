@@ -1,4 +1,5 @@
 import { buscarYahoo, pedirJson, type NoticiaCruda } from "./busqueda";
+import { esFuturo, parseCalendario, tonoGeneral, tonoTitular, type FechaEvento, type TonoGeneral, type TonoNoticia } from "./noticias";
 import type { Mercado } from "./tipos";
 
 /**
@@ -9,12 +10,13 @@ import type { Mercado } from "./tipos";
  *  - para materias primas, divisas e índices: la nota del catálogo propio.
  * Si algo falla, esa parte queda vacía y la pantalla lo dice; nunca se inventa texto.
  */
-export type Noticia = NoticiaCruda;
+export type Noticia = NoticiaCruda & { tono?: TonoNoticia; futuro?: boolean };
 export type Perfil = {
   nombre: string | null; sector: string | null; industria: string | null; bolsa: string | null;
   descripcion: string | null; fuenteDescripcion: { nombre: string; url: string } | null;
 };
-export type Empresa = { perfil: Perfil; noticias: Noticia[]; enlaces: Array<{ nombre: string; url: string }>; avisos: string[] };
+export type Proximos = { fechas: FechaEvento[]; titulares: Noticia[]; calendarios: Array<{ nombre: string; url: string }>; aviso: string | null };
+export type Empresa = { perfil: Perfil; noticias: Noticia[]; tono: TonoGeneral; proximos: Proximos; enlaces: Array<{ nombre: string; url: string }>; avisos: string[] };
 export type EntradaEmpresa = { simbolo: string; mercado: Mercado; nombre?: string | null; nota?: string | null; tv?: string | null };
 
 const UA = "Mozilla/5.0 (compatible; NeifeBot/1.0; herramienta educativa)";
@@ -79,6 +81,59 @@ function consultaNoticias(e: EntradaEmpresa): string {
   return `${nombre || e.simbolo.replace(/\.[A-Z]{1,3}$/, "")} acciones`;
 }
 
+function consultaProximos(e: EntradaEmpresa): string {
+  const nombre = (e.nombre ?? "").replace(/\s*\(.*?\)\s*/g, " ").trim() || e.simbolo.replace(/\.[A-Z]{1,3}$/, "");
+  if (e.mercado === "accion") return `${nombre} próximos resultados OR "se espera" OR anunciará OR "junta de accionistas"`;
+  if (e.mercado === "cripto") return `${nombre} próxima actualización OR "se espera" OR lanzamiento OR calendario`;
+  return `${nombre} próxima semana OR "se espera" OR calendario OR decisión`;
+}
+
+export function calendariosExternos(e: EntradaEmpresa): Array<{ nombre: string; url: string }> {
+  const s = encodeURIComponent(e.simbolo);
+  const out: Array<{ nombre: string; url: string }> = [];
+  if (e.mercado === "accion") out.push({ nombre: "Calendario de resultados", url: `https://finance.yahoo.com/calendar/earnings?symbol=${s}` });
+  if (e.mercado === "cripto") out.push({ nombre: "Calendario de eventos cripto", url: "https://coinmarketcal.com/en/" });
+  out.push({ nombre: "Calendario económico", url: "https://www.tradingview.com/economic-calendar/" });
+  out.push({ nombre: "Reuniones de la Fed", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" });
+  return out;
+}
+
+let sesionYahoo: { cookie: string; crumb: string; hasta: number } | null = null;
+
+async function conTiempo<T>(ms: number, f: (s: AbortSignal) => Promise<T>): Promise<T | null> {
+  const control = new AbortController();
+  const timer = setTimeout(() => control.abort(), ms);
+  try { return await f(control.signal); } catch { return null; } finally { clearTimeout(timer); }
+}
+
+async function obtenerSesionYahoo(): Promise<{ cookie: string; crumb: string } | null> {
+  if (sesionYahoo && sesionYahoo.hasta > Date.now()) return sesionYahoo;
+  const cookie = await conTiempo(5000, async (signal) => {
+    const r = await fetch("https://fc.yahoo.com", { headers: { "user-agent": UA }, redirect: "manual", signal });
+    return r.headers.getSetCookie().map((c) => c.split(";")[0]).filter(Boolean).join("; ");
+  });
+  if (!cookie) return null;
+  const crumb = await conTiempo(5000, async (signal) => {
+    const r = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { "user-agent": UA, cookie }, signal });
+    return r.ok ? (await r.text()).trim() : "";
+  });
+  if (!crumb || crumb.length > 40 || /[<\s]/.test(crumb)) return null;
+  sesionYahoo = { cookie, crumb, hasta: Date.now() + 3_600_000 };
+  return sesionYahoo;
+}
+
+async function traerFechasProximas(simbolo: string): Promise<{ fechas: FechaEvento[]; aviso: string | null }> {
+  const ses = await obtenerSesionYahoo();
+  if (!ses) return { fechas: [], aviso: "El calendario de fechas de Yahoo Finance no respondió; consulta los calendarios externos para confirmar." };
+  const url = `https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(simbolo)}?modules=calendarEvents&crumb=${encodeURIComponent(ses.crumb)}`;
+  const payload = await conTiempo(6000, async (signal) => {
+    const r = await fetch(url, { headers: { "user-agent": UA, cookie: ses.cookie, accept: "application/json" }, signal, next: { revalidate: 3600 } });
+    return r.ok ? ((await r.json()) as unknown) : null;
+  });
+  if (!payload) return { fechas: [], aviso: "El calendario de fechas de Yahoo Finance no respondió; consulta los calendarios externos para confirmar." };
+  return { fechas: parseCalendario(payload, Date.now()), aviso: null };
+}
+
 // ---------- Descripción (Wikipedia) ----------
 const ES_EMPRESA = /empresa|compañ[ií]a|sociedad|company|corporation|corporaci[oó]n|banco|bank|fondo|fund|holding|grupo|conglomerad|multinacional|aerol[ií]nea|airline|minera|mining|cadena|retail|fabricante|manufactur|plataforma|firma|business|negocio|índice|index|criptomoneda|cryptocurrency|moneda|currency|bolsa/i;
 
@@ -131,9 +186,11 @@ export async function traerEmpresa(e: EntradaEmpresa): Promise<Empresa> {
   const perfil: Perfil = { nombre: e.nombre ?? null, sector: null, industria: null, bolsa: null, descripcion: e.nota ?? null, fuenteDescripcion: null };
 
   const consulta = e.simbolo.length <= 24 ? e.simbolo : e.nombre ?? e.simbolo;
-  const [yahoo, rss] = await Promise.all([
+  const [yahoo, rss, rssProx, calendario] = await Promise.all([
     buscarYahoo(consulta, { noticias: 8 }),
     pedirTexto(`https://news.google.com/rss/search?q=${encodeURIComponent(consultaNoticias(e))}&hl=es-419&gl=CL&ceid=CL:es-419`),
+    pedirTexto(`https://news.google.com/rss/search?q=${encodeURIComponent(consultaProximos(e))}&hl=es-419&gl=CL&ceid=CL:es-419`),
+    e.mercado === "accion" ? traerFechasProximas(e.simbolo) : Promise.resolve({ fechas: [] as FechaEvento[], aviso: null }),
   ]);
 
   const mismo = yahoo.cotizaciones.find((c) => c.simbolo.toUpperCase() === e.simbolo.toUpperCase().replace("-USD", "-USD"));
@@ -159,5 +216,26 @@ export async function traerEmpresa(e: EntradaEmpresa): Promise<Empresa> {
   noticias.sort((a, b) => (b.fecha ?? 0) - (a.fecha ?? 0));
   if (!noticias.length) avisos.push("No pude traer noticias ahora (las fuentes gratuitas a veces no responden). Prueba de nuevo en unos minutos.");
 
-  return { perfil, noticias: noticias.slice(0, 8), enlaces: enlacesExternos(e), avisos };
+  const etiquetadas = noticias.slice(0, 8).map((n): Noticia => ({ ...n, tono: tonoTitular(n.titulo), futuro: esFuturo(n.titulo) }));
+  const hace14d = Date.now() - 14 * 864e5;
+  const vistosProx = new Set<string>();
+  const titulares: Noticia[] = [];
+  for (const n of [...etiquetadas, ...(rssProx ? parseRss(rssProx, 10) : [])]) {
+    const k = n.titulo.toLowerCase().slice(0, 60);
+    if (vistosProx.has(k) || !esFuturo(n.titulo) || (n.fecha !== null && n.fecha < hace14d)) continue;
+    vistosProx.add(k);
+    titulares.push({ ...n, tono: tonoTitular(n.titulo), futuro: true });
+  }
+  titulares.sort((a, b) => (b.fecha ?? 0) - (a.fecha ?? 0));
+
+  return {
+    perfil, noticias: etiquetadas, tono: tonoGeneral(etiquetadas),
+    proximos: {
+      fechas: calendario.fechas,
+      titulares: titulares.slice(0, 4),
+      calendarios: calendariosExternos(e),
+      aviso: calendario.aviso,
+    },
+    enlaces: enlacesExternos(e), avisos,
+  };
 }

@@ -104,6 +104,10 @@ body:has([data-seccion="inversion"]) { background: var(--sb-fondo); }
 .mv-precio { grid-area: precio; font: 600 1.05rem var(--sb-datos); }
 .mv-cambio { grid-area: cambio; font: 700 0.8rem var(--sb-datos); }
 .mv-cambio[data-sube="true"] { color: var(--sb-sube); } .mv-cambio[data-sube="false"] { color: var(--sb-baja); }
+.mv-paginacion { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 16px; border-top: 1px solid var(--sb-linea); color: var(--sb-suave); font: 0.72rem var(--sb-datos); }
+.mv-paginacion button { min-height: 34px; padding: 0 12px; border: 1px solid var(--sb-linea); background: transparent; color: var(--sb-texto); font: 700 0.64rem var(--sb-titulo); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.mv-paginacion button:hover { border-color: var(--sb-azul-c); background: var(--sb-panel-2); }
+.mv-paginacion button:focus-visible { outline: 2px solid var(--sb-latón); outline-offset: 2px; }
 .mv-nota, .mv-vacio { padding: 10px 16px 12px; color: var(--sb-suave); font: 0.76rem var(--sb-datos); }
 
 /* ---------- Analizar: página, buscador ---------- */
@@ -241,6 +245,7 @@ body:has([data-seccion="inversion"]) { background: var(--sb-fondo); }
   .ana-tabs { grid-template-columns: repeat(2, 1fr); } .ana-tabs button:nth-child(3n) { border-right: 1px solid var(--sb-linea); } .ana-tabs button:nth-child(2n) { border-right: 0; } .ana-tabs button:nth-child(-n+3) { border-top: 1px solid var(--sb-linea); } .ana-tabs button:nth-child(-n+2) { border-top: 0; }
   .dt-niveles, .dt-plan { grid-template-columns: repeat(2, 1fr); } .dt-velas { grid-template-columns: repeat(3, 1fr); }
   .mv-filas { grid-template-columns: 1fr; }
+  .mv-paginacion { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mv-cinta-i, .mv-barra i, .ana-pt, .dt-vivo i, .mv-filas { animation: none; }
