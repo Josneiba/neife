@@ -18,7 +18,7 @@ const n = Number(args[args.indexOf("--n") + 1]) || 24;
 async function main() {
   if (args.includes("--diagnostico")) {
     const g = await consultarNoticias("escasez Chile when:7d");
-    console.log(`Google Noticias: ${g.ok ? `OK (${g.items.length} titulares)` : `FALLA (${g.limitada ? "límite de uso" : `estado ${g.estado ?? "sin respuesta"}`})`}`);
+    console.log(`Google Noticias + Bing Noticias: ${g.ok ? `OK (${g.items.length} titulares combinados)` : `FALLA (${g.limitada ? "límite de uso" : `estado ${g.estado ?? "sin respuesta"}`})`}`);
     const f = construirFrontera();
     const est = await crearAlmacenPg().estadoFrontera();
     const clases = new Map<string, { total: number; cubiertas: number }>();

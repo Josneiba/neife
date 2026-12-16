@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nota": "Páginas públicas que el motor revisa directamente (además de Google Noticias). Las direcciones NO están verificadas: si una falla 3 veces seguidas el motor la pausa un día. Agrega o quita entradas libremente. formato: html (listado de titulares) o rss. tipo: oficial, informe o noticia.",
+  "nota": "Páginas públicas que el motor revisa directamente (además de Google Noticias y Bing Noticias). Si una falla 3 veces seguidas el motor la pausa un día. formato: html (listado de titulares) o rss. tipo: oficial, informe o noticia.",
   "fuentes": [
     { "id": "gobcl", "nombre": "Gob.cl", "url": "https://www.gob.cl/noticias/", "formato": "html", "tipo": "oficial", "activa": true },
     { "id": "sercotec", "nombre": "Sercotec", "url": "https://www.sercotec.cl/noticias/", "formato": "html", "tipo": "oficial", "activa": true },
@@ -8,6 +8,9 @@
     { "id": "indap", "nombre": "INDAP", "url": "https://www.indap.gob.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true },
     { "id": "odepa", "nombre": "Odepa", "url": "https://www.odepa.gob.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true },
     { "id": "ine", "nombre": "INE", "url": "https://www.ine.gob.cl/prensa/noticias", "formato": "html", "tipo": "oficial", "activa": true },
-    { "id": "cochilco", "nombre": "Cochilco", "url": "https://www.cochilco.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true }
+    { "id": "cochilco", "nombre": "Cochilco", "url": "https://www.cochilco.cl/noticias", "formato": "html", "tipo": "oficial", "activa": true },
+    { "id": "cooperativa-economia", "nombre": "Cooperativa Economía", "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_5___1.xml", "formato": "rss", "tipo": "noticia", "activa": true },
+    { "id": "diario-financiero", "nombre": "Diario Financiero", "url": "https://www.df.cl/noticias/site/list/port/rss.xml", "formato": "rss", "tipo": "noticia", "activa": true },
+    { "id": "ciper", "nombre": "CIPER Chile", "url": "https://www.ciperchile.cl/feed/", "formato": "rss", "tipo": "noticia", "activa": true }
   ]
 }

@@ -34,7 +34,7 @@ export async function GET(req: Request) {
       after(async () => {
         try {
           if (await permitir("descubrimiento:fondo", 1, 20 * 60_000)) {
-            await ejecutarCorrida({ almacen, origen: "usuario", maxConsultas: 8, maxMs: 40_000 });
+            await ejecutarCorrida({ almacen, origen: "usuario", maxConsultas: 16, maxMs: 50_000 });
           }
         } catch (error) {
           console.error("[descubrimiento] Falló la búsqueda en segundo plano.", error);
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   }
   const almacen = crearAlmacenPg();
   try {
-    const r = await ejecutarCorrida({ almacen, origen: "usuario", maxConsultas: 8, maxMs: 30_000 });
+    const r = await ejecutarCorrida({ almacen, origen: "usuario", maxConsultas: 16, maxMs: 50_000 });
     const nuevos = [];
     const oportunidadesNuevas = [];
     const hallazgosNuevos = await Promise.all(r.slugsNuevos.slice(0, 30).map((slug) => almacen.obtener(slug)));

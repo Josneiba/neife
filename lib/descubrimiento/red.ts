@@ -25,11 +25,37 @@ async function pedir(url: string, ms: number, accept: string): Promise<{ estado:
 }
 
 export async function consultarNoticias(q: string, ms = 6000): Promise<Respuesta> {
-  const r = await pedir(`${baseNoticias()}?q=${encodeURIComponent(q)}&hl=es-419&gl=CL&ceid=CL:es-419`, ms, "application/rss+xml, application/xml, text/xml");
-  if (!r) return { ok: false, items: [] };
-  if (r.estado === 429 || r.estado === 403 || r.estado === 503) return { ok: false, items: [], limitada: true, estado: r.estado };
-  if (r.estado < 200 || r.estado >= 300) return { ok: false, items: [], estado: r.estado };
-  return { ok: true, items: leerFeed(r.texto, 100), estado: r.estado };
+  // Google Noticias puede bloquear RSS automatizado por periodos. Bing expone
+  // la misma búsqueda en RSS y evita que un bloqueo de un proveedor apague todo el motor.
+  const google = `${baseNoticias()}?q=${encodeURIComponent(q)}&hl=es-419&gl=CL&ceid=CL:es-419`;
+  const bingQuery = q.replace(/\s+when:\d+d\b/gi, "").replace(/\bChile\b/gi, "").trim();
+  const bing = new URL("https://www.bing.com/news/search");
+  bing.searchParams.set("q", bingQuery);
+  bing.searchParams.set("format", "rss");
+  bing.searchParams.set("setlang", "es-cl");
+  bing.searchParams.set("cc", "CL");
+  const resultados = await Promise.all([
+    pedir(google, ms, "application/rss+xml, application/xml, text/xml"),
+    pedir(bing.toString(), ms, "application/rss+xml, application/xml, text/xml"),
+  ]);
+  const items: ItemFeed[] = [];
+  let limite = false;
+  let estado: number | undefined;
+  for (const [i, r] of resultados.entries()) {
+    if (!r) continue;
+    estado ??= r.estado;
+    if ([429, 403, 503].includes(r.estado)) { limite = true; continue; }
+    if (r.estado < 200 || r.estado >= 300 || !/<(?:rss|feed)\b/i.test(r.texto)) continue;
+    const leidos = leerFeed(r.texto, 100, i === 0 ? "Google Noticias" : "Bing Noticias");
+    if (leidos.length) items.push(...leidos);
+  }
+  const unicos = new Map<string, ItemFeed>();
+  for (const item of items) {
+    const clave = item.url.replace(/[?#].*$/, "");
+    if (!unicos.has(clave)) unicos.set(clave, item);
+  }
+  if (unicos.size) return { ok: true, items: [...unicos.values()].slice(0, 120), estado };
+  return { ok: false, items: [], limitada: limite, estado };
 }
 
 // ── robots.txt ──

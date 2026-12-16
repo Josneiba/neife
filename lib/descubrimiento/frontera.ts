@@ -85,7 +85,7 @@ export function seleccionar(frontera: readonly Consulta[], estado: ReadonlyMap<s
   });
   const puntuadas = disponibles.map((c) => ({ c, p: prioridad(c, estado.get(c.clave), ahora, azar) })).sort((a, b) => b.p - a.p);
   const general = Math.max(2, Math.ceil(n * 0.45));
-  const topes: Record<string, number> = { directa: 2, oficial: 2, refuerzo: 3, informe: Math.max(2, Math.ceil(n * 0.25)) };
+  const topes: Record<string, number> = { directa: 4, oficial: 3, refuerzo: 3, informe: Math.max(2, Math.ceil(n * 0.25)) };
   const porClase = new Map<string, number>();
   const elegidas: Consulta[] = [];
   for (const { c } of puntuadas) {

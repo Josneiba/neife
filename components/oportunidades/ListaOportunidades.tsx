@@ -289,7 +289,7 @@ export function ListaOportunidades() {
             </p>
             {ocultas > 0 ? <p className="op-mas-ayuda">{ocultas} {ocultas === 1 ? "idea no tiene" : "ideas no tienen"} noticias recientes verificables; no se muestran como oportunidades.</p> : null}
             {buscandoMas ? (
-              <p className="op-mas-estado" role="status" aria-live="polite">Consultando hasta 8 búsquedas en fuentes públicas; puede tardar hasta 50 segundos. Solo se agregarán ideas con evidencia chilena verificable.</p>
+              <p className="op-mas-estado" role="status" aria-live="polite">Consultando hasta 16 búsquedas en Google Noticias, Bing Noticias y medios chilenos como Cooperativa Economía, Diario Financiero y CIPER; puede tardar hasta 50 segundos. Solo se agregarán ideas con evidencia verificable.</p>
             ) : resultadoBusqueda ? (
               <p className="op-mas-estado" role="status" aria-live="polite">{resultadoBusqueda}</p>
             ) : null}

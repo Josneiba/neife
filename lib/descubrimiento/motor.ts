@@ -93,12 +93,11 @@ export async function ejecutarCorrida(o: OpcionesCorrida): Promise<ResultadoCorr
     const candidatas: Candidata[] = [];
     const porSemilla = new Map<string, Evidencia[]>();
     const rendimiento = new Map<string, number>();
-    let limitada = false;
     let siguiente = 0;
     const caidas = new Set<string>();
 
     const trabajar = async () => {
-      while (!limitada) {
+      while (true) {
         const k = siguiente++;
         const c = consultas[k];
         if (!c) break;
@@ -109,9 +108,10 @@ export async function ejecutarCorrida(o: OpcionesCorrida): Promise<ResultadoCorr
         if (k > 0) await new Promise((r) => setTimeout(r, 120));
         const r = await buscar(c).catch((): Respuesta => ({ ok: false, items: [] }));
         if (r.limitada) {
-          limitada = true;
-          liberar.push({ clave: c.clave, clase: c.clase });
-          caidas.add("Google Noticias (límite de uso)");
+          base.consultas++;
+          base.consultasFallidas++;
+          caidas.add(c.clase === "directa" ? c.clave : "Buscadores de noticias (límite temporal)");
+          await o.almacen.registrarConsulta(c.clave, c.clase, { ok: false, hallazgos: 0 }, reloj());
           continue;
         }
         base.consultas++;
