@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 type Tarea = { id: string; icono: NombreIcono; titulo: string; texto: string; acciones: { texto: string; href: string; secundaria?: boolean }[] };
 
 const TAREAS: Tarea[] = [
-  { id: "mercado", icono: "mercado", titulo: "Analizar el mercado", texto: "Gráficos, velas, motores, indicadores y day trading; además de resultados y fundamentos de la empresa.", acciones: [{ texto: "Abrir mercado", href: "/inversion/analizar" }] },
+  { id: "mercado", icono: "mercado", titulo: "Analizar el mercado", texto: "Gráficos, velas, indicadores, fundamentos, noticias y rangos históricos. Explora y compara activos desde el análisis de mercado.", acciones: [{ texto: "Abrir mercado", href: "/inversion/analizar" }] },
   { id: "meta", icono: "objetivo", titulo: "¿Es realista mi objetivo de inversión?", texto: "Compara tu capital, aporte, objetivo y plazo con distintos escenarios históricos.", acciones: [{ texto: "Evaluar mi objetivo", href: "/inversion/simulador" }] },
   { id: "oportunidades", icono: "mercado", titulo: "Oportunidades de negocio en Chile", texto: "Producción, importación, exportación y servicios que se necesitan ahora, detectados en noticias recientes, con fundamento, inversión inicial y rentabilidad estimada.", acciones: [{ texto: "Ver oportunidades", href: "/inversion/oportunidades" }] },
   { id: "negocio", icono: "negocio", titulo: "Evaluar o mejorar un negocio", texto: "Escenarios, punto de equilibrio y capital necesario. Compara lo que estimaste con lo que realmente pasó para mejorar cada estudio.", acciones: [{ texto: "Estimación rápida", href: "/inversion/motor/rapido" }, { texto: "Estudio completo", href: "/inversion/motor", secundaria: true }] },

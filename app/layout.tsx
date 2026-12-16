@@ -17,6 +17,7 @@ import "./mesa.css";
 import "./bolsa.css";
 import "./hub.css";
 import "./analizar.css";
+import "./ranking.css";
 import "./sala.css";
 import "./resumen.css";
 import "./portada.css";

@@ -38,6 +38,7 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
           <BarraEnlace grande enfocar />
           <MercadoVivo cinta />
           <PanoramaMercado />
+          <p className="ana-chips"><Link href="/inversion/ranking" prefetch={false}>Explorador de activos: comparar acciones, ETF y más →</Link></p>
           <p className="ana-privacidad">Neife no guarda lo que buscas. Los datos vienen de fuentes públicas y pueden tener retraso.</p>
         </div>
       </div>
@@ -81,6 +82,7 @@ export default async function PaginaAnalizar({ searchParams }: { searchParams: P
           ))}
         </nav>
       </header>
+      <p className="ana-chips"><Link href="/inversion/ranking" prefetch={false}>Abrir explorador de activos →</Link></p>
       <ResultadoAutomatico
         activo={activo}
         demo={demo}

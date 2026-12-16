@@ -38,8 +38,15 @@ function anuales(h: Hecho[], tipo: "flujo" | "saldo"): Hecho[] {
   return [...porCierre.values()].sort((a, b) => (a.end < b.end ? 1 : -1));
 }
 
+type DefEtiqueta = { ns: "us-gaap" | "dei"; tags: string[]; unidad: "USD" | "shares"; tipo: "flujo" | "saldo" };
+/** Acciones diluidas promedio del año: una sola cifra consolidada, sirve para empresas con varias clases de acciones. */
+const ACCIONES_DILUIDAS: DefEtiqueta = { ns: "us-gaap", tags: ["WeightedAverageNumberOfDilutedSharesOutstanding"], unidad: "shares", tipo: "flujo" };
+
 function mejor(f: Facts, campo: keyof typeof TAGS): { val: number; prev: number | null; tag: string; end: string } | null {
-  const def = TAGS[campo];
+  return mejorDef(f, TAGS[campo]);
+}
+
+function mejorDef(f: Facts, def: DefEtiqueta): { val: number; prev: number | null; tag: string; end: string } | null {
   const base = f.facts?.[def.ns] ?? {};
   let ganador: { val: number; prev: number | null; tag: string; end: string } | null = null;
   for (const tag of def.tags) {
@@ -75,6 +82,13 @@ export function cifrasDesdeSec(f: Facts): ResultadoSec {
       cierre = m.end;
       if (m.prev !== null) { cifras.ingresosPrev = m.prev / M; origen.ingresosPrev = `SEC · ${m.tag} · año anterior`; }
     }
+  }
+  // Empresas con varias clases de acciones (Alphabet, Meta, Visa…) declaran en «dei» solo UNA clase: el valor de mercado
+  // saldría a la mitad. Si las acciones diluidas del año son bastante más que esa cifra, se usan estas.
+  const dil = mejorDef(f, ACCIONES_DILUIDAS);
+  if (dil && cifras.acciones !== null && dil.val / M > cifras.acciones * 1.3) {
+    cifras.acciones = dil.val / M;
+    origen.acciones = `SEC · ${dil.tag} · cierre ${dil.end} (varias clases de acciones)`;
   }
   if (cifras.utilOperativa === null && cifras.utilNeta === null && cifras.ingresos === null) return { ok: false, error: "No se encontraron estados financieros anuales de esa empresa en la SEC." };
   const faltan = CAMPOS.filter((c) => cifras[c] === null && c !== "precio" && c !== "dividendoAccion");
