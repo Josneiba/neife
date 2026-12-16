@@ -9,15 +9,54 @@ import {
 } from "../lib/ranking/matematica";
 import { AREAS_ACCION, UNIVERSO, UNIVERSO_POR_ID } from "../lib/ranking/universo";
 import { analizarActivo } from "../lib/ranking/analizar";
+import { calcularEntrada } from "../lib/ranking/entrada";
 import { dcfDesdeCifras, metricasDesdeCifras } from "../lib/ranking/valoracion";
 import { clasificar, carteraSugerida, entrenarModelo, puntuar } from "../lib/ranking/puntuar";
-import { PESOS_INICIALES, SUPUESTOS_RANKING, type Crudo } from "../lib/ranking/tipos";
+import { PESOS_INICIALES, SUPUESTOS_RANKING, type Crudo, type Dcf } from "../lib/ranking/tipos";
 import { cifrasVacias, type Cifras } from "../lib/fundamentos/tipos";
 import { valorDcf } from "../lib/fundamentos/indicadores";
 import { num, pct, pctSigno, veces } from "../components/ranking/formato";
 
 const cerca = (a: number, b: number, tol: number, msg = "") => assert.ok(Math.abs(a - b) <= tol, `${msg} ${a} ≉ ${b} (±${tol})`);
 const S = SUPUESTOS_RANKING;
+
+describe("ranking: zona de compra", () => {
+  const velas = (): Candle[] => Array.from({ length: 270 }, (_, i) => {
+    const c = 100 + i * 0.08 + Math.sin(i / 8) * 1.2;
+    return { t: i * 86_400_000, o: c, h: c + 0.6, l: c - 0.6, c, v: 1_000_000 };
+  });
+
+  it("calcula una zona, stop y probabilidades de toque coherentes", () => {
+    const e = calcularEntrada(velas(), { sigma: 0.3, mediana: 0.12 }, null);
+    assert.ok(e);
+    assert.ok(e.stop < e.ideal && e.piso < e.ideal && e.ideal < e.techo);
+    assert.ok(e.techo <= e.precio);
+    assert.ok(e.rrIdeal >= e.params.k);
+    assert.equal(e.veredicto, "comprar");
+    for (const p of [e.probTecho21, e.probIdeal21, e.probPiso21, ...e.niveles.map((n) => n.prob21)]) {
+      assert.ok(p >= 0 && p <= 1);
+    }
+    assert.equal(e.niveles.find((n) => n.id === "stop")?.precio, e.stop);
+  });
+
+  it("aplica el margen de seguridad del DCF al tope y marca esperar si el precio lo supera", () => {
+    const dcf: Dcf = {
+      valorAccion: 100, upside: 0, margenSeguridad: 0, fcf: 0, g: 0, r: 0, gt: 0, acciones: 1, minimo: 90, maximo: 110,
+      matriz: { tasas: [], crecimientos: [], valores: [] },
+    };
+    const e = calcularEntrada(velas(), { sigma: 0.3, mediana: 0.12 }, dcf);
+    assert.ok(e);
+    assert.equal(e.topeValor, 85);
+    assert.equal(e.techo, 85);
+    assert.equal(e.veredicto, "esperar");
+  });
+
+  it("omite la zona si falta simulación o el rango diario no tiene movimiento", () => {
+    assert.equal(calcularEntrada(velas(), null, null), null);
+    const plana = velas().map((v) => ({ ...v, o: 100, h: 100, l: 100, c: 100 }));
+    assert.equal(calcularEntrada(plana, { sigma: 0.3, mediana: 0.12 }, null), null);
+  });
+});
 
 test("ranking: los formateadores aceptan tres decimales para las métricas estadísticas", () => {
   assert.equal(num(0.123456, 3), "0,123");
@@ -244,6 +283,7 @@ describe("ranking: análisis de un activo y ranking completo (datos sintéticos)
     assert.ok(Number.isFinite(t.mom12_1!) && Number.isFinite(t.vol!) && Number.isFinite(t.beta!) && Number.isFinite(t.maxDD3!));
     assert.equal(t.xLog?.length, 5);
     const s = c.sim!;
+    assert.ok(c.entrada);
     assert.ok(s.p5 < s.p25 && s.p25 < s.mediana && s.mediana < s.p75 && s.p75 < s.p95);
     for (const p of [s.probPositivo, s.probDuplicar, s.probCaida20, s.probCaida30, s.probCaida50, s.probSuperaBench]) assert.ok(p >= 0 && p <= 1);
     assert.ok(s.probCaida20 >= s.probCaida30 && s.probCaida30 >= s.probCaida50);

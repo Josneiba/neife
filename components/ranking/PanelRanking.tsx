@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icono } from "@/components/Iconos";
 import { useAhora } from "@/components/inversion/useNoticias";
 import { BarraEnlace } from "@/components/bolsa/BarraEnlace";
@@ -163,6 +163,7 @@ export function PanelRanking() {
   const [soloBuenas, setSoloBuenas] = useState(false);
   const [abierta, setAbierta] = useState<string | null>(null);
   const [limite, setLimite] = useState(40);
+  const [desplazarA, setDesplazarA] = useState<string | null>(null);
 
   const visibles = useMemo(() => {
     const q = busca.trim().toLowerCase();
@@ -176,8 +177,36 @@ export function PanelRanking() {
   }, [todas, clase, area, busca, minCob, soloBuenas, orden]);
 
   const cuentas = useMemo(() => { const m = new Map<string, number>(); for (const f of todas) m.set(f.activo.clase, (m.get(f.activo.clase) ?? 0) + 1); return m; }, [todas]);
+  const mejoresAhora = useMemo(() => todas
+    .filter((f) => (f.clasificacion === "prioridad" || f.clasificacion === "candidata")
+      && f.crudo.entrada?.veredicto === "comprar"
+      && f.crudo.entrada.precio >= f.crudo.entrada.piso
+      && f.crudo.entrada.precio <= f.crudo.entrada.techo)
+    .sort((a, b) => b.puntuacion - a.puntuacion)
+    .slice(0, 3), [todas]);
   const avance = datos.total ? Math.min(100, Math.round((datos.cargando ? datos.listos + datos.fallos.length : datos.total) / datos.total * 100)) : 0;
   const nPrioridad = todas.filter((f) => f.clasificacion === "prioridad").length, nCandidata = todas.filter((f) => f.clasificacion === "candidata").length;
+  const nEnZona = todas.filter((f) => f.crudo.entrada?.veredicto === "comprar"
+    && f.crudo.entrada.precio >= f.crudo.entrada.piso
+    && f.crudo.entrada.precio <= f.crudo.entrada.techo).length;
+
+  useEffect(() => {
+    if (!desplazarA) return;
+    document.getElementById(`rk-item-${desplazarA}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setDesplazarA(null);
+  }, [desplazarA]);
+
+  const abrirMejor = (id: string) => {
+    setClase("todas");
+    setArea("todas");
+    setOrden("puntuacion");
+    setBusca("");
+    setMinCob(false);
+    setSoloBuenas(false);
+    setLimite(todas.length);
+    setAbierta(id);
+    setDesplazarA(id);
+  };
 
   return (
     <div className="rk">
@@ -205,14 +234,46 @@ export function PanelRanking() {
         <BarraEnlace />
       </section>
 
-      <div className="rk-resumen">
-        <div><b className="num">{nPrioridad}</b><span>en prioridad de investigación (≥ 90)</span></div>
-        <div><b className="num">{nCandidata}</b><span>candidatas a compra (80–89)</span></div>
-        <div><b className="num">{modelo?.validacion ? num(modelo.validacion.auc, 2) : "—"}</b><span>AUC del modelo estadístico (0,5 = azar)</span></div>
-        <div><b className="num">{modelo?.backtest ? pctSigno(modelo.backtest.alfa, 0) : "—"}</b><span>alfa anual del backtest (con sesgo de sobreviviente)</span></div>
-      </div>
+      <section className="rk-resumen" aria-label="Resumen del ranking">
+        <div data-t="compra"><b className="num">{nEnZona}</b><span>precio dentro de zona de compra</span></div>
+        <div><b className="num">{nPrioridad}</b><span>prioridad de investigación</span></div>
+        <div><b className="num">{nCandidata}</b><span>candidatas a compra</span></div>
+        <div><b className="num">{modelo?.validacion ? num(modelo.validacion.auc, 2) : "—"}</b><span>AUC del modelo (0,5 = azar)</span></div>
+        <div><b className="num">{modelo?.backtest ? pctSigno(modelo.backtest.alfa, 0) : "—"}</b><span>alfa anual del backtest*</span></div>
+      </section>
 
-      <div className="rk-filtros">
+      <section className="rk-mejores" aria-labelledby="rk-mejores-titulo">
+        <div className="rk-seccion-titulo">
+          <div>
+            <h2 id="rk-mejores-titulo">Mejores ahora</h2>
+            <p className="rk-nota">Mayor puntuación entre prioridad y candidatas cuyo precio actual está en la zona de compra.</p>
+          </div>
+          <small>{mejoresAhora.length} oportunidades</small>
+        </div>
+        {mejoresAhora.length ? (
+          <div className="rk-top-rejilla">
+            {mejoresAhora.map((f) => {
+              const e = f.crudo.entrada!;
+              return (
+                <button key={f.id} type="button" className="rk-top-tarjeta" onClick={() => abrirMejor(f.id)} aria-label={`Ver detalle de ${f.id}, puntuación ${num(f.puntuacion, 0)}, precio ${precioTxt(e.precio)} dentro de la zona de compra`}>
+                  <span className="rk-top-cab">
+                    <span className="rk-anillo" data-c={f.clasificacion} style={{ "--p": f.puntuacion } as React.CSSProperties}><b className="num">{num(f.puntuacion, 0)}</b></span>
+                    <span className="rk-top-activo"><b>{f.id}</b><small>{f.activo.nombre}</small></span>
+                    <Insignia c={f.clasificacion} />
+                  </span>
+                  <span className="rk-top-pie">
+                    <span>Precio actual <b className="num">{precioTxt(e.precio)}</b></span>
+                    <span>Zona <b className="num">{precioTxt(e.piso)} – {precioTxt(e.techo)}</b></span>
+                  </span>
+                  <span className="rk-top-retorno">Retorno esperado 12 m <b className="num" data-sube={f.retorno12 !== null ? f.retorno12 > 0 : undefined}>{pctSigno(f.retorno12, 0)}</b></span>
+                </button>
+              );
+            })}
+          </div>
+        ) : <p className="rk-sin-mejores">{datos.cargando ? "Buscando activos con buen puntaje y precio dentro de su zona de compra…" : "Por ahora no hay activos prioritarios o candidatos cuyo precio esté dentro de su zona de compra."}</p>}
+      </section>
+
+      <div className="rk-barra-filtros">
         <div className="rk-clases" role="tablist" aria-label="Clase de activo">
           <button role="tab" aria-selected={clase === "todas"} onClick={() => { setClase("todas"); setArea("todas"); }}>Todos <small>{todas.length}</small></button>
           {CLASES.map((c) => <button key={c.id} role="tab" aria-selected={clase === c.id} onClick={() => { setClase(c.id); setArea("todas"); }}>{c.texto} <small>{cuentas.get(c.id) ?? 0}</small></button>)}
@@ -221,42 +282,38 @@ export function PanelRanking() {
           <input type="search" placeholder="Filtrar los activos de esta lista" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Filtrar activos del ranking" />
           <label>Sector / grupo <select value={area} onChange={(e) => { setArea(e.target.value); if (e.target.value !== "todas") setClase("accion"); }}><option value="todas">Todas las áreas</option>{AREAS_ACCION.map((a) => <option key={a} value={a}>{a === "Acciones" ? "Sin sector especificado" : a}</option>)}</select></label>
           <label>Ordenar por <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>{ORDENES.map((o) => <option key={o.id} value={o.id}>{o.texto}</option>)}</select></label>
-          <label><input type="checkbox" checked={soloBuenas} onChange={(e) => setSoloBuenas(e.target.checked)} /> Solo prioridad y candidatas</label>
-          <label><input type="checkbox" checked={minCob} onChange={(e) => setMinCob(e.target.checked)} /> Solo con ≥ 3 factores con datos</label>
+          <label className="rk-pastilla"><input type="checkbox" checked={soloBuenas} onChange={(e) => setSoloBuenas(e.target.checked)} /><span>Prioridad y candidatas</span></label>
+          <label className="rk-pastilla"><input type="checkbox" checked={minCob} onChange={(e) => setMinCob(e.target.checked)} /><span>≥ 3 factores con datos</span></label>
         </div>
       </div>
 
-      <div className="rk-tabla-scroll">
-        <table className="rk-tabla">
-          <thead>
-            <tr><th>#</th><th>Activo</th><th>Puntuación</th><th>Clasificación</th><th>Retorno esperado 12 m</th><th className="rk-opc">Prob. superar S&amp;P</th><th className="rk-opc">Prob. pérdida</th><th className="rk-opc">Prob. caer 30 %</th><th className="rk-opc">Valor intrínseco</th><th className="rk-opc">Factores V·G·Q·M·R</th><th /></tr>
-          </thead>
-          <tbody>
-            {visibles.slice(0, limite).map((f, i) => {
-              const dcf = f.crudo.fundamentos?.dcf, abierto = abierta === f.id, sim = f.crudo.sim;
-              return (
-                <Fragment key={f.id}>
-                  <tr className="rk-fila" data-abierto={abierto} onClick={() => setAbierta(abierto ? null : f.id)}>
-                    <td className="num">{i + 1}</td>
-                    <th scope="row"><b>{f.id}</b><small>{f.activo.nombre} · {f.activo.grupo}</small></th>
-                    <td><span className="rk-puntos"><b className="num">{num(f.puntuacion, 0)}</b><span className="rk-barra"><i style={{ width: `${f.puntuacion}%` }} /></span></span></td>
-                    <td><Insignia c={f.clasificacion} />{f.cobertura < 3 && <small className="rk-parcial" title="Solo se pudo puntuar con precio (sin estados financieros)"> datos parciales</small>}</td>
-                    <td className="num" data-sube={f.retorno12 !== null ? f.retorno12 > 0 : undefined}>{pctSigno(f.retorno12, 0)}</td>
-                    <td className="num rk-opc">{pct(f.probSupera, 0)}</td>
-                    <td className="num rk-opc">{pct(f.probPerdida, 0)}</td>
-                    <td className="num rk-opc">{pct(sim?.probCaida30 ?? null, 0)}</td>
-                    <td className="num rk-opc">{dcf ? <>US$ {precioTxt(dcf.valorAccion)} <small data-sube={dcf.upside > 0}>{pctSigno(dcf.upside, 0)}</small></> : "—"}</td>
-                    <td className="rk-opc"><span className="rk-mini-factores">{FACTORES.map((k) => <i key={k} title={`${NOMBRE_FACTOR[k]}: ${f.factores[k] === null ? "sin datos" : num(f.factores[k], 0)}`} style={{ height: `${Math.max(8, f.factores[k] ?? 8)}%` }} data-off={f.factores[k] === null} />)}</span></td>
-                    <td><button type="button" className="rk-abrir" aria-expanded={abierto} aria-label={`Detalle de ${f.id}`} onClick={(e) => { e.stopPropagation(); setAbierta(abierto ? null : f.id); }}>{abierto ? "−" : "+"}</button></td>
-                  </tr>
-                  {abierto && <tr className="rk-fila-detalle"><td colSpan={11}><DetalleActivo f={f} modelo={modelo} /></td></tr>}
-                </Fragment>
-              );
-            })}
-            {!visibles.length && <tr><td colSpan={11} className="rk-vacio">{datos.cargando ? "Analizando el mercado… los primeros resultados aparecen en segundos." : "Nada coincide con los filtros."}</td></tr>}
-          </tbody>
-        </table>
-      </div>
+      <section className="rk-lista" aria-labelledby="rk-lista-titulo">
+        <div className="rk-lista-cabecera">
+          <div><h2 id="rk-lista-titulo">Ranking de activos</h2><p className="rk-nota">{visibles.length} resultados · {datos.listos}/{datos.total} activos analizados</p></div>
+        </div>
+        <div className="rk-cabecera" aria-hidden="true">
+          <span>#</span><span>Activo</span><span>Puntuación</span><span>Clasificación</span><span>Precio / zona de compra</span><span>Retorno 12 m</span><span />
+        </div>
+        {visibles.slice(0, limite).map((f, i) => {
+          const entrada = f.crudo.entrada, sim = f.crudo.sim, abierto = abierta === f.id;
+          const dentroZona = !!entrada && entrada.precio >= entrada.piso && entrada.precio <= entrada.techo;
+          return (
+            <article key={f.id} id={`rk-item-${f.id}`} className="rk-item" data-v={entrada?.veredicto ?? "esperar"} data-abierto={abierto}>
+              <button type="button" className="rk-fila" aria-expanded={abierto} aria-controls={`rk-detalle-${f.id}`} onClick={() => setAbierta(abierto ? null : f.id)}>
+                <span className="rk-c-rank num">{i + 1}</span>
+                <span className="rk-c-activo"><b>{f.id}</b><small>{f.activo.nombre} · {f.activo.grupo}</small><span className="rk-etiquetas">{f.cobertura < 3 && <small className="rk-parcial">datos parciales</small>}<small className="rk-grupo">{f.activo.clase.toUpperCase()}</small></span></span>
+                <span className="rk-c-puntos"><span className="rk-anillo" data-c={f.clasificacion} style={{ "--p": f.puntuacion } as React.CSSProperties}><b className="num">{num(f.puntuacion, 0)}</b></span><span className="rk-barra" aria-hidden="true"><i style={{ width: `${f.puntuacion}%` }} /></span></span>
+                <span className="rk-c-estado"><Insignia c={f.clasificacion} />{entrada && <span className="rk-veredicto" data-v={entrada.veredicto}><i aria-hidden="true" />{entrada.veredicto === "comprar" ? "En zona" : entrada.veredicto === "esperar" ? "Esperar" : "Evitar"}</span>}</span>
+                <span className="rk-c-compra"><span className="rk-c-precio"><small>Hoy</small><b className="num" data-sube={dentroZona}>{precioTxt(f.crudo.precio)} {f.crudo.moneda ?? ""}</b></span><span className="rk-c-zona"><small>Zona de compra</small><b className="num">{entrada ? `${precioTxt(entrada.piso)} – ${precioTxt(entrada.techo)}` : "Sin cálculo"}</b></span></span>
+                <span className="rk-c-retorno num" data-sube={f.retorno12 !== null ? f.retorno12 > 0 : undefined}>{pctSigno(f.retorno12, 0)}<small>esperado</small></span>
+                <span className="rk-c-abrir" aria-hidden="true">{abierto ? "−" : "+"}</span>
+              </button>
+              {abierto && <div id={`rk-detalle-${f.id}`} className="rk-fila-detalle"><DetalleActivo f={f} modelo={modelo} /></div>}
+            </article>
+          );
+        })}
+        {!visibles.length && <p className="rk-vacio">{datos.cargando ? "Analizando el mercado… los primeros resultados aparecen en segundos." : "Nada coincide con los filtros."}</p>}
+      </section>
       {visibles.length > limite && <button type="button" className="rk-btn rk-mas" onClick={() => setLimite(limite + 40)}>Mostrar más ({visibles.length - limite} restantes)</button>}
 
       <PanelCartera filas={visibles} />

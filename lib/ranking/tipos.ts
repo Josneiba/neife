@@ -132,6 +132,39 @@ export type Simulacion = {
   histograma: { desde: number; hasta: number; cuenta: number[] };
 };
 
+export type Entrada = {
+  veredicto: "comprar" | "esperar" | "evitar";
+  motivo: string;
+  precio: number;
+  objetivo: number;
+  techo: number;
+  piso: number;
+  ideal: number;
+  stop: number;
+  topeRB: number;
+  topeValor: number | null;
+  atr: number;
+  rrIdeal: number;
+  rrActual: number;
+  ganancia: number;
+  perdida: number;
+  sigmaMes: number;
+  probTecho21: number;
+  probIdeal21: number;
+  probPiso21: number;
+  soporte: { nombre: string; precio: number } | null;
+  params: { m: number; k: number; margenValor: number };
+  niveles: Array<{
+    id: string;
+    rol: "objetivo" | "tope" | "zona" | "stop" | "soporte";
+    nombre: string;
+    nota: string;
+    precio: number;
+    dist: number;
+    prob21: number;
+  }>;
+};
+
 export type Crudo = {
   id: string;
   precio: number;
@@ -145,6 +178,7 @@ export type Crudo = {
   /** Por qué no hay fundamentos, si el activo debería tenerlos. */
   sinFundamentos: string | null;
   sim: Simulacion | null;
+  entrada: Entrada | null;
   /** Retornos mensuales de los últimos 60 meses con su mes de inicio (para covarianzas entre activos). */
   mensual: { mes0: number; r: number[] } | null;
   filas: FilaEntrenamiento[];

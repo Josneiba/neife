@@ -2,6 +2,7 @@ import type { Candle } from "@/lib/bolsa/motor/types";
 import type { MetaActivo } from "@/lib/bolsa/tipos";
 import type { Cifras } from "@/lib/fundamentos/tipos";
 import { retornosLog } from "./matematica";
+import { calcularEntrada } from "./entrada";
 import { simular } from "./simulacion";
 import { calcularTecnico, filasEntrenamiento, retornosMensuales } from "./tecnico";
 import { dcfDesdeCifras, metricasDesdeCifras } from "./valoracion";
@@ -44,11 +45,12 @@ export function analizarActivo(e: EntradaAnalisis, s: SupuestosRanking = SUPUEST
   } else if (e.activo.clase === "accion") sinFundamentos = "Empresa fuera de EE. UU. o que no presenta 10-K: solo se analiza el precio.";
 
   const sim = simular(e.activo.id, e.activo.clase, tecnico, fundamentos?.dcf ?? null, fundamentos?.metricas ?? null, retornosLog(v.map((k) => k.c)), s, e.diaClave, e.caminos);
+  const entrada = calcularEntrada(v, sim, fundamentos?.dcf ?? null);
   return {
     ok: true,
     crudo: {
       id: e.activo.id, precio, moneda: e.meta?.moneda ?? null, t: ult.t, dias: v.length,
-      tecnico, fundamentos, sinFundamentos, sim,
+      tecnico, fundamentos, sinFundamentos, sim, entrada,
       mensual: retornosMensuales(v, 60),
       filas: filasEntrenamiento(v, e.referencia),
     },
