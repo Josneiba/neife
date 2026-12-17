@@ -3,12 +3,13 @@ import { urlSitio } from "@/lib/sitio";
 import { MATERIAS } from "@/lib/materias";
 import { listarAsesoresPublicos } from "@/lib/datos";
 import { cargarTratados } from "@/lib/tratados/datos";
+import { HERRAMIENTAS, RECORRIDOS } from "@/lib/propiedades/herramientas/catalogo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = urlSitio();
-  const estaticas = ["", "/casos", "/asesoria", "/calculadoras", "/inversion", "/inversion/analizar", "/inversion/simulador", "/inversion/motor", "/inversion/motor/rapido", "/inversion/oportunidades", "/inversion/oportunidades/local", "/inversion/tratados", "/casos/comercio-exterior", "/propiedades", "/terminos", "/privacidad", "/cookies"].map((ruta) => ({
+  const estaticas = ["", "/casos", "/asesoria", "/calculadoras", "/inversion", "/inversion/analizar", "/inversion/simulador", "/inversion/motor", "/inversion/motor/rapido", "/inversion/oportunidades", "/inversion/oportunidades/local", "/inversion/tratados", "/casos/comercio-exterior", "/propiedades", "/propiedades/herramientas", "/propiedades/corredores", ...RECORRIDOS.map((r) => `/propiedades/recorridos/${r.nombre}`), ...HERRAMIENTAS.map((h) => `/propiedades/herramientas/${h.slug}`), "/terminos", "/privacidad", "/cookies"].map((ruta) => ({
     url: `${base}${ruta}`,
     changeFrequency: "monthly" as const,
     priority: ruta === "" ? 1 : 0.6,

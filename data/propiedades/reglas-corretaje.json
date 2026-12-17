@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "nota": "Reglas del revisor de contrato de corretaje (P19). Se marcan los puntos que más reclamos generan según las fuentes del roadmap: contratos mal redactados, promesas ambiguas, garantías no devueltas y cobros cuestionados.",
+  "reglas": [
+    { "id": "partes", "tema": "Partes y propiedad", "explicacion": "Nombre y RUT del propietario y del corredor, y la propiedad encargada.",
+      "patrones": ["\\brut\\b", "\\b\\d{1,2}\\.?\\d{3}\\.?\\d{3}-[\\dk]\\b"],
+      "ausente": { "nivel": "media", "texto": "No se ve RUT de las partes." } },
+    { "id": "comision", "tema": "Comisión", "explicacion": "Cuánto se cobra, sobre qué base y si incluye IVA.",
+      "patrones": ["comision", "honorarios?"],
+      "presente": [
+        { "si": ".", "no_si": "\\d+([.,]\\d+)?\\s*%|\\d+([.,]\\d+)?\\s*por ciento|\\buf\\b|\\$\\s*\\d", "nivel": "alta", "texto": "No se ve el monto o porcentaje de la comisión de forma explícita." },
+        { "si": ".", "no_si": "\\biva\\b|impuesto al valor agregado", "nivel": "media", "texto": "No dice si la comisión incluye o no el IVA." },
+        { "si": ".", "no_si": "(precio|monto|valor).{0,30}(efectivo|final|de venta|de escritura|pactado)|renta (mensual|del primer mes)", "nivel": "media", "texto": "No define sobre qué base se calcula (precio publicado o precio efectivamente pagado)." }
+      ],
+      "ausente": { "nivel": "alta", "texto": "No se encontró cláusula de comisión." } },
+    { "id": "plazo", "tema": "Plazo y renovación", "explicacion": "Cuánto dura el encargo y si se renueva solo.",
+      "patrones": ["\\b(plazo|vigencia|duracion)\\b", "\\b\\d+\\s*(dias|meses)\\b"],
+      "presente": [{ "si": "renovac\\w*\\s+automatic|prorrog\\w*\\s+automatic|se renovara\\b|tacita", "nivel": "media", "texto": "Se renueva automáticamente. Verifica que el propietario pueda avisar con tiempo razonable." }],
+      "ausente": { "nivel": "alta", "texto": "No se fija un plazo del encargo." } },
+    { "id": "exclusividad", "tema": "Exclusividad", "explicacion": "Si el propietario puede o no trabajar con otros corredores.",
+      "patrones": ["exclusiv"],
+      "presente": [
+        { "si": "(aun|incluso) si.{0,80}(vend|arrend|concret).{0,60}(propietari|por su cuenta|directamente|otro corredor)|igualmente.{0,60}comision", "nivel": "alta", "texto": "La comisión se debe aunque el propietario concrete la operación por su cuenta o con otro corredor. Es la cláusula que más disputas genera: acótala a compradores presentados por el corredor." },
+        { "si": ".", "no_si": "(aun|incluso) si|igualmente", "nivel": "media", "texto": "Hay exclusividad: define claramente qué pasa si el propietario vende por su cuenta." }
+      ],
+      "ausente": { "nivel": "media", "texto": "No dice si el encargo es con o sin exclusividad." } },
+    { "id": "termino", "tema": "Término anticipado y multas", "explicacion": "Cómo y con cuánto aviso se puede terminar el encargo.",
+      "patrones": ["termino anticipado", "poner termino", "revocar", "clausula penal", "\\bmulta"],
+      "presente": [{ "si": "(multa|clausula penal|indemnizacion).{0,80}(\\d+\\s*%|(\\d+|dos|tres|cuatro|cinco|seis)\\s*(meses|mes)|totalidad)", "nivel": "alta", "texto": "Hay multa o indemnización por terminar el encargo. Verifica que sea proporcional." }],
+      "ausente": { "nivel": "media", "texto": "No se explica cómo terminar el encargo." } },
+    { "id": "gastos", "tema": "Gastos y publicidad", "explicacion": "Quién paga fotos, avisos y portales.",
+      "patrones": ["publicidad", "gastos de (publicacion|difusion|marketing)", "avisos?"],
+      "presente": [{ "si": "(propietario|mandante).{0,60}(publicidad|gastos)|gastos.{0,60}(cargo del|a costa del) (propietario|mandante)", "no_si": "cotizacion|aprobad|autoriz", "nivel": "media", "texto": "Los gastos van al propietario sin cotización ni aprobación previa. Exige cotización por escrito." }],
+      "ausente": { "nivel": "media", "texto": "No se dice quién paga la publicidad." } },
+    { "id": "facultades", "tema": "Facultades y dineros", "explicacion": "Qué puede hacer el corredor en nombre del propietario.",
+      "patrones": ["faculta", "mandato", "representar", "percibir|recibir (dinero|fondos|sumas)"],
+      "presente": [{ "si": "firmar escritura|prometer (vender|arrendar)|percibir|recibir (dinero|fondos|sumas)|cobrar en nombre", "nivel": "alta", "texto": "Da facultades amplias o de recibir dineros. Limítalas por escrito y exige rendición." }] },
+    { "id": "reserva", "tema": "Reservas y arras", "explicacion": "Qué pasa con el dinero que entrega un interesado como reserva.",
+      "patrones": ["reserva", "arras", "garantia"],
+      "presente": [{ "si": ".", "no_si": "devuel|devol|restitu|reintegr", "nivel": "media", "texto": "No dice cuándo se devuelve la reserva si la operación no se concreta." }],
+      "ausente": { "nivel": "media", "texto": "No se regula el manejo de reservas. Define dónde se depositan y cuándo se devuelven." } },
+    { "id": "datos", "tema": "Datos personales", "explicacion": "Cuidado de cédulas, liquidaciones y otros documentos de interesados.",
+      "patrones": ["datos personales", "proteccion de datos", "confidencial"],
+      "ausente": { "nivel": "media", "texto": "No se trata el uso y resguardo de datos personales." },
+      "citas": ["l21719"] },
+    { "id": "domicilio", "tema": "Domicilio y tribunales", "explicacion": "Dónde se notifican las partes y qué tribunales conocen los conflictos.",
+      "patrones": ["domicilio", "tribunales", "competencia"],
+      "ausente": { "nivel": "baja", "texto": "No fija domicilio ni tribunales." } }
+  ]
+}

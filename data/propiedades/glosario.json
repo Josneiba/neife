@@ -1,0 +1,311 @@
+{
+ "version": 1,
+ "nota": "Definiciones de orientación general, en lenguaje simple. Para efectos legales rige el texto de la ley.",
+ "terminos": [
+  {
+   "termino": "Arrendador",
+   "definicion": "Persona que da una propiedad en arriendo y recibe la renta.",
+   "ejemplo": "Si eres dueño y alquilas tu departamento, eres el arrendador."
+  },
+  {
+   "termino": "Arrendatario",
+   "definicion": "Persona que usa la propiedad y paga la renta.",
+   "ejemplo": "Quien vive en el departamento arrendado."
+  },
+  {
+   "termino": "Renta",
+   "definicion": "Precio mensual del arriendo.",
+   "ejemplo": "Una renta de $450.000 se paga cada mes en la fecha pactada."
+  },
+  {
+   "termino": "Garantía",
+   "definicion": "Dinero que se deja en resguardo para responder por deudas o daños al terminar el contrato. Se devuelve menos lo que se pueda justificar.",
+   "ejemplo": "Un mes de garantía: $450.000 que se devuelven si todo está en orden."
+  },
+  {
+   "termino": "Reajuste",
+   "definicion": "Aumento periódico de la renta según lo pactado en el contrato.",
+   "ejemplo": "Renta que sube cada seis meses según el IPC."
+  },
+  {
+   "termino": "UF (Unidad de Fomento)",
+   "definicion": "Unidad que se ajusta cada día según la inflación. Muchos arriendos y créditos se expresan en UF y se pagan en pesos al valor del día.",
+   "ejemplo": "Un arriendo de 12 UF equivale hoy a 12 veces el valor de la UF en pesos."
+  },
+  {
+   "termino": "UTM",
+   "definicion": "Unidad Tributaria Mensual: valor en pesos que fija el SII cada mes para impuestos y multas.",
+   "ejemplo": "Algunas multas y tramos de impuestos se expresan en UTM."
+  },
+  {
+   "termino": "IPC",
+   "definicion": "Índice de Precios al Consumidor: mide la inflación mensual y anual.",
+   "ejemplo": "Si el IPC del semestre fue 2,5 %, una renta de $500.000 reajustada sube a $512.500."
+  },
+  {
+   "termino": "Desahucio",
+   "definicion": "Aviso que una parte da a la otra para poner término a un contrato sin plazo fijo.",
+   "ejemplo": "Carta que avisa que el arriendo terminará con un mes de anticipación."
+  },
+  {
+   "termino": "Restitución",
+   "definicion": "Devolver la propiedad al terminar el arriendo: desocuparla, ponerla a disposición y entregar las llaves.",
+   "ejemplo": "Entregas las llaves y firmas el acta de entrega."
+  },
+  {
+   "termino": "Lanzamiento",
+   "definicion": "Salida forzada de una propiedad ordenada por un juez, con ayuda de la fuerza pública si hace falta.",
+   "ejemplo": "Solo ocurre por orden judicial, nunca por decisión del dueño."
+  },
+  {
+   "termino": "Procedimiento monitorio",
+   "definicion": "Juicio simplificado: el tribunal ordena pagar y, si el deudor no paga ni se opone, la orden queda firme. En arriendos sirve para cobrar rentas y pedir la restitución.",
+   "ejemplo": "El deudor tiene 10 días corridos para pagar o presentar oposición."
+  },
+  {
+   "termino": "Ley 21.461",
+   "definicion": "Ley «Devuélveme mi casa»: creó el procedimiento monitorio de cobro de rentas y la restitución anticipada por daños.",
+   "ejemplo": "Se aplica a arriendos de predios urbanos regidos por la Ley 18.101."
+  },
+  {
+   "termino": "Ley 18.101",
+   "definicion": "Ley especial que regula el arriendo de predios urbanos. En lo que no regula, rige el Código Civil.",
+   "ejemplo": "Contratos de arriendo de casas y departamentos."
+  },
+  {
+   "termino": "Reconvención",
+   "definicion": "Requerimiento formal que se hace al deudor para que cumpla. Para terminar el arriendo por mora, el Código Civil prevé dos.",
+   "ejemplo": "Dos cartas de cobro separadas por al menos cuatro días."
+  },
+  {
+   "termino": "Mora",
+   "definicion": "Atraso en cumplir una obligación, como pagar la renta.",
+   "ejemplo": "Pagar el día 20 una renta que vencía el 5."
+  },
+  {
+   "termino": "Codeudor solidario",
+   "definicion": "Persona que se obliga al pago junto con el arrendatario: el dueño puede cobrarle a cualquiera de los dos.",
+   "ejemplo": "Un familiar que firma el contrato como codeudor."
+  },
+  {
+   "termino": "Aval",
+   "definicion": "Persona que responde por otra si esta no paga. En arriendos suele firmarse como codeudor solidario.",
+   "ejemplo": "Padre o madre que respalda el arriendo de su hijo."
+  },
+  {
+   "termino": "Fianza",
+   "definicion": "Garantía personal en que un tercero responde si el arrendatario no paga. También existen seguros que cumplen una función parecida.",
+   "ejemplo": "Seguro de arriendo que reemplaza el mes de garantía."
+  },
+  {
+   "termino": "Gastos comunes",
+   "definicion": "Cuotas que pagan los copropietarios de un edificio o condominio para mantener los espacios comunes.",
+   "ejemplo": "Conserjería, ascensor y limpieza van en gastos comunes."
+  },
+  {
+   "termino": "Contribuciones",
+   "definicion": "Impuesto territorial que se paga por los bienes raíces en cuatro cuotas al año.",
+   "ejemplo": "Vencen el 30 de abril, junio, septiembre y noviembre."
+  },
+  {
+   "termino": "Avalúo fiscal",
+   "definicion": "Valor que el SII asigna a una propiedad para calcular contribuciones. Suele ser menor que el valor de mercado.",
+   "ejemplo": "Una casa avaluada en $80 millones puede venderse en $120 millones."
+  },
+  {
+   "termino": "Rol de avalúo",
+   "definicion": "Número con que el SII identifica cada propiedad.",
+   "ejemplo": "Aparece en el certificado de avalúo y en el aviso de contribuciones, con formato 1234-56."
+  },
+  {
+   "termino": "Conservador de Bienes Raíces",
+   "definicion": "Oficina que inscribe y guarda los títulos de propiedad, hipotecas y prohibiciones.",
+   "ejemplo": "Se inscribe ahí la compraventa para que la persona sea dueña ante la ley."
+  },
+  {
+   "termino": "Inscripción de dominio",
+   "definicion": "Anotación en el Conservador que acredita quién es el dueño de una propiedad.",
+   "ejemplo": "Sin inscripción, el comprador no tiene el dominio, aunque haya firmado la escritura."
+  },
+  {
+   "termino": "Certificado de dominio vigente",
+   "definicion": "Documento del Conservador que acredita quién es hoy el dueño inscrito.",
+   "ejemplo": "Se pide antes de comprar para verificar al vendedor."
+  },
+  {
+   "termino": "Certificado de hipotecas y gravámenes",
+   "definicion": "Documento que muestra si la propiedad está hipotecada o tiene otras cargas.",
+   "ejemplo": "Si aparece una hipoteca, debe alzarse al vender."
+  },
+  {
+   "termino": "Prohibición",
+   "definicion": "Restricción inscrita que impide vender o gravar una propiedad.",
+   "ejemplo": "Un embargo o una prohibición del subsidio."
+  },
+  {
+   "termino": "Embargo",
+   "definicion": "Medida judicial que retiene un bien para pagar una deuda.",
+   "ejemplo": "Una propiedad embargada no debería venderse."
+  },
+  {
+   "termino": "Hipoteca",
+   "definicion": "Garantía sobre una propiedad que respalda un crédito. Si no se paga, el banco puede rematarla.",
+   "ejemplo": "El banco inscribe la hipoteca al otorgar un crédito hipotecario."
+  },
+  {
+   "termino": "Alzamiento de hipoteca",
+   "definicion": "Trámite que elimina una hipoteca después de pagar la deuda.",
+   "ejemplo": "El vendedor paga el crédito y alza la hipoteca para entregar la propiedad libre."
+  },
+  {
+   "termino": "Escritura pública",
+   "definicion": "Documento firmado ante notario que da fe del acuerdo, como una compraventa.",
+   "ejemplo": "Se firma ante notario y luego se inscribe en el Conservador."
+  },
+  {
+   "termino": "Promesa de compraventa",
+   "definicion": "Contrato en que las partes se comprometen a firmar la compraventa más adelante, con condiciones y plazo.",
+   "ejemplo": "Se firma para reservar la propiedad mientras se tramita el crédito."
+  },
+  {
+   "termino": "Estudio de títulos",
+   "definicion": "Revisión legal de los antecedentes de una propiedad por un abogado para ver si el vendedor puede vender y si hay riesgos.",
+   "ejemplo": "El banco lo exige antes de dar el crédito."
+  },
+  {
+   "termino": "Tasación",
+   "definicion": "Valoración profesional de una propiedad. El banco la pide para fijar el monto del crédito.",
+   "ejemplo": "Puede salir menor que el precio de venta."
+  },
+  {
+   "termino": "Pie",
+   "definicion": "Parte del precio que paga el comprador de su bolsillo; el resto se financia.",
+   "ejemplo": "Con un pie de 20 %, el crédito cubre el 80 %."
+  },
+  {
+   "termino": "Dividendo",
+   "definicion": "Cuota mensual del crédito hipotecario: capital, intereses y seguros.",
+   "ejemplo": "El dividendo suele expresarse en UF."
+  },
+  {
+   "termino": "CAE (Costo Anual Equivalente)",
+   "definicion": "Indicador que resume el costo total de un crédito, con intereses, seguros y gastos.",
+   "ejemplo": "Sirve para comparar ofertas de distintos bancos."
+  },
+  {
+   "termino": "Impuesto de timbres y estampillas",
+   "definicion": "Impuesto sobre los créditos: 0,066 % mensual del monto, con tope de 0,8 %.",
+   "ejemplo": "Un crédito de 2.000 UF a largo plazo paga 16 UF."
+  },
+  {
+   "termino": "Mayor valor",
+   "definicion": "Ganancia al vender: precio menos costo de compra y mejoras. Para personas naturales, no es renta hasta 8.000 UF acumuladas de por vida.",
+   "ejemplo": "Compraste en $80 millones, inviertes $10 millones y vendes en $130: el mayor valor es $40 millones."
+  },
+  {
+   "termino": "DFL 2",
+   "definicion": "Régimen de viviendas económicas con beneficios tributarios si cumplen requisitos de superficie y otros.",
+   "ejemplo": "Debe constar en el certificado municipal."
+  },
+  {
+   "termino": "Copropiedad inmobiliaria",
+   "definicion": "Régimen de edificios y condominios con unidades propias y bienes comunes.",
+   "ejemplo": "Se rige por la Ley 21.442 y por el reglamento de copropiedad."
+  },
+  {
+   "termino": "Reglamento de copropiedad",
+   "definicion": "Reglas internas del edificio o condominio sobre uso de espacios, mascotas, ruido y otros.",
+   "ejemplo": "Dice si se permiten mascotas."
+  },
+  {
+   "termino": "Recepción final",
+   "definicion": "Certificado de la municipalidad que confirma que la construcción cumple el permiso.",
+   "ejemplo": "Sin recepción final la propiedad puede no estar regularizada."
+  },
+  {
+   "termino": "Dirección de Obras Municipales (DOM)",
+   "definicion": "Oficina de la municipalidad que otorga permisos y certificados de construcción.",
+   "ejemplo": "Ahí se pide el certificado de recepción final."
+  },
+  {
+   "termino": "Acta de entrega",
+   "definicion": "Documento que deja constancia del estado de la propiedad al entregarla.",
+   "ejemplo": "Con fotos de cada habitación."
+  },
+  {
+   "termino": "Inventario",
+   "definicion": "Lista de muebles y artefactos que entrega una propiedad amoblada.",
+   "ejemplo": "Cuántas sillas, qué electrodomésticos y en qué estado."
+  },
+  {
+   "termino": "Subarriendo",
+   "definicion": "Arrendar a un tercero lo que uno mismo arrienda. Requiere permiso del arrendador.",
+   "ejemplo": "Arrendar una pieza del departamento que tú arriendas."
+  },
+  {
+   "termino": "Cesión de contrato",
+   "definicion": "Traspasar a otra persona la posición de arrendatario. Requiere autorización.",
+   "ejemplo": "Un tercero toma tu lugar en el contrato."
+  },
+  {
+   "termino": "Término anticipado",
+   "definicion": "Poner fin al contrato antes de la fecha pactada, con el aviso y la multa que el contrato establezca.",
+   "ejemplo": "Avisar con 60 días de anticipación."
+  },
+  {
+   "termino": "Cláusula penal",
+   "definicion": "Monto pactado de antemano como sanción por incumplir.",
+   "ejemplo": "Una multa de un mes de renta por irse antes."
+  },
+  {
+   "termino": "Comodato precario",
+   "definicion": "Uso de una propiedad ajena sin contrato ni pago, que el dueño puede terminar en cualquier momento.",
+   "ejemplo": "Un familiar que vive en tu casa sin arriendo."
+  },
+  {
+   "termino": "Posesión efectiva",
+   "definicion": "Resolución que reconoce a los herederos de una persona fallecida.",
+   "ejemplo": "Se necesita para inscribir una propiedad heredada."
+  },
+  {
+   "termino": "Comunidad hereditaria",
+   "definicion": "Situación en que varios herederos son dueños en conjunto de una propiedad.",
+   "ejemplo": "Tres hermanos dueños de la casa de sus padres."
+  },
+  {
+   "termino": "Usufructo",
+   "definicion": "Derecho a usar y gozar una propiedad ajena, pero no a venderla.",
+   "ejemplo": "Una persona vive en la casa de por vida aunque otra sea la dueña."
+  },
+  {
+   "termino": "Servidumbre",
+   "definicion": "Derecho de paso u otro uso sobre una propiedad ajena.",
+   "ejemplo": "Pasar por el terreno vecino para llegar a tu casa."
+  },
+  {
+   "termino": "Expropiación",
+   "definicion": "Quitar una propiedad por razones de utilidad pública, con indemnización.",
+   "ejemplo": "Una ampliación de carretera."
+  },
+  {
+   "termino": "Corredor de propiedades",
+   "definicion": "Persona que intermedia en la compra, venta o arriendo y cobra una comisión.",
+   "ejemplo": "Cobra un porcentaje del precio de venta, más IVA."
+  },
+  {
+   "termino": "Exclusividad",
+   "definicion": "Pacto por el que el propietario encarga la gestión a un solo corredor durante un plazo.",
+   "ejemplo": "Durante 90 días solo ese corredor puede ofrecer la propiedad."
+  },
+  {
+   "termino": "Comisión de corretaje",
+   "definicion": "Pago al corredor por concretar la operación. No está regulada y se negocia.",
+   "ejemplo": "2 % del precio de venta más IVA."
+  },
+  {
+   "termino": "Consentimiento (datos personales)",
+   "definicion": "Autorización libre e informada de una persona para usar sus datos con un fin específico.",
+   "ejemplo": "El postulante firma que acepta que guardes su cédula para evaluar el arriendo."
+  }
+ ]
+}

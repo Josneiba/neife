@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "nota": "Normas que las herramientas de Propiedades citan y que aún no vienen en biblioteca/base.json.gz. Los números de norma (idNorma) son los que lib/leychile.ts ya comprobó contra leychile.cl. Donde idNorma es null falta pegar el número desde la dirección de LeyChile; no se adivina.",
+  "normas": [
+    { "clave": "ley-18101", "nombre": "Ley 18.101, arrendamiento de predios urbanos", "materia": "arriendo", "idNorma": "29526", "identificador": "18101", "citada_por": ["l18101-1", "l18101-8", "l18101-8-7bis", "l18101-18a", "l21461"], "prioridad": "alta" },
+    { "clave": "ley-21719", "nombre": "Ley 21.719, protección y tratamiento de datos personales", "materia": "otra", "idNorma": "1209272", "identificador": "21719", "citada_por": ["l21719"], "prioridad": "alta" },
+    { "clave": "ley-19628", "nombre": "Ley 19.628, sobre protección de la vida privada", "materia": "otra", "idNorma": "141599", "identificador": "19628", "citada_por": [], "prioridad": "media" },
+    { "clave": "dfl-2", "nombre": "DFL 2 de 1959, viviendas económicas", "materia": "otra", "idNorma": null, "identificador": null, "citada_por": [], "prioridad": "baja", "pendiente": "Pegar el número de norma desde la dirección de LeyChile." },
+    { "clave": "dl-824", "nombre": "DL 824, Ley sobre Impuesto a la Renta (art. 17 N° 8)", "materia": "otra", "idNorma": null, "identificador": null, "citada_por": [], "prioridad": "baja", "pendiente": "Pegar el número de norma desde la dirección de LeyChile." },
+    { "clave": "ley-17235", "nombre": "Ley 17.235, impuesto territorial", "materia": "otra", "idNorma": null, "identificador": null, "citada_por": [], "prioridad": "baja", "pendiente": "Pegar el número de norma desde la dirección de LeyChile." }
+  ]
+}

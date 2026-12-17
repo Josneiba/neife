@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "nota": "Guía de P02 sobre qué pedir a un postulante. La Ley 21.719 (datos personales) aún no está en la biblioteca: esas citas figuran como pendientes. Un abogado de Neife debe revisar este contenido antes de publicarlo.",
+  "items": [
+    { "id": "cedula", "seccion": "documentos", "texto": "Cédula de identidad vigente", "semaforo": "habitual", "porque": "Identifica a la persona que firmará. Pídela para verificar identidad y guarda solo lo necesario." },
+    { "id": "ingresos", "seccion": "documentos", "texto": "Liquidaciones de sueldo de los últimos tres meses, o boletas de honorarios o carpeta tributaria", "semaforo": "habitual", "porque": "Permiten evaluar si la renta cabe en el presupuesto." },
+    { "id": "contrato-trabajo", "seccion": "documentos", "texto": "Contrato de trabajo o certificado de antigüedad laboral", "semaforo": "habitual", "porque": "Acredita estabilidad. Pide solo uno de los dos." },
+    { "id": "referencias", "seccion": "documentos", "texto": "Referencias de arriendos anteriores", "semaforo": "habitual", "porque": "Conversar con el arrendador anterior da información útil sobre pagos y cuidado de la propiedad." },
+    { "id": "aval", "seccion": "documentos", "texto": "Aval o codeudor solidario con sus propios antecedentes", "semaforo": "cuidado", "porque": "Es habitual cuando el ingreso no alcanza, pero debe constar por escrito y el codeudor debe entender que responde solidariamente." },
+    { "id": "garantia", "seccion": "documentos", "texto": "Garantía de un mes de renta, pactada por escrito con plazo de devolución", "semaforo": "habitual", "porque": "No se encontró un tope legal general; lo habitual es un mes. Lo que vale es lo que dice el contrato." },
+    { "id": "antecedentes", "seccion": "documentos", "texto": "Certificado de antecedentes penales", "semaforo": "cuidado", "porque": "Es un dato sensible. Pídelo solo si tienes una razón concreta, con consentimiento escrito, y guárdalo con cuidado.", "cita": "l21719" },
+    { "id": "informe-comercial", "seccion": "documentos", "texto": "Informe comercial (por ejemplo, Equifax o Dicom)", "semaforo": "cuidado", "porque": "Muestra el comportamiento de pago, pero exige consentimiento de la persona y un tratamiento responsable de esos datos.", "cita": "l21719" },
+    { "id": "cotizaciones", "seccion": "documentos", "texto": "Certificado de cotizaciones previsionales", "semaforo": "cuidado", "porque": "Sirve para verificar estabilidad laboral. Pide solo el período que necesitas.", "cita": "l21719" },
+    { "id": "copia-cedula", "seccion": "documentos", "texto": "Copia de ambos lados de la cédula", "semaforo": "cuidado", "porque": "Si guardas copia, anótale «solo para evaluar arriendo de [dirección], [fecha]» y custódiala en un lugar con acceso limitado.", "cita": "l21719" },
+    { "id": "discriminacion", "seccion": "evitar", "texto": "Preguntar o descartar por origen, nacionalidad, religión, orientación sexual, embarazo o hijos, discapacidad, sindicato o ideas políticas", "semaforo": "evitar", "porque": "Distinguir o excluir sin justificación razonable puede ser discriminación arbitraria.", "cita": "l20609-2" },
+    { "id": "salud", "seccion": "evitar", "texto": "Certificados médicos, exámenes o pruebas de embarazo", "semaforo": "evitar", "porque": "Son datos sensibles sin relación con la capacidad de pagar y cuidar la propiedad.", "cita": "l21719" },
+    { "id": "claves", "seccion": "evitar", "texto": "Claves, accesos a cuentas bancarias o redes sociales", "semaforo": "evitar", "porque": "Nunca es necesario para evaluar un arriendo y expone a la persona a fraudes." },
+    { "id": "blanco", "seccion": "evitar", "texto": "Documentos o cheques firmados en blanco", "semaforo": "evitar", "porque": "Se prestan a abusos. Todo monto debe quedar escrito en el contrato." },
+    { "id": "exceso", "seccion": "evitar", "texto": "Más antecedentes de los que vas a usar", "semaforo": "evitar", "porque": "Pedir y guardar de más aumenta el riesgo para ti y para la persona. Define para qué sirve cada documento.", "cita": "l21719" },
+    { "id": "garantias-altas", "seccion": "evitar", "texto": "Varios meses de garantía sin explicar para qué", "semaforo": "evitar", "porque": "No hay un tope legal general confirmado, pero una garantía muy alta desincentiva y genera conflictos: explica su finalidad y plazo de devolución en el contrato." }
+  ],
+  "secciones": [
+    { "id": "documentos", "titulo": "Qué se suele pedir", "bajada": "Documentos habituales y los que piden cuidado." },
+    { "id": "evitar", "titulo": "Qué evitar", "bajada": "Lo que no conviene pedir ni preguntar." }
+  ]
+}

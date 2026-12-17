@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "nota": "Cada cifra legal o de mercado lleva fuente, vigente_desde y verificado_en (fecha ISO o la palabra 'pendiente'). Una prueba (tests/propiedades-herramientas-datos.test.ts) falla si falta alguno de esos campos. Lo que figura como 'pendiente' se muestra en pantalla como 'por confirmar'.",
+  "parametros": {
+    "iva": {
+      "valor": 0.19, "unidad": "fraccion", "etiqueta": "IVA sobre honorarios de corretaje",
+      "fuente": "Decreto Ley 825, Ley sobre Impuesto a las Ventas y Servicios (a confirmar en sii.cl)",
+      "vigente_desde": "pendiente", "verificado_en": "pendiente", "confianza": "alta"
+    },
+    "timbres_tasa_mensual": {
+      "valor": 0.00066, "unidad": "fraccion por mes", "etiqueta": "Impuesto de timbres y estampillas, tasa mensual sobre el crédito",
+      "fuente": "Decreto Ley 3.475; SII, Circular 17 de 2015 (0,066 % mensual)",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "timbres_tope": {
+      "valor": 0.008, "unidad": "fraccion", "etiqueta": "Impuesto de timbres y estampillas, tasa máxima sobre el crédito",
+      "fuente": "Decreto Ley 3.475; SII, Circular 17 de 2015 (tasa máxima 0,8 %)",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "exencion_mayor_valor_uf": {
+      "valor": 8000, "unidad": "UF", "etiqueta": "Mayor valor en venta de bienes raíces que no constituye renta (personas naturales, acumulado de por vida)",
+      "fuente": "Ley sobre Impuesto a la Renta, art. 17 N° 8 letra b); SII (valor de la UF al 31 de diciembre del año de venta)",
+      "vigente_desde": "2017-01-01", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "impuesto_unico_mayor_valor": {
+      "valor": 0.10, "unidad": "fraccion", "etiqueta": "Impuesto único sobre el mayor valor que excede la exención (opción del contribuyente; la otra es Global Complementario)",
+      "fuente": "Ley sobre Impuesto a la Renta, art. 17 N° 8 letra b); SII, formulario 22 (código 1043)",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "media"
+    },
+    "notaria_uf_min": {
+      "valor": 3, "unidad": "UF", "etiqueta": "Gastos notariales de una compraventa (mínimo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026. No es el arancel oficial de las notarías.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "notaria_uf_max": {
+      "valor": 10, "unidad": "UF", "etiqueta": "Gastos notariales de una compraventa (máximo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026. No es el arancel oficial de las notarías.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "tasacion_uf_min": {
+      "valor": 3, "unidad": "UF", "etiqueta": "Tasación comercial (mínimo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "tasacion_uf_max": {
+      "valor": 6, "unidad": "UF", "etiqueta": "Tasación comercial (máximo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "estudio_titulos_uf_min": {
+      "valor": 3, "unidad": "UF", "etiqueta": "Estudio de títulos (mínimo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "estudio_titulos_uf_max": {
+      "valor": 8, "unidad": "UF", "etiqueta": "Estudio de títulos (máximo del rango)",
+      "fuente": "Rango de mercado publicado por Diario El Día, 19-oct-2026",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "conservador_pct_min": {
+      "valor": 0.002, "unidad": "fraccion del precio", "etiqueta": "Inscripciones en el Conservador (mínimo del rango)",
+      "fuente": "Referencia de mercado (cuantomecuesta.com, 2026). El arancel real varía por Conservador: consulta el tuyo.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "conservador_pct_max": {
+      "valor": 0.005, "unidad": "fraccion del precio", "etiqueta": "Inscripciones en el Conservador (máximo del rango)",
+      "fuente": "Referencia de mercado (cuantomecuesta.com, 2026). El arancel real varía por Conservador: consulta el tuyo.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "baja"
+    },
+    "comision_venta_pct": {
+      "valor": 0.02, "unidad": "fraccion del precio", "etiqueta": "Comisión habitual de corretaje en una venta (más IVA)",
+      "fuente": "Práctica de mercado, no regulada y negociable. Cada corredor fija la suya por contrato.",
+      "vigente_desde": "pendiente", "verificado_en": "pendiente", "confianza": "media"
+    },
+    "comision_arriendo_meses": {
+      "valor": 0.5, "unidad": "meses de renta", "etiqueta": "Comisión habitual de corretaje en un arriendo (más IVA)",
+      "fuente": "Práctica de mercado, no regulada y negociable. Cada corredor fija la suya por contrato.",
+      "vigente_desde": "pendiente", "verificado_en": "pendiente", "confianza": "media"
+    },
+    "dividendo_ingreso_max": {
+      "valor": 0.25, "unidad": "fraccion del ingreso", "etiqueta": "Parte del ingreso que suele aceptarse para el dividendo",
+      "fuente": "Criterio habitual de bancos. No es una norma: cada banco define el suyo y la herramienta lo deja editable.",
+      "vigente_desde": "pendiente", "verificado_en": "pendiente", "confianza": "media"
+    },
+    "garantia_tope_legal_meses": {
+      "valor": null, "unidad": "meses de renta", "etiqueta": "Tope legal general de la garantía",
+      "fuente": "No se encontró un tope legal general vigente. La regla de un mes del art. 2 transitorio de la Ley 18.101 se aplicó solo a contratos de sus primeros cuatro años (fuente secundaria: atencionchilena.cl, consultada 2026-12-14). Confirmar en la Ley 18.101 cuando esté en la biblioteca.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "media"
+    },
+    "garantia_habitual_meses": {
+      "valor": 1, "unidad": "meses de renta", "etiqueta": "Garantía habitual en la práctica",
+      "fuente": "Práctica de mercado (varias guías de arriendo); lo que vale es lo que dice el contrato.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "media"
+    },
+    "monitorio_dias_pago": {
+      "valor": 10, "unidad": "días corridos", "etiqueta": "Plazo para pagar o formular oposición tras el requerimiento del procedimiento monitorio",
+      "fuente": "Ley 21.461 (Título III bis de la Ley 18.101); resumen de Garrigues, 4-jul-2022. Verificar en el texto de la biblioteca.",
+      "vigente_desde": "2022-06-30", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "presuncion_renta_meses_pago": {
+      "valor": 3, "unidad": "meses consecutivos", "etiqueta": "Si el contrato no consta por escrito, la renta se presume por los pagos de al menos estos meses seguidos",
+      "fuente": "Ley 21.461 que modifica la Ley 18.101; resumen de Garrigues, 4-jul-2022. Verificar en el texto de la biblioteca.",
+      "vigente_desde": "2022-06-30", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "reconvencion_dias_entre": {
+      "valor": 4, "unidad": "días", "etiqueta": "Días mínimos entre las dos reconvenciones por mora de un período de renta",
+      "fuente": "Código Civil, art. 1977 (texto verificado en la biblioteca de Neife)",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "reconvencion_plazo_seguridad_dias": {
+      "valor": 30, "unidad": "días", "etiqueta": "Plazo mínimo para ofrecer seguridad de pago tras las reconvenciones",
+      "fuente": "Código Civil, art. 1977 (texto verificado en la biblioteca de Neife)",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "contribuciones_cuotas": {
+      "valor": [[4, 30], [6, 30], [9, 30], [11, 30]], "unidad": "[mes, día]", "etiqueta": "Vencimiento de las cuatro cuotas de contribuciones",
+      "fuente": "Tesorería General de la República y SII vía ChileAtiende (30 de abril, junio, septiembre y noviembre). Las cuotas del segundo semestre se reajustan por IPC.",
+      "vigente_desde": "pendiente", "verificado_en": "2026-12-14", "confianza": "alta"
+    },
+    "datos_postulante_eliminacion_dias": {
+      "valor": 90, "unidad": "días", "etiqueta": "Plazo propuesto para eliminar los antecedentes de un postulante no elegido",
+      "fuente": "Propuesta de Neife (editable). No es un plazo legal: confirmar con la Ley 21.719 cuando esté en la biblioteca.",
+      "vigente_desde": "pendiente", "verificado_en": "pendiente", "confianza": "baja"
+    }
+  }
+}

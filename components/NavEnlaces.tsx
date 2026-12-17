@@ -22,6 +22,7 @@ function esActual(pathname: string, href: string, exacto?: boolean): boolean {
 
 export function NavSitio({ enlaces }: { enlaces: Enlace[] }) {
   const pathname = usePathname();
+  const enPropiedades = pathname.startsWith("/propiedades") && !pathname.startsWith("/propiedades/panel");
   return (
     <>
       {enlaces.map((e) => {
@@ -37,6 +38,11 @@ export function NavSitio({ enlaces }: { enlaces: Enlace[] }) {
           </Link>
         );
       })}
+      {enPropiedades ? (
+        <Link href="/propiedades/herramientas" className="nav-opcional" aria-current={pathname.startsWith("/propiedades/herramientas") ? "page" : undefined}>
+          Herramientas
+        </Link>
+      ) : null}
     </>
   );
 }

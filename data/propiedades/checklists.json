@@ -1,0 +1,606 @@
+{
+ "version": 1,
+ "nota": "Definición de los checklists (P01, P06, P11, P15, P21). Costos y aranceles de Conservadores y notarías figuran como «consulta»: no se inventan.",
+ "checklists": {
+  "P01": {
+   "clave": "p01",
+   "etiquetaAvance": "preparación",
+   "pdf": {
+    "titulo": "Checklist antes de publicar",
+    "subtitulo": "Estado de preparación de la propiedad"
+   },
+   "grupos": [
+    {
+     "titulo": "Papeles de la propiedad",
+     "items": [
+      {
+       "id": "dominio",
+       "texto": "Certificado de dominio vigente a tu nombre",
+       "donde": "Conservador de Bienes Raíces (en línea o presencial)",
+       "costo": "Según arancel del Conservador: consulta el tuyo",
+       "critico": true
+      },
+      {
+       "id": "contribuciones",
+       "texto": "Contribuciones al día",
+       "donde": "sii.cl o tgr.cl",
+       "costo": "Gratis (consulta en línea)",
+       "alerta": "Una deuda de contribuciones acompaña a la propiedad."
+      },
+      {
+       "id": "gc",
+       "texto": "Certificado de deuda de gastos comunes (si es edificio o condominio)",
+       "donde": "Administrador del edificio",
+       "alerta": "No arriendes con deudas pendientes que puedan cobrarte."
+      },
+      {
+       "id": "reglamento",
+       "texto": "Reglamento de copropiedad para entregarlo al arrendatario",
+       "donde": "Administrador",
+       "cita": "l21442-8"
+      },
+      {
+       "id": "rol",
+       "texto": "Rol de avalúo anotado",
+       "donde": "Certificado de avalúo en sii.cl"
+      }
+     ]
+    },
+    {
+     "titulo": "Estado de la propiedad",
+     "items": [
+      {
+       "id": "reparaciones",
+       "texto": "Reparaciones necesarias hechas (humedad, enchufes, llaves de agua, cerraduras)",
+       "cita": "cc-1924",
+       "nota": true,
+       "critico": true
+      },
+      {
+       "id": "limpieza",
+       "texto": "Limpieza a fondo y pintura donde haga falta"
+      },
+      {
+       "id": "servicios",
+       "texto": "Luz, agua y gas con cuentas al día, a tu nombre o por traspasar",
+       "alerta": "Define quién se hace cargo de cada medidor.",
+       "critico": true
+      },
+      {
+       "id": "llaves",
+       "texto": "Juego de llaves para cada persona y control del portón, si hay"
+      },
+      {
+       "id": "fotos",
+       "texto": "Fotos de cada habitación para la publicación y para el acta de entrega",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Renta y requisitos",
+     "items": [
+      {
+       "id": "renta",
+       "texto": "Renta definida con comparables del barrio (usa «¿Cuánto vale?»)",
+       "nota": true
+      },
+      {
+       "id": "requisitos",
+       "texto": "Requisitos del postulante definidos (usa «¿Qué puedo pedir al postulante?»)"
+      },
+      {
+       "id": "garantia",
+       "texto": "Garantía y plazo de devolución decididos"
+      },
+      {
+       "id": "gastos",
+       "texto": "Monto de gastos comunes y quién paga cada cuenta, listos para informar"
+      }
+     ]
+    },
+    {
+     "titulo": "Documentos de arriendo",
+     "items": [
+      {
+       "id": "contrato",
+       "texto": "Contrato de arriendo preparado (usa «Generador de contrato»)",
+       "cita": "cc-1545",
+       "critico": true
+      },
+      {
+       "id": "acta",
+       "texto": "Acta de entrega con fotos lista (usa «Acta de entrega»)",
+       "cita": "cc-1947"
+      },
+      {
+       "id": "seguro",
+       "texto": "Seguro de la propiedad vigente y ajustado a un arriendo"
+      }
+     ]
+    }
+   ]
+  },
+  "P06": {
+   "clave": "p06",
+   "etiquetaAvance": "revisado",
+   "fotos": true,
+   "pdf": {
+    "titulo": "Checklist de visita",
+    "subtitulo": "Notas de mi visita"
+   },
+   "grupos": [
+    {
+     "titulo": "Antes de entrar",
+     "items": [
+      {
+       "id": "dueno",
+       "texto": "Pedí confirmar que quien arrienda es el dueño o tiene mandato",
+       "alerta": "Pide cédula y certificado de dominio vigente antes de pagar nada.",
+       "critico": true
+      },
+      {
+       "id": "barrio",
+       "texto": "Recorrí la calle: ruido, iluminación, locomoción cerca",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Estado general",
+     "items": [
+      {
+       "id": "humedad",
+       "texto": "Humedad o manchas en techos y paredes (mira esquinas y detrás de muebles)",
+       "nota": true,
+       "critico": true
+      },
+      {
+       "id": "ventilacion",
+       "texto": "Ventilación y luz natural en cada habitación",
+       "nota": true
+      },
+      {
+       "id": "ventanas",
+       "texto": "Ventanas y puertas cierran bien; vidrios sin quebraduras",
+       "nota": true
+      },
+      {
+       "id": "pisos",
+       "texto": "Pisos, alfombras y muros: marcas o daños",
+       "nota": true
+      },
+      {
+       "id": "cerraduras",
+       "texto": "Cerraduras y llaves funcionan; pregunta cuántas copias hay",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Instalaciones",
+     "items": [
+      {
+       "id": "agua",
+       "texto": "Presión y temperatura del agua en ducha y cocina; abre todas las llaves",
+       "nota": true
+      },
+      {
+       "id": "desagues",
+       "texto": "Desagües corren sin olor ni demora",
+       "nota": true
+      },
+      {
+       "id": "enchufes",
+       "texto": "Enchufes y luces funcionan; revisa el tablero",
+       "nota": true,
+       "critico": true
+      },
+      {
+       "id": "gas",
+       "texto": "Calefón, cocina y estufas: pide ver la instalación de gas",
+       "nota": true,
+       "critico": true
+      },
+      {
+       "id": "internet",
+       "texto": "Cobertura de teléfono e internet disponible",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Edificio y gastos",
+     "items": [
+      {
+       "id": "gastos",
+       "texto": "Monto de gastos comunes y qué incluyen",
+       "nota": true
+      },
+      {
+       "id": "reglamento",
+       "texto": "Reglamento de copropiedad: mascotas, mudanzas, arriendos",
+       "cita": "l21442-8",
+       "nota": true
+      },
+      {
+       "id": "seguridad",
+       "texto": "Conserjería, cámaras, accesos",
+       "nota": true
+      },
+      {
+       "id": "estac",
+       "texto": "Estacionamiento y bodega: ubicación y si van incluidos",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Condiciones del arriendo",
+     "items": [
+      {
+       "id": "renta",
+       "texto": "Renta, reajuste, garantía y plazo claros",
+       "nota": true,
+       "critico": true
+      },
+      {
+       "id": "quien",
+       "texto": "Quién paga contribuciones, gastos comunes y cuentas",
+       "nota": true
+      },
+      {
+       "id": "acta",
+       "texto": "El dueño acepta hacer acta de entrega con fotos",
+       "cita": "cc-1947"
+      }
+     ]
+    }
+   ]
+  },
+  "P11": {
+   "clave": "p11",
+   "etiquetaAvance": "reunido",
+   "pdf": {
+    "titulo": "Dossier de compra",
+    "subtitulo": "Ruta de certificados para la propiedad"
+   },
+   "grupos": [
+    {
+     "titulo": "Del vendedor y la propiedad",
+     "items": [
+      {
+       "id": "dominio",
+       "texto": "Certificado de dominio vigente",
+       "donde": "Conservador de Bienes Raíces",
+       "costo": "Según arancel del Conservador: consulta el tuyo",
+       "alerta": "El nombre y RUT deben coincidir con quien vende.",
+       "critico": true
+      },
+      {
+       "id": "copia",
+       "texto": "Copia de la inscripción de dominio con anotaciones al margen y vigencia",
+       "donde": "Conservador de Bienes Raíces",
+       "costo": "Según arancel del Conservador",
+       "alerta": "Con ella tu abogado revisa la cadena de títulos."
+      },
+      {
+       "id": "hipotecas",
+       "texto": "Certificado de hipotecas y gravámenes",
+       "donde": "Conservador de Bienes Raíces",
+       "costo": "Según arancel del Conservador",
+       "alerta": "Si hay hipoteca, acuerda por escrito su pago y alzamiento.",
+       "critico": true
+      },
+      {
+       "id": "prohibiciones",
+       "texto": "Certificado de prohibiciones, interdicciones y embargos",
+       "donde": "Conservador de Bienes Raíces",
+       "costo": "Según arancel del Conservador",
+       "alerta": "No firmes mientras haya prohibición o embargo.",
+       "critico": true
+      },
+      {
+       "id": "posesion",
+       "texto": "Posesión efectiva e inscripción de herencia (si viene de herencia)",
+       "donde": "Registro Civil y Conservador",
+       "alerta": "Todos los herederos deben firmar o dar poder."
+      }
+     ]
+    },
+    {
+     "titulo": "Impuestos y municipalidad",
+     "items": [
+      {
+       "id": "avaluo",
+       "texto": "Certificado de avalúo fiscal",
+       "donde": "sii.cl",
+       "costo": "Gratis (consulta en línea)"
+      },
+      {
+       "id": "deuda-contrib",
+       "texto": "Certificado de deuda de contribuciones",
+       "donde": "tgr.cl o sii.cl",
+       "costo": "Gratis (consulta en línea)",
+       "alerta": "Acuerda quién paga lo adeudado."
+      },
+      {
+       "id": "recepcion",
+       "texto": "Certificado de recepción final",
+       "donde": "Dirección de Obras Municipales (DOM)",
+       "costo": "Consulta a tu municipalidad",
+       "alerta": "Sin recepción final puede haber obras no regularizadas.",
+       "critico": true
+      },
+      {
+       "id": "numero",
+       "texto": "Certificado de número",
+       "donde": "Municipalidad",
+       "costo": "Consulta a tu municipalidad"
+      },
+      {
+       "id": "informaciones",
+       "texto": "Certificado de informaciones previas y de afectación a utilidad pública",
+       "donde": "Municipalidad (DOM)",
+       "costo": "Consulta a tu municipalidad",
+       "alerta": "Detecta expropiaciones o vías futuras."
+      },
+      {
+       "id": "dfl2",
+       "texto": "Certificado de DFL 2 (si el aviso lo ofrece)",
+       "donde": "Municipalidad (DOM)",
+       "costo": "Consulta a tu municipalidad"
+      }
+     ]
+    },
+    {
+     "titulo": "Si es departamento o condominio",
+     "items": [
+      {
+       "id": "gc",
+       "texto": "Certificado de deuda de gastos comunes",
+       "donde": "Administrador del edificio",
+       "costo": "Consulta al administrador",
+       "alerta": "Pide también las actas con cobros extraordinarios.",
+       "cita": "l21442-20"
+      },
+      {
+       "id": "reglamento",
+       "texto": "Reglamento de copropiedad",
+       "donde": "Administrador",
+       "cita": "l21442-8"
+      }
+     ]
+    },
+    {
+     "titulo": "Ocupación y servicios",
+     "items": [
+      {
+       "id": "arriendo",
+       "texto": "Contrato de arriendo vigente, si está ocupada",
+       "alerta": "Define por escrito si se entrega libre y desocupada.",
+       "cita": "cc-1962"
+      },
+      {
+       "id": "cuentas",
+       "texto": "Cuentas de luz, agua y gas al día",
+       "donde": "Empresas de servicios"
+      },
+      {
+       "id": "estudio",
+       "texto": "Estudio de títulos del abogado o del banco",
+       "costo": "Rango de mercado en el costo real de compra"
+      }
+     ]
+    }
+   ]
+  },
+  "P15": {
+   "clave": "p15",
+   "etiquetaAvance": "preparado",
+   "pdf": {
+    "titulo": "¿Estoy listo para vender?",
+    "subtitulo": "Papeles y estado de la propiedad"
+   },
+   "grupos": [
+    {
+     "titulo": "Papeles",
+     "items": [
+      {
+       "id": "dominio",
+       "texto": "Certificado de dominio vigente",
+       "donde": "Conservador de Bienes Raíces",
+       "critico": true
+      },
+      {
+       "id": "hipoteca",
+       "texto": "Saldo de la hipoteca y condiciones para alzarla",
+       "donde": "Tu banco",
+       "alerta": "Pide el certificado de deuda actualizado.",
+       "critico": true
+      },
+      {
+       "id": "gravamenes",
+       "texto": "Sin prohibiciones ni embargos (certificado)",
+       "donde": "Conservador de Bienes Raíces",
+       "critico": true
+      },
+      {
+       "id": "contrib",
+       "texto": "Contribuciones al día",
+       "donde": "sii.cl o tgr.cl"
+      },
+      {
+       "id": "gc",
+       "texto": "Gastos comunes sin deuda",
+       "donde": "Administrador del edificio",
+       "cita": "l21442-20"
+      },
+      {
+       "id": "recepcion",
+       "texto": "Recepción final y planos",
+       "donde": "Dirección de Obras Municipales",
+       "alerta": "Las ampliaciones sin permiso complican la venta.",
+       "critico": true
+      },
+      {
+       "id": "dfl2",
+       "texto": "Certificado DFL 2, si aplica",
+       "donde": "Municipalidad"
+      },
+      {
+       "id": "reglamento",
+       "texto": "Reglamento de copropiedad",
+       "donde": "Administrador",
+       "cita": "l21442-8"
+      },
+      {
+       "id": "estado-civil",
+       "texto": "Estado civil y régimen de bienes: revisa si necesitas autorización de tu cónyuge o conviviente civil",
+       "alerta": "Consulta a un abogado: depende del régimen."
+      }
+     ]
+    },
+    {
+     "titulo": "Impuestos",
+     "items": [
+      {
+       "id": "compra",
+       "texto": "Escritura de compra y comprobantes de mejoras",
+       "alerta": "Sirven para calcular el mayor valor. El SII pide formulario 2963 para acreditar mejoras.",
+       "nota": true
+      },
+      {
+       "id": "exencion",
+       "texto": "Cuánto de la exención de 8.000 UF ya usaste en ventas anteriores",
+       "nota": true
+      }
+     ]
+    },
+    {
+     "titulo": "Estado de la propiedad",
+     "items": [
+      {
+       "id": "arriendo",
+       "texto": "Si está arrendada: contrato vigente y fecha de entrega",
+       "cita": "cc-1962"
+      },
+      {
+       "id": "arreglos",
+       "texto": "Arreglos menores y pintura",
+       "nota": true
+      },
+      {
+       "id": "fotos",
+       "texto": "Fotos y planos para publicar",
+       "nota": true
+      },
+      {
+       "id": "llaves",
+       "texto": "Llaves y controles reunidos"
+      }
+     ]
+    },
+    {
+     "titulo": "Precio y método",
+     "items": [
+      {
+       "id": "precio",
+       "texto": "Rango de precio armado con comparables (usa «¿Cuánto vale?»)",
+       "nota": true
+      },
+      {
+       "id": "neto",
+       "texto": "Neto calculado con y sin corredor (usa «Neto de venta»)"
+      },
+      {
+       "id": "corredor",
+       "texto": "Contrato de corretaje revisado, con plazo y comisión claros, si usarás corredor"
+      }
+     ]
+    }
+   ]
+  },
+  "P21": {
+   "clave": "p21",
+   "etiquetaAvance": "protocolo cumplido",
+   "pdf": {
+    "titulo": "Protocolo de verificación",
+    "subtitulo": "Antecedentes del postulante"
+   },
+   "grupos": [
+    {
+     "titulo": "Verificar antecedentes",
+     "items": [
+      {
+       "id": "identidad",
+       "texto": "Verificar la identidad frente a frente o con validación digital de identidad",
+       "alerta": "Solo cerca del 14 % de los corredores usa validación digital; es la mejor defensa contra suplantación.",
+       "critico": true
+      },
+      {
+       "id": "origen",
+       "texto": "Pedir los documentos directo a la fuente, no por reenvío (por ejemplo, certificados descargados por el propio postulante frente a ti)",
+       "critico": true
+      },
+      {
+       "id": "alterados",
+       "texto": "Revisar señales de alteración: tipografías distintas, montos que no cuadran con cotizaciones, timbres o códigos QR que no validan",
+       "alerta": "Los antecedentes alterados con IA son un problema creciente."
+      },
+      {
+       "id": "empleador",
+       "texto": "Llamar al empleador a un número que tú busques, no al que entrega el postulante"
+      },
+      {
+       "id": "referencias",
+       "texto": "Hablar con el arrendador anterior"
+      }
+     ]
+    },
+    {
+     "titulo": "Consentimiento y uso",
+     "items": [
+      {
+       "id": "consentimiento",
+       "texto": "Firmar el consentimiento de uso de datos (genera el documento abajo)",
+       "cita": "l21719",
+       "critico": true
+      },
+      {
+       "id": "finalidad",
+       "texto": "Decirle al postulante para qué usarás cada documento"
+      },
+      {
+       "id": "minimo",
+       "texto": "Pedir solo lo necesario para decidir"
+      }
+     ]
+    },
+    {
+     "titulo": "Custodia y eliminación",
+     "items": [
+      {
+       "id": "custodia",
+       "texto": "Guardar los antecedentes en un lugar con acceso limitado y clave",
+       "critico": true
+      },
+      {
+       "id": "copia",
+       "texto": "Evitar enviar los documentos por WhatsApp o correo sin cifrar"
+      },
+      {
+       "id": "eliminar",
+       "texto": "Eliminar los antecedentes de quien no fue elegido dentro del plazo fijado",
+       "cita": "l21719"
+      },
+      {
+       "id": "registro",
+       "texto": "Anotar cuándo se eliminaron"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

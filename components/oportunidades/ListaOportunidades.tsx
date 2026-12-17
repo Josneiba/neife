@@ -211,6 +211,15 @@ export function ListaOportunidades() {
     }
   };
 
+  const actualizarSenales = () => {
+    // Cuando ya están visibles todas las oportunidades actuales, actualizar también debe avanzar la búsqueda.
+    if (cantidadVisible >= conSenalOrdenadas.length) {
+      void mostrarMas();
+      return;
+    }
+    cargar(true);
+  };
+
   return (
     <div className="op-lista-caja">
       {estado.cargando ? <p className="pan-estado" role="status">Buscando señales en las noticias de Chile…</p> : null}
@@ -298,8 +307,8 @@ export function ListaOportunidades() {
             <button type="button" className="pan-boton op-mas-principal" onClick={() => void mostrarMas()} disabled={buscandoMas}>
               {buscandoMas ? "Buscando oportunidades…" : cantidadVisible < conSenalOrdenadas.length ? "Mostrar más oportunidades" : "Buscar nuevas oportunidades"}
             </button>
-            <button type="button" className="pan-boton op-mas-secundario" onClick={() => cargar(true)} disabled={estado.actualizando || buscandoMas}>
-              {estado.actualizando ? "Actualizando…" : "Actualizar señales"}
+            <button type="button" className="pan-boton op-mas-secundario" onClick={actualizarSenales} disabled={estado.actualizando || buscandoMas}>
+              {estado.actualizando ? "Actualizando…" : cantidadVisible >= conSenalOrdenadas.length ? "Actualizar señales y buscar nuevas" : "Actualizar señales"}
             </button>
           </div>
           <p className="op-mas-actualizado" role="status">

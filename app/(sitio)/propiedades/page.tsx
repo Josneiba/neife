@@ -36,6 +36,11 @@ export default function LandingPropiedades() {
             </article>
           ))}
         </div>
+        <aside className="pr-siguiente" aria-labelledby="t-herramientas">
+          <h2 id="t-herramientas">¿Vas a arrendar, comprar o vender?</h2>
+          <p>Explora 27 herramientas abiertas para calcular costos, revisar contratos, organizar visitas y mucho más.</p>
+          <Link href="/propiedades/herramientas" className="pr-btn">Explorar herramientas</Link>
+        </aside>
         <p className="prop-cierre">
           ¿Buscabas otra sección? <Link href="/casos">Casos legales</Link> · <Link href="/inversion">Inversión</Link>
         </p>

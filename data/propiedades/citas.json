@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "nota": "Catálogo de citas. estado 'verificada': el artículo existe en la biblioteca de Neife y su texto contiene alguna de las palabras en 'claves' (lo comprueba tests/propiedades-herramientas-citas.test.ts contra biblioteca/base.json.gz y biblioteca/propiedades.json.gz). estado 'pendiente_biblioteca': la norma aún no está cargada; la referencia se vio en bcn.cl (ver 'visto_en') pero no se comprobó contra el texto de la biblioteca. Para pasar de pendiente a verificada: npm run propiedades:biblioteca -- cargar y luego npm run propiedades:biblioteca -- citas. 'articulo': null significa que el número del artículo está por confirmar y no se inventa.",
+  "citas": {
+    "cc-1545": { "norma": "Código Civil", "articulo": "1545", "tema": "El contrato es ley para las partes", "claves": ["ley para los contratantes"], "estado": "verificada" },
+    "cc-1698": { "norma": "Código Civil", "articulo": "1698", "tema": "Quién debe probar", "claves": ["incumbe probar"], "estado": "verificada" },
+    "cc-1924": { "norma": "Código Civil", "articulo": "1924", "tema": "Obligaciones del arrendador", "claves": ["entregar al arrendatario"], "estado": "verificada" },
+    "cc-1927": { "norma": "Código Civil", "articulo": "1927", "tema": "Reparaciones necesarias y locativas", "claves": ["reparaciones necesarias"], "estado": "verificada" },
+    "cc-1928": { "norma": "Código Civil", "articulo": "1928", "tema": "El arrendador no puede turbar el goce del arrendatario", "claves": ["turbación"], "estado": "verificada" },
+    "cc-1939": { "norma": "Código Civil", "articulo": "1939", "tema": "Cuidado de la cosa arrendada", "claves": ["buen padre de familia"], "estado": "verificada" },
+    "cc-1940": { "norma": "Código Civil", "articulo": "1940", "tema": "Reparaciones locativas", "claves": ["locativas"], "estado": "verificada" },
+    "cc-1942": { "norma": "Código Civil", "articulo": "1942", "tema": "Pago de la renta y seguridad del arrendador", "claves": ["pago del precio o renta"], "estado": "verificada" },
+    "cc-1944": { "norma": "Código Civil", "articulo": "1944", "tema": "Períodos de pago de la renta", "claves": ["predios urbanos se pagará por meses"], "estado": "verificada" },
+    "cc-1945": { "norma": "Código Civil", "articulo": "1945", "tema": "Término del arriendo por culpa del arrendatario", "claves": ["indemnización de perjuicios"], "estado": "verificada" },
+    "cc-1946": { "norma": "Código Civil", "articulo": "1946", "tema": "Cesión del arriendo y subarriendo", "claves": ["subarrendar"], "estado": "verificada" },
+    "cc-1947": { "norma": "Código Civil", "articulo": "1947", "tema": "Restituir en el estado en que se entregó, con el desgaste del uso legítimo", "claves": ["restituir la cosa"], "estado": "verificada" },
+    "cc-1948": { "norma": "Código Civil", "articulo": "1948", "tema": "Cómo se restituye un inmueble: desocupar, poner a disposición y entregar llaves", "claves": ["entregándole las llaves"], "estado": "verificada" },
+    "cc-1949": { "norma": "Código Civil", "articulo": "1949", "tema": "Mora en restituir exige requerimiento", "claves": ["requerimiento"], "estado": "verificada" },
+    "cc-1962": { "norma": "Código Civil", "articulo": "1962", "tema": "Quiénes deben respetar un arriendo vigente (por ejemplo, el comprador)", "claves": ["respetar el arriendo"], "estado": "verificada" },
+    "cc-1970": { "norma": "Código Civil", "articulo": "1970", "tema": "Reparaciones locativas de una casa: no responde del tiempo y uso legítimo", "claves": ["uso legítimo"], "estado": "verificada" },
+    "cc-1976": { "norma": "Código Civil", "articulo": "1976", "tema": "Desahucio con anticipación de un período de pago", "claves": ["desahucio"], "estado": "verificada" },
+    "cc-1977": { "norma": "Código Civil", "articulo": "1977", "tema": "Mora de un período de renta: dos reconvenciones y plazo para dar seguridad", "claves": ["reconvenciones"], "estado": "verificada" },
+    "l20609-2": { "norma": "Ley 20.609, medidas contra la discriminación", "articulo": "2", "tema": "Definición de discriminación arbitraria", "claves": ["discriminación arbitraria"], "estado": "verificada" },
+    "l21442-8": { "norma": "Ley 21.442, nueva Ley de Copropiedad Inmobiliaria", "articulo": "8°", "tema": "Reglamento de copropiedad", "claves": ["reglamento de copropiedad"], "estado": "verificada" },
+    "l21442-20": { "norma": "Ley 21.442, nueva Ley de Copropiedad Inmobiliaria", "articulo": "20", "tema": "Funciones del administrador, incluida la recaudación de gastos comunes", "claves": ["administrador"], "estado": "verificada" },
+    "l18101-1": {
+      "norma": "Ley 18.101, arrendamiento de predios urbanos", "articulo": "1", "tema": "Rige el arriendo de bienes raíces urbanos; en lo no previsto, el Código Civil",
+      "claves": ["código civil"], "estado": "pendiente_biblioteca", "visto_en": "bcn.cl, texto del art. 1° (consulta web 2026-12-14)"
+    },
+    "l18101-8": {
+      "norma": "Ley 18.101, arrendamiento de predios urbanos", "articulo": "8", "tema": "Competencia y procedimiento de los juicios de arrendamiento",
+      "claves": ["audiencia", "demanda"], "estado": "pendiente_biblioteca", "visto_en": "bcn.cl, resumen de la Ley 21.461 y texto parcial (consulta web 2026-12-14)"
+    },
+    "l18101-8-7bis": {
+      "norma": "Ley 18.101, arrendamiento de predios urbanos", "articulo": "8 N° 7 bis", "tema": "Restitución anticipada del inmueble por destrucción parcial o inutilización causada por el arrendatario",
+      "claves": ["restitución anticipada"], "estado": "pendiente_biblioteca", "visto_en": "bcn.cl, resumen de la Ley 21.461 (consulta web 2026-12-14)"
+    },
+    "l18101-18a": {
+      "norma": "Ley 18.101, arrendamiento de predios urbanos", "articulo": "18-A", "tema": "Demanda monitoria de cobro de rentas y restitución (Título III bis, arts. 18-A y siguientes)",
+      "claves": ["monitoria", "rentas de arrendamiento"], "estado": "pendiente_biblioteca", "visto_en": "bcn.cl, texto de la Ley 21.461 (consulta web 2026-12-14)"
+    },
+    "l21461": {
+      "norma": "Ley 21.461, restitución anticipada de inmuebles y procedimiento monitorio de cobro de rentas", "articulo": null, "tema": "Ley que modificó la Ley 18.101 (publicada el 30-jun-2022)",
+      "claves": ["arrendamiento"], "estado": "pendiente_biblioteca", "visto_en": "bcn.cl y pjud.cl (consulta web 2026-12-14)"
+    },
+    "l21719": {
+      "norma": "Ley 21.719, protección y tratamiento de datos personales", "articulo": null, "tema": "Tratamiento de datos personales: finalidad, consentimiento y conservación",
+      "claves": ["datos personales"], "estado": "pendiente_biblioteca", "visto_en": "lib/leychile.ts (idNorma 1209272); artículos por confirmar al cargar la biblioteca"
+    }
+  }
+}

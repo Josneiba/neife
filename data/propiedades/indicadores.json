@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "nota": "Respaldo para cuando la API pública de indicadores no responde. Se muestra con su fecha y la persona puede corregirlo.",
+  "api": "https://mindicador.cl/api",
+  "uf": { "valor": 41542.0, "fecha": "2026-12-14", "fuente": "Valor de la UF para el 14-dic-2026 (calculadora-uf.cl; coincide con el Banco Central para el 12-dic: 41.525,97)" },
+  "utm": { "valor": 72802, "fecha": "2026-12-01", "fuente": "UTM de diciembre de 2026 (Banco Central de Chile, a partir de datos del SII)" },
+  "ipc_mensual": { "valor": 0.6, "fecha": "2026-11", "fuente": "IPC de noviembre de 2026, variación mensual en % (Banco Central de Chile)" },
+  "ipc_12_meses": { "valor": 4.8, "fecha": "2026-11", "fuente": "IPC de noviembre de 2026, variación anual en % (Banco Central de Chile)" }
+}

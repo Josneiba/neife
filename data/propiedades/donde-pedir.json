@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "nota": "Dónde pedir cada certificado. 'generales' son sitios nacionales cuya dirección es estable. 'porComuna' está VACÍO a propósito: no se pudo verificar qué Conservador de Bienes Raíces atiende cada comuna y no se supone. Cuando una comuna no esté, la herramienta dice cuál es la cobertura y entrega el enlace general. Para agregar una comuna: { \"conservador\": \"…\", \"url\": \"https://…\", \"verificado_en\": \"AAAA-MM-DD\", \"fuente\": \"…\" }.",
+  "generales": [
+    { "id": "sii", "nombre": "Servicio de Impuestos Internos (SII)", "url": "https://www.sii.cl", "sirve_para": "Certificado de avalúo fiscal y consulta del rol de avalúo" },
+    { "id": "tgr", "nombre": "Tesorería General de la República", "url": "https://www.tgr.cl", "sirve_para": "Deuda y pago de contribuciones" },
+    { "id": "registro-civil", "nombre": "Registro Civil e Identificación", "url": "https://www.registrocivil.cl", "sirve_para": "Posesión efectiva (consulta de inscripciones) y certificados de estado civil" },
+    { "id": "pjud", "nombre": "Poder Judicial", "url": "https://www.pjud.cl", "sirve_para": "Consulta de causas por rol o por nombre" }
+  ],
+  "porComuna": {}
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "nota": "Guía por situación de P08. Los plazos con 'dias' se cuentan en días corridos desde la fecha de referencia que ingresa la persona. Un abogado de Neife debe revisar este contenido antes de publicarlo.",
+  "situaciones": {
+    "alza": {
+      "titulo": "Me quieren subir el arriendo",
+      "referencia": "Fecha en que te comunicaron el alza",
+      "citas": ["cc-1545", "cc-1976", "l18101-1"],
+      "pasos": [
+        { "titulo": "Revisa tu contrato", "detalle": "Busca la cláusula de reajuste: si la renta sube en UF, con IPC o en pesos fijos, y cada cuánto. Mientras dure el contrato, lo pactado obliga a ambas partes." },
+        { "titulo": "Pide el cálculo por escrito", "detalle": "Que indiquen monto actual, índice usado, período y nuevo valor. Guarda el mensaje." },
+        { "titulo": "Responde por escrito", "detalle": "Acepta lo que corresponde según el contrato y objeta con fundamento lo que no. Paga lo que no está en discusión y guarda los comprobantes.", "dias": 5 },
+        { "titulo": "Si el contrato es indefinido", "detalle": "El arrendador puede poner término dando aviso con un período entero de anticipación (para renta mensual, un mes) en vez de subir la renta. La Ley 18.101 puede fijar reglas especiales: confírmalas en la biblioteca cuando esté cargada." },
+        { "titulo": "Si no hay acuerdo", "detalle": "Consulta a un abogado o a la Corporación de Asistencia Judicial de tu región antes de dejar de pagar: no pagar puede darle al arrendador una causal de cobro y desalojo." }
+      ],
+      "no_hacer": ["No dejes de pagar la renta pactada por tu cuenta.", "No firmes un anexo con una renta nueva sin entender cuándo y cómo se reajusta."]
+    },
+    "corte": {
+      "titulo": "Me cortaron la luz, el agua o el gas",
+      "referencia": "Fecha del corte",
+      "citas": ["cc-1924", "cc-1928"],
+      "pasos": [
+        { "titulo": "Averigua la causa", "detalle": "Pregunta a la empresa si hay deuda y de quién: tuya, del dueño anterior o del edificio. Pide el detalle por escrito." },
+        { "titulo": "Documenta", "detalle": "Fotos, mensajes y fecha y hora del corte. Si lo hizo el arrendador para presionarte, guarda toda prueba." },
+        { "titulo": "Exige por escrito la reposición", "detalle": "Una carta al arrendador (o al administrador) pidiendo reponer el servicio. El arrendador debe mantener la propiedad en estado de servir para su fin y no turbar tu goce.", "dias": 2 },
+        { "titulo": "Reclama ante el regulador", "detalle": "Electricidad y gas: Superintendencia de Electricidad y Combustibles (SEC). Agua: Superintendencia de Servicios Sanitarios (SISS). Primero reclama a la empresa y guarda el número de reclamo.", "dias": 5 },
+        { "titulo": "Si no se repone", "detalle": "Consulta a un abogado o a la Corporación de Asistencia Judicial: puede corresponder una acción judicial y una indemnización." }
+      ],
+      "no_hacer": ["No te hagas una conexión por tu cuenta ni manipules medidores.", "No dejes de pagar la renta sin asesoría."]
+    },
+    "desalojo": {
+      "titulo": "Me quieren desalojar",
+      "referencia": "Fecha en que te notificaron la demanda o el requerimiento",
+      "citas": ["l18101-18a", "l18101-8", "cc-1976", "cc-1977"],
+      "pasos": [
+        { "titulo": "Nadie puede sacarte por la fuerza", "detalle": "El lanzamiento lo ordena un juez. Un aviso, un mensaje o el cambio de chapas no reemplaza una orden judicial." },
+        { "titulo": "Identifica el motivo", "detalle": "No pago de renta, término del contrato o daños. Cada uno sigue un camino distinto." },
+        { "titulo": "Si te notifican una demanda monitoria de cobro", "detalle": "Tienes 10 días corridos para pagar o presentar oposición por escrito. Si no haces ninguna de las dos, se te puede tener por condenado y avanzar al lanzamiento.", "dias": 10 },
+        { "titulo": "Reúne comprobantes", "detalle": "Transferencias, recibos, contrato, mensajes. Sirven para acreditar lo que pagaste." },
+        { "titulo": "Busca abogado ahora", "detalle": "Si no puedes pagar uno, acude a la Corporación de Asistencia Judicial de tu región. El plazo corre desde que te notificaron." },
+        { "titulo": "Si el motivo es término de contrato", "detalle": "Revisa que el aviso se haya dado con la anticipación que exige la ley o tu contrato." }
+      ],
+      "no_hacer": ["No ignores una notificación del tribunal.", "No entregues las llaves sin acta ni comprobante."]
+    },
+    "garantia": {
+      "titulo": "No me devuelven la garantía",
+      "referencia": "Fecha en que entregaste las llaves",
+      "citas": ["cc-1947", "cc-1948", "cc-1698", "l18101-8"],
+      "pasos": [
+        { "titulo": "Revisa tu contrato", "detalle": "Mira cuánto fue la garantía, para qué responde y en qué plazo se devuelve. No se encontró un plazo legal general: vale el que dice el contrato." },
+        { "titulo": "Deja constancia de la restitución", "detalle": "Acta de entrega, fotos y entrega de llaves. La restitución de un inmueble es desocuparlo, ponerlo a disposición y entregar las llaves." },
+        { "titulo": "Pide el detalle de los descuentos", "detalle": "Por escrito y con comprobantes. Debes restituir en el estado en que recibiste, considerando el desgaste normal del uso.", "dias": 10 },
+        { "titulo": "Calcula y reclama", "detalle": "Usa la herramienta «Devolución de garantía» para calcular y descargar la carta de reclamo.", "dias": 15 },
+        { "titulo": "Si no responden", "detalle": "Se puede demandar en el juicio de arrendamiento. Consulta a un abogado o a la Corporación de Asistencia Judicial." }
+      ],
+      "no_hacer": ["No dejes de pagar el último mes «contra la garantía» sin acuerdo escrito."]
+    }
+  }
+}
